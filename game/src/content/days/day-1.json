@@ -1,0 +1,68 @@
+{
+  "A12": {
+    "claim": "The revolving door has gone walkabout.",
+    "defence": "I walked out once. The building kept turning.",
+    "press": "Watch the door leave the frame.",
+    "bestPrank": "Demonstrate",
+    "prankReplies": [
+      "Bea turns the model. The court revolves around it.",
+      "The invoice charges for twelve exits.",
+      "The door requests a quieter entrance."
+    ]
+  },
+  "A13": {
+    "claim": "Forty left shoes have vanished.",
+    "defence": "My shop only sells right shoes. Ask my accountant.",
+    "press": "The invoice says free samples.",
+    "bestPrank": "Fine print",
+    "prankReplies": [
+      "Bea puts on a shoe. It goes left.",
+      "Free samples. Even the receipt looks embarrassed.",
+      "The shoe has no comment. Or right."
+    ]
+  },
+  "A14": {
+    "claim": "Someone stole the crossing.",
+    "defence": "I improved the road outside the retirement home.",
+    "press": "Follow the wet stripes.",
+    "bestPrank": "Call an object",
+    "prankReplies": [
+      "Bea steps over the stripes. The road objects.",
+      "The road is one way, apparently into court.",
+      "The road asks everyone to look both ways."
+    ]
+  },
+  "B12": {
+    "claim": "The upstairs tap dances all night.",
+    "defence": "I haven’t worn shoes since Tuesday.",
+    "press": "Listen to the washer in the sink.",
+    "bestPrank": "Call an object",
+    "prankReplies": [
+      "Bea taps the pipe. It does a little encore.",
+      "The plumber charges per beat.",
+      "The tap asks for a matinee and a plumber."
+    ]
+  },
+  "B13": {
+    "claim": "My bouquet caught the best man.",
+    "defence": "He was smiling when I handed it over.",
+    "press": "The flowers have magnets in the stems.",
+    "bestPrank": "Demonstrate",
+    "prankReplies": [
+      "Bea demonstrates. The bouquet catches her badge.",
+      "The florist guarantees one happy fridge.",
+      "The bouquet asks to keep the ring."
+    ]
+  },
+  "B14": {
+    "claim": "My bus stop keeps moving.",
+    "defence": "I was trying to catch the bus.",
+    "press": "Those are wheels under the timetable.",
+    "bestPrank": "Fine print",
+    "prankReplies": [
+      "Bea rolls it forward. The bus rolls back.",
+      "The season ticket expires at the next stop.",
+      "The stop asks for a seat."
+    ]
+  }
+}

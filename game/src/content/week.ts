@@ -1,6 +1,6 @@
 import {validateCases} from '../domain/content'
 import {monday} from './monday'
-export const week=validateCases([...monday,...[
+const drafts=validateCases([...monday,...[
  {
   "id": "A12",
   "title": "Stole a revolving door",
@@ -1868,3 +1868,7 @@ export const week=validateCases([...monday,...[
   "clue": "The clock obeys one final public order. Decide who pays for the ferry from Monday onward."
  }
 ]])
+
+const scripts=import.meta.glob<Record<string,Partial<import('../domain/content').CourtCase>>>('./days/*.json',{eager:true,import:'default'})
+const dialogue=Object.assign({},...Object.values(scripts))
+export const week=validateCases(drafts.map(c=>({...c,...dialogue[c.id]})))
