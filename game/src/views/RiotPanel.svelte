@@ -93,7 +93,7 @@
    <RiotTheatre {riot} {ready} {reduced} {lastOrder}/>
    {#if impact}{#key impact.id}<GavelImpact hit={impact.hit} combo={impact.combo} {reduced}/>{/key}{/if}
   </div>
-  <p aria-live="polite">{boss && riot.beat>=6?boss.prop:threats[riot.beat]} · {lanes[riot.lanes[riot.beat]]} lane</p>
+  <p class="incoming-cue" role="status" aria-live="polite" aria-atomic="true">{boss && riot.beat>=6?boss.prop:threats[riot.beat]} · {lanes[riot.lanes[riot.beat]]} lane</p>
   <div class="lanes">{#each lanes as lane,i}<button class={{active:ready&&riot.lanes[riot.beat]===i}} onclick={()=>swing(i)}>{lane}<small>Key {i+1}</small></button>{/each}</div>
   <p>{riot.hits} hits · Combo {riot.combo}</p>
   {#if bossAbility && riot.beat>=6}

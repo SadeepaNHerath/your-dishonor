@@ -105,3 +105,5 @@ A second production-content audit found two defects in generated near-misses: �
 The follow-up audit of all generated near-misses also found that the spatial rule changed “give me back my spoon” to “give me front my spoon.” That case now uses a plausible spoon/fork transcription mix-up. Case-level tests cover the corrected line and ensure the malformed version cannot return.
 
 Riot bosses already had unique final patterns and one-use moves, but all five shared the same curtain defence. The one-use cover now becomes a boss-themed prop (quilt, filing drawer, invoice, deli menu or retired judge's robe) with matching combat text. It still protects two misses, preserving the existing balance. Tests check five distinct covers, the effect wording and the live deli-menu response.
+
+The riot's changing threat and lane are now announced through a polite atomic status cue. The boss browser test checks the cue before and after an action and runs axe WCAG 2.2 A/AA scans with the riot open and the themed cover active. This automated scan does not replace screen-reader play sessions.
