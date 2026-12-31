@@ -1,0 +1,90 @@
+{
+  "A41": {
+    "claim": "She stole every ending in the library.",
+    "defence": "I left the middles. Nobody reads them anyway.",
+    "press": "The returns slot is full of last pages.",
+    "bestPrank": "Demonstrate",
+    "prankReplies": [
+      "Bea opens a book. It ends at the beginning.",
+      "The library charges by the missing page.",
+      "The last page asks to go first."
+    ]
+  },
+  "A42": {
+    "claim": "He stole the good silver.",
+    "defence": "The spoons say FOR GUESTS. I’m visiting.",
+    "press": "His invitation is in the cutlery drawer.",
+    "bestPrank": "Fine print",
+    "prankReplies": [
+      "Bea counts twelve spoons.",
+      "The guest clause expires at washing up.",
+      "The spoon says it has been passed around enough."
+    ]
+  },
+  "A43": {
+    "claim": "She stole our family recipe.",
+    "defence": "The flour bag has the same recipe and a better photo.",
+    "press": "The bag is in the family portrait.",
+    "bestPrank": "Call an object",
+    "prankReplies": [
+      "Bea folds the bag into a cake tin.",
+      "The flour claims visiting rights.",
+      "The flour bag asks to see its children."
+    ]
+  },
+  "A44": {
+    "claim": "He stole the spotlight.",
+    "defence": "I aimed it at my mother. She wrote the show.",
+    "press": "Row six is full of people cheering.",
+    "bestPrank": "Demonstrate",
+    "prankReplies": [
+      "Bea turns the lamp. The judge gets a curtain call.",
+      "Row six requests royalties.",
+      "The spotlight would like to thank its agent."
+    ]
+  },
+  "B41": {
+    "claim": "The twins send identical birthday cards.",
+    "defence": "Dad’s been telling that joke since 1986.",
+    "press": "There are two receipts for one joke.",
+    "bestPrank": "Fine print",
+    "prankReplies": [
+      "Bea reads the punchline. Dad mouths along.",
+      "The joke warranty expired in 1987.",
+      "The card wishes itself happy birthday."
+    ]
+  },
+  "B42": {
+    "claim": "The clock favours my sister.",
+    "defence": "She opens the biscuit drawer more often.",
+    "press": "The clock chimes whenever the drawer opens.",
+    "bestPrank": "Demonstrate",
+    "prankReplies": [
+      "Bea opens the drawer. It is always biscuit time.",
+      "The biscuits are divided by time zone.",
+      "The clock asks for a tea break."
+    ]
+  },
+  "B43": {
+    "claim": "Dad is missing from the portrait.",
+    "defence": "I took the picture to save money. Then I invoiced myself.",
+    "press": "The camera is reflected in the frame.",
+    "bestPrank": "Call an object",
+    "prankReplies": [
+      "Bea holds up a mirror. Dad charges for it.",
+      "The invoice includes a discount for being Dad.",
+      "The camera asks to be included in the family."
+    ]
+  },
+  "B44": {
+    "claim": "The family chat is too quiet.",
+    "defence": "I muted them the day they taught me how.",
+    "press": "There are 846 unread messages.",
+    "bestPrank": "Fine print",
+    "prankReplies": [
+      "Bea reads one. Eight hundred more arrive.",
+      "All messages must be read into a pillow.",
+      "The phone asks to be left on read."
+    ]
+  }
+}
