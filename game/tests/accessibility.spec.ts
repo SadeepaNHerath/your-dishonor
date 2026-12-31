@@ -28,6 +28,7 @@ test('first hearing guide and verdict support keyboard focus and accessibility c
  await expect(page.getByRole('heading',{name:'The court has heard enough.'})).toBeFocused()
  await expect(page.getByText('Saved',{exact:true})).toBeVisible()
  await page.reload()
+ await expect(page.getByRole('heading',{name:'The court has heard enough.'})).toBeVisible()
  await expect(page.getByRole('complementary',{name:'First hearing guide'})).toHaveCount(0)
  await page.getByRole('button',{name:'Settings'}).click()
  await page.getByLabel('Show first hearing guide').check()
