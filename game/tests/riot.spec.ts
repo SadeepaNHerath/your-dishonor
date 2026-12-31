@@ -6,6 +6,7 @@ test('a hot Monday triggers a playable riot and resets heat',async({page})=>{
  await page.getByRole('button',{name:'Back to court'}).click()
  for(const name of ['Take the bench','Skip opening','Call the first case'])await page.getByRole('button',{name}).click()
  for(let c=0;c<3;c++){
+  if(c===2)await page.getByRole('button',{name:'Skip scene'}).click()
   for(const name of ['Hear the defence','Examine evidence','Question the witness','Press the witness'])
    await page.getByRole('button',{name}).click()
   await page.getByRole('button',{name:['Call an object','Fine print','Demonstrate'][c]}).click()

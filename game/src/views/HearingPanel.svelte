@@ -2,12 +2,15 @@
  import {tick} from 'svelte'
  import {stamp,type CourtRecord} from '../domain/record'
  import type {Finding,OrderId} from '../domain/content'
+ import StoryScene from './StoryScene.svelte'
  import Performance from './Performance.svelte'
  import VerdictTray from './VerdictTray.svelte'
  import {pranks,type CourtCase} from '../domain/content'
  import {hear,type Hearing,type HearingAction} from '../domain/hearing'
  let {courtCase,hearing=$bindable(),record=$bindable(),reduced=false,oncontinue,receiptId,day=1,law,onlaw}:{courtCase:CourtCase;hearing:Hearing;record:CourtRecord;reduced?:boolean;oncontinue?:()=>void;receiptId:string;day?:number;law?:string;onlaw?:(v:boolean)=>void}=$props()
+ let storySeen=$state(false)
  let invoke=$state(false)
+ $effect(()=>{courtCase.id;storySeen=false})
  let receipt=$derived(record.receipts.find(r=>r.id===receiptId))
  let focus=$state<HTMLElement>()
  async function commit(f:Finding,o:OrderId){record=stamp(record,receiptId,courtCase,f,o,hearing,invoke);if(invoke)onlaw?.(true);invoke=false;await tick();focus?.focus()}
@@ -15,7 +18,9 @@
 </script>
 <div class="hearing-panel">
  <div class="hearing-top"><span>{courtCase.id} · {courtCase.charge}</span><b>{['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'][day-1]} • {courtCase.id.startsWith('A')?'Theft':courtCase.id.startsWith('B')?'Complaint':'Story'} desk</b></div>
- {#if receipt}
+ {#if courtCase.id.startsWith('C') && !storySeen && !receipt}
+  <StoryScene id={courtCase.id} ondone={()=>storySeen=true}/>
+ {:else if receipt}
   <div><Performance {receipt} {reduced}/><button class="primary" onclick={oncontinue}>Continue to next hearing <span>→</span></button></div>
  {:else if hearing.phase==='claim'||hearing.phase==='defence'}
   <div class="testimony"><span class="speaker">{hearing.phase==='claim'?courtCase.filer:courtCase.accused}</span>

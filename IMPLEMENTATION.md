@@ -43,3 +43,5 @@ F11 adds the twelve statutes, six choices and one-use invocation in the followin
 F12 adds an evidence locker and ten returning prop jokes keyed to the first order. Sunday opens the callback automatically. The player can inspect it on earlier days.
 
 F13 preserves the current screen with the campaign snapshot, including folder and statute selection. Seeded simulations cover 200 complete weeks. Twenty-two unit tests and a clean type check passed.
+
+F14–F16 add the seven story scenes, including the ferry wage, private rain, flood promise, carbon copies, auction and Sunday testimony. Scenes can be skipped and the mandatory evidence remains available. The three campaign browser tests passed.
