@@ -1,15 +1,25 @@
 <script lang="ts">
  import {scenes} from '../content/story'
- import {auditScenes} from '../domain/sequel'
  import type {Civic} from '../domain/civic'
  import ExhibitArt from './ExhibitArt.svelte'
  import EvidenceMap from './EvidenceMap.svelte'
  import {tick} from 'svelte'
  import {speakLine,stopVoice} from '../platform/score'
  let {id,ondone,civic}:{id:string;ondone:()=>void;civic?:Civic}=$props()
+ let auditLines=$state<typeof import('../domain/sequel').auditScenes>()
+ let auditLoading=$state(false)
+ let auditError=$state(false)
+ async function loadAuditLines(){
+  if(auditLines||auditLoading)return
+  auditLoading=true;auditError=false
+  try{auditLines=(await import('../domain/sequel')).auditScenes}
+  catch{auditError=true}
+  finally{auditLoading=false}
+ }
+ $effect(()=>{if(civic&&!auditLines&&!auditLoading&&!auditError)void loadAuditLines()})
  let index=$state(0)
  let focus=$state<HTMLElement>()
- let lines=$derived(civic?auditScenes(id,civic):scenes[id]??[])
+ let lines=$derived(civic?(auditLines?.(id,civic)??[]):scenes[id]??[])
  $effect(()=>{if(!civic)speakLine(id+'_scene'+index);return stopVoice})
  async function next(){index++;if(index===lines.length)ondone();await tick();focus?.focus()}
 </script>
@@ -23,6 +33,8 @@
   <button class="primary" onclick={next}>Continue scene <span>→</span></button>
   <button class="quiet" onclick={()=>{index=lines.length;ondone()}}>Skip scene</button>
  </div>
+{:else if civic}
+ <div role="status"><p>{auditError?'The public record could not open.':'Loading the public record…'}</p><button class="quiet" onclick={()=>{index=Number.MAX_SAFE_INTEGER;ondone()}}>Skip scene</button>{#if auditError}<button class="quiet" onclick={loadAuditLines}>Try again</button>{/if}</div>
 {/if}
 <style>
  .audit-art{width:90px;height:76px}
