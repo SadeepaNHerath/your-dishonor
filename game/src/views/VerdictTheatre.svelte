@@ -8,6 +8,18 @@
  import type {OrderId} from '../domain/content'
  let {receipt,reduced=false}:{receipt:Verdict;reduced?:boolean}=$props()
  let take=$state(0)
+ let expression=$state<'nervous'|'happy'|'shocked'>('nervous')
+ $effect(()=>{
+  take;receipt;reduced
+  if(reduced||matchMedia('(prefers-reduced-motion: reduce)').matches){
+   expression=receipt.finding==='Acquit'?'happy':'shocked'
+   return
+  }
+  expression='nervous'
+  const reaction=setTimeout(()=>expression='shocked',650)
+  const payoff=setTimeout(()=>expression=receipt.finding==='Acquit'?'happy':'shocked',2100)
+  return ()=>{clearTimeout(reaction);clearTimeout(payoff)}
+ })
  const captions:Record<OrderId,string[]>={
   Warning:['The door approaches','The door misses by an entire court','Consequences requests a forwarding address'],
   Repair:['The crew measures the problem','The tiny invoice grows','The crew measures the invoice'],
@@ -29,7 +41,7 @@
   <div class="set">
    <div class="spotlight"></div>
    <div class="backdrop"></div>
-   <div class="actor"><Puppet {kind} expression={receipt.finding==='Acquit'?'happy':'shocked'}/></div>
+   <div class="actor"><Puppet {kind} {expression}/></div>
    <div class="prop"><OrderArt order={receipt.orderId}/></div>
    <div class="impact" aria-hidden="true">✦</div>
    {#if receipt.orderId==='Jury'}
@@ -37,7 +49,7 @@
    {:else if receipt.orderId==='Mayor'}
     <div class="costume sash" aria-hidden="true">MAYOR</div>
    {:else if receipt.orderId==='Hold'}
-    <div class="costume handset" aria-hidden="true"><OrderArt order="Hold"/></div>
+    <svg class="cord" viewBox="0 0 180 110" aria-hidden="true"><path d="M4 4q15 10 4 18t6 18q15 8 4 15t8 13q22 14 57 9t83 17" fill="none" stroke="#29203e" stroke-width="4" stroke-linecap="round"/></svg>
    {:else if receipt.orderId==='Vowel'}
     <div class="costume vowel" aria-hidden="true">E</div>
    {:else if receipt.orderId==='Repair'}
@@ -45,6 +57,13 @@
    {:else if receipt.orderId==='Gold'}
     <div class="costume gold-seal" aria-hidden="true">★</div>
     <div class="costume special" aria-hidden="true"><ExhibitArt prop={exhibit}/></div>
+   {/if}
+   {#if receipt.orderId==='Hold'}
+    <div class="readout" aria-hidden="true"><span>999 YEARS</span><span>998 YEARS</span><span>PLEASE HOLD</span></div>
+   {:else if receipt.orderId==='Monday'}
+    <div class="calendar-page" aria-hidden="true">TUE<br/><small>return to MON</small></div>
+   {:else if receipt.orderId==='Vowel'}
+    <div class="letters" aria-hidden="true">A E I O U</div>
    {/if}
    {#if receipt.orderId==='Apologies'||receipt.orderId==='Repair'||receipt.orderId==='Gold'||receipt.orderId==='Mayor'}
     <div class="papers" aria-hidden="true">{#each [0,1,2,3,4] as i}<i style={'--i:'+i}></i>{/each}</div>
@@ -64,11 +83,25 @@
 <p class="sr-only">{lines.join('. ')}.</p>
 <style>
  .theatre{border:3px solid #29203e;border-radius:12px;overflow:hidden;background:#f2d7a1;box-shadow:4px 4px #29203e;margin:14px 0 6px}
- .set{height:240px;position:relative;overflow:hidden;background:linear-gradient(#957baa,#d9b8c5 75%,#ad795f 75%);isolation:isolate}
+ .set{height:clamp(250px,34vw,360px);position:relative;overflow:hidden;background:linear-gradient(#957baa,#d9b8c5 75%,#ad795f 75%);isolation:isolate}
  .backdrop{position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 48px,#60457522 48px 53px);border-left:18px solid #714c69;border-right:18px solid #714c69}
+ .set:after{content:'';position:absolute;inset:76% 0 0;pointer-events:none;background:repeating-linear-gradient(100deg,transparent 0 65px,#69495255 66px 69px);z-index:-1}
+ .backdrop:after{content:'';position:absolute;inset:10% 7% 25%;border:2px solid #7b5e88;background:repeating-linear-gradient(90deg,transparent 0 17%,#805e882e 17% 18%);border-radius:40% 40% 0 0}
+ .readout,.calendar-page,.letters{position:absolute;z-index:2;background:#fff3c9;border:2px solid #29203e;padding:4px 8px;font:900 clamp(10px,1.6vw,18px) Arial}
+ .readout{left:63%;top:8%;animation:pop 3.2s both}
+ .readout span{position:absolute;white-space:nowrap;opacity:0;left:8px;top:4px}
+ .readout span:first-child{position:static;opacity:1;animation:read1 3.2s both}
+ .readout span:nth-child(2){animation:read2 3.2s both}
+ .readout span:last-child{animation:read3 3.2s both}
+ @keyframes read1{0%,30%{opacity:1}31%,100%{opacity:0}}
+ @keyframes read2{0%,30%{opacity:0}31%,60%{opacity:1}61%,100%{opacity:0}}
+ @keyframes read3{0%,60%{opacity:0}61%,100%{opacity:1}}
+ .calendar-page{left:51%;top:25%;transform-origin:top;animation:flip 3.2s both}
+ .letters{left:49%;top:30%;animation:vowel 3.2s both}
+ .cord{position:absolute;left:54%;top:45%;width:27%;height:39%;pointer-events:none}
  .spotlight{position:absolute;inset:-50% -30%;background:radial-gradient(ellipse at 50% 45%,#fff3aeaa,transparent 46%);animation:lights 3.2s ease-in-out both}
- .actor{position:absolute;left:34%;bottom:17px;width:34%;height:84%;transform-origin:50% 100%;animation:react 3.2s ease-in-out both}
- .prop{position:absolute;left:67%;top:20%;width:24%;height:38%;transform-origin:center;animation:enter 3.2s ease-in-out both}
+ .actor{position:absolute;left:34%;bottom:17px;width:34%;height:94%;transform-origin:50% 100%;animation:react 3.2s ease-in-out both}
+ .prop{position:absolute;left:67%;top:20%;width:24%;height:48%;transform-origin:center;animation:enter 3.2s ease-in-out both}
  .impact{position:absolute;left:47%;top:6%;font-size:38px;color:#ffe268;text-shadow:2px 2px #29203e;animation:impact 3.2s both;pointer-events:none}
  .costume{position:absolute;z-index:2;pointer-events:none}
  .jury-wig{left:43%;top:10%;width:17%;height:20%;animation:drop-wig 3.2s both}
@@ -89,7 +122,9 @@
  .Gold .prop{animation-name:stamp}
  .Repair .prop{animation-name:phone}
  .Jury .prop{opacity:.65}
- .Hold .prop{animation-name:enter}
+ .Hold .prop{animation-name:ring-phone}
+ @keyframes ring-phone{0%,12%{opacity:0;transform:translate(25%,-60%)}22%{opacity:1}38%,58%{transform:translate(-58%,14%) rotate(-12deg)}48%,68%{transform:translate(-58%,14%) rotate(12deg)}85%,100%{transform:translate(-48%,10%)}}
+ .Hold .actor{animation-name:phone}
  .Monday .bubble{animation-name:pop}.Moon .prop{animation-name:float}
  .Mayor .prop{animation-name:stamp}.Vowel .bubble{animation-name:pop}
  @keyframes door{0%,15%{opacity:0;transform:translateX(30%)}35%,55%{opacity:1;transform:translateX(-90%)}80%,100%{opacity:1;transform:translateX(0)}}
@@ -126,5 +161,5 @@
  .still *{animation:none!important}.still .captions span{display:none}.still .captions span:last-child{display:block;opacity:1}
  @media(prefers-reduced-motion:reduce){*{animation:none!important}.captions span{display:none}.captions span:last-child{display:block;opacity:1}}
  .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
- @media(max-width:600px){.set{height:175px}}
+ @media(max-width:600px){.set{height:210px}.actor{left:29%;width:42%}.prop{left:68%;width:25%}}
 </style>
