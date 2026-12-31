@@ -28,12 +28,14 @@
  import TownRecord from './views/TownRecord.svelte'
  import CivicCouncil from './views/CivicCouncil.svelte'
  import {startCivic} from './domain/civic'
+ import {caseForWeek} from './domain/sequel'
  import {monday} from './content/monday'
  import {week} from './content/week'
  import {newCampaign,advance,type Campaign} from './domain/campaign'
+ let record=$state<CourtRecord>(newRecord())
  let campaign=$state<Campaign>(newCampaign())
  let offers=$derived(campaign.offers.map(id=>week.find(c=>c.id===id)!))
- let current=$derived(week.find(c=>c.id===hearing.caseId)??monday[0])
+ let current=$derived(caseForWeek(week.find(c=>c.id===hearing.caseId)??monday[0],record.civic))
  let receiptId=$derived([campaign.run,campaign.day,campaign.slot].join('/'))
  let archive=$state<Archive>(emptyArchive())
  let ending=$state<EndingId|undefined>()
@@ -73,7 +75,6 @@
  let stageTake=$state(0)
  $effect(()=>{hearing.caseId;hearing.phase;stageTake=0})
  let lawIndex=$derived(eligible(lawBook,campaign.day,hearing.caseId))
- let record=$state<CourtRecord>(newRecord())
  let yesterday=$derived(dailyEdition(record,campaign.day-1))
  let finalEdition=$derived(dailyEdition(record,7))
  let revision:number|null=null
@@ -176,7 +177,7 @@
    <div class="testimony" aria-live="polite"><span class="speaker">{opening[line][0]}</span><h1 class="dialogue" bind:this={heading} tabindex="-1">{opening[line][1]}</h1></div>
    <div class="controls"><button class="primary" onclick={next}>{line===opening.length-1?'Take your seat':'Continue'} <span>→</span></button><button class="quiet" onclick={()=>change('court')}>Skip opening</button></div>
   {:else if screen==='hearing'}
-   <HearingPanel {fast} courtCase={current} bind:hearing bind:record {reduced} {receiptId} day={campaign.day} law={lawIndex===undefined?undefined:laws[lawIndex][0]} onlaw={invokeLaw} oncontinue={nextCase}/>
+   {#key receiptId}<HearingPanel {fast} courtCase={current} bind:hearing bind:record {reduced} {receiptId} day={campaign.day} law={lawIndex===undefined?undefined:laws[lawIndex][0]} onlaw={invokeLaw} oncontinue={nextCase}/>{/key}
   {:else if screen==='trial'}
    <Trial {record} book={lawBook} onanswer={(a)=>{answer=a;screen='disposition'}}/>
   {:else if screen==='disposition'}

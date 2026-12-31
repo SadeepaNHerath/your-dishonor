@@ -14,7 +14,9 @@
  import {pranks,type CourtCase} from '../domain/content'
  import {hear,type Hearing,type HearingAction} from '../domain/hearing'
  let {courtCase,hearing=$bindable(),record=$bindable(),reduced=false,fast=false,oncontinue,receiptId,day=1,law,onlaw}:{courtCase:CourtCase;hearing:Hearing;record:CourtRecord;reduced?:boolean;fast?:boolean;oncontinue?:()=>void;receiptId:string;day?:number;law?:string;onlaw?:(v:boolean)=>void}=$props()
+ let sequel=$derived(!!record.civic && courtCase.id.startsWith('C'))
  let spokenLine=$derived.by(()=>{
+  if(sequel)return undefined
   const part=hearing.phase==='claim'?'claim':hearing.phase==='defence'?'defence':hearing.phase==='question'&&hearing.pressed?'press':hearing.phase==='reply'?'prank'+courtCase.prankReplies.indexOf(hearing.reply):undefined
   return part?courtCase.id+'_'+part:undefined
  })
@@ -25,7 +27,6 @@
  })
  let storySeen=$state(false)
  let invoke=$state(false)
- $effect(()=>{courtCase.id;storySeen=false})
  let receipt=$derived(record.receipts.find(r=>r.id===receiptId))
  let focus=$state<HTMLElement>()
  async function commit(f:Finding,o:OrderId,sentence?:Sentence){record=stamp(record,receiptId,courtCase,f,o,hearing,invoke,sentence);if(invoke)onlaw?.(true);invoke=false;await tick()}
@@ -39,17 +40,17 @@
 <div class="hearing-panel">
  <div class="hearing-top"><span>{courtCase.id} · {courtCase.charge}</span><b>{['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'][day-1]} • {courtCase.id.startsWith('A')?'Theft':courtCase.id.startsWith('B')?'Complaint':'Story'} desk</b></div>
  {#if courtCase.id.startsWith('C') && !storySeen && !receipt}
-  <StoryScene id={courtCase.id} ondone={()=>storySeen=true}/>
+  <StoryScene id={courtCase.id} civic={record.civic} ondone={()=>storySeen=true}/>
  {:else if receipt}
-  <div><Performance {receipt} {reduced}/><button class="primary" onclick={oncontinue}>Continue to next hearing <span>→</span></button></div>
+  <div><Performance {receipt} {reduced} {courtCase} {sequel}/><button class="primary" onclick={oncontinue}>Continue to next hearing <span>→</span></button></div>
  {:else if fast && hearing.phase==='claim'}
   <div class="exhibit-sheet">
    <span>Fast hearing · Read the whole file</span>
    <h1 class="dialogue" tabindex="-1" bind:this={focus}>{courtCase.title}</h1>
    <p><b>{courtCase.filer}</b> · {courtCase.claim}</p>
-   <button class="quiet" onclick={()=>speakLine(courtCase.id+'_claim')}>Hear the claim ↻</button>
+   {#if !sequel}<button class="quiet" onclick={()=>speakLine(courtCase.id+'_claim')}>Hear the claim ↻</button>{/if}
    <p><b>{courtCase.accused}</b> · {courtCase.defence}</p>
-   <button class="quiet" onclick={()=>speakLine(courtCase.id+'_defence')}>Hear the defence ↻</button>
+   {#if !sequel}<button class="quiet" onclick={()=>speakLine(courtCase.id+'_defence')}>Hear the defence ↻</button>{/if}
    <p><b>Exhibit</b> · {courtCase.exhibit}</p>
    <details><summary>Describe the exhibit</summary><p>{courtCase.exhibitAlt}</p></details>
   </div>
@@ -60,7 +61,7 @@
  {:else if hearing.phase==='claim'||hearing.phase==='defence'}
   <div class="testimony"><span class="speaker">{hearing.phase==='claim'?courtCase.filer:courtCase.accused}</span>
   <h1 class="dialogue" tabindex="-1" bind:this={focus}>{hearing.phase==='claim'?courtCase.claim:courtCase.defence}</h1></div>
-  <button class="quiet" onclick={()=>speakLine(courtCase.id+'_'+hearing.phase)}>Hear it again ↻</button>
+  {#if !sequel}<button class="quiet" onclick={()=>speakLine(courtCase.id+'_'+hearing.phase)}>Hear it again ↻</button>{/if}
   <button class="primary" onclick={()=>act({type:'next'})}>{hearing.phase==='claim'?'Hear the defence':'Examine evidence'} <span>→</span></button>
  {:else if hearing.phase==='exhibit'}
   <h1 class="dialogue" tabindex="-1" bind:this={focus}>A very inconvenient timestamp</h1><EvidenceDesk {courtCase} inspected={hearing.inspected} oninspect={()=>hearing=hear(hearing,{type:'inspect'},courtCase)}/>
