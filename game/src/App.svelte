@@ -4,6 +4,7 @@
  import HearingPanel from './views/HearingPanel.svelte'
  import {monday} from './content/monday'
  import {onMount} from 'svelte'
+ import {setSound,playSound} from './platform/audio'
  import {newHearing,type Hearing} from './domain/hearing'
  import {newRecord,type CourtRecord} from './domain/record'
  import {loadSave,writeSave,exportSave,importSave,type Save} from './platform/save'
@@ -20,14 +21,14 @@
   if(!c)throw new Error('This hearing is unavailable.')
   hearing={caseId:c.id,phase:s.progress.phase==='filed'?'verdict':s.progress.phase,pressed:s.progress.pressed,prank:s.progress.prank,reply:s.progress.reply}
   record={score:s.progress.score,receipts:s.progress.receipts}
-  reduced=s.settings.reduced;large=s.settings.large;untimed=s.settings.untimed
+  reduced=s.settings.reduced;large=s.settings.large;untimed=s.settings.untimed;sound=s.settings.sound;setSound(sound)
   screen='hearing';revision=s.revision
  }
  onMount(()=>{
   loadSave().then(s=>{if(s)restore(s)}).catch(()=>{status='Saved record could not be opened. Export or continue in temporary mode.'}).finally(()=>ready=true)
  })
  function snapshot():Save{
-  return {version:1,revision:(revision??-1)+1,settings:{reduced,large,untimed},progress:{caseId:hearing.caseId,phase:record.receipts.length?'filed':hearing.phase,pressed:hearing.pressed,prank:hearing.prank,reply:hearing.reply,score:record.score,receipts:record.receipts}}
+  return {version:1,revision:(revision??-1)+1,settings:{reduced,large,untimed,sound},progress:{caseId:hearing.caseId,phase:record.receipts.length?'filed':hearing.phase,pressed:hearing.pressed,prank:hearing.prank,reply:hearing.reply,score:record.score,receipts:record.receipts}}
  }
  function persist(){
   const s=snapshot()
@@ -55,6 +56,7 @@
  let reduced=$state(typeof matchMedia==='function' && matchMedia('(prefers-reduced-motion: reduce)').matches)
  let large=$state(false)
  let untimed=$state(false)
+ let sound=$state(false)
  let heading=$state<HTMLElement>()
  let dialog=$state<HTMLDialogElement>()
  let settingsButton:HTMLButtonElement
@@ -68,7 +70,7 @@
  ]
  async function change(next:typeof screen){screen=next;await tick();heading?.focus()}
  async function next(){if(line<opening.length-1){line++;await tick();heading?.focus()}else await change('court')}
- $effect(()=>{if(ready && screen==='hearing'){JSON.stringify([hearing,record,reduced,large,untimed]);persist()}})
+ $effect(()=>{if(ready && screen==='hearing'){JSON.stringify([hearing,record,reduced,large,untimed,sound]);persist()}})
  async function closeSettings(){dialog?.close();settings=false;await tick();settingsButton.focus()}
  async function showSettings(){settings=true;await tick();dialog?.showModal()}
 </script>
@@ -85,7 +87,7 @@
    <div class="testimony" aria-live="polite"><span class="speaker">{opening[line][0]}</span><h1 class="dialogue" bind:this={heading} tabindex="-1">{opening[line][1]}</h1></div>
    <div class="controls"><button class="primary" onclick={next}>{line===opening.length-1?'Take your seat':'Continue'} <span>→</span></button><button class="quiet" onclick={()=>change('court')}>Skip opening</button></div>
   {:else if screen==='hearing'}
-   <HearingPanel courtCase={monday.find(c=>c.id===hearing.caseId)??monday[0]} bind:hearing bind:record/>
+   <HearingPanel courtCase={monday.find(c=>c.id===hearing.caseId)??monday[0]} bind:hearing bind:record {reduced}/>
   {:else}
    <div class="testimony"><span class="speaker">Min Potts · Court clerk</span><h1 class="dialogue" bind:this={heading} tabindex="-1">First on the docket. A sandwich with an alibi.</h1><p>Please keep the accused away from the exhibit.</p></div>
    <div class="controls"><button class="primary" onclick={()=>change('hearing')}>Call the first case</button><button class="quiet" onclick={()=>{line=0;change('opening')}}>Replay opening</button></div>
@@ -100,8 +102,9 @@
    <label><input type="checkbox" bind:checked={reduced}/> Reduce motion</label>
    <label><input type="checkbox" bind:checked={large}/> Larger text</label>
    <label><input type="checkbox" bind:checked={untimed}/> Untimed riots</label>
+   <label><input type="checkbox" checked={sound} onchange={(e)=>{sound=e.currentTarget.checked;setSound(sound);if(sound)playSound('paper')}}/> Sound effects</label>
    <button class="quiet" onclick={()=>importInput?.click()}>Import record</button><input type="file" accept="application/json,.json" bind:this={importInput} onchange={importFile} hidden/>
-   <p class="setting-note">All dialogue is written. Sound will start muted. Untimed riots keep the same rewards.</p>
+   <p class="setting-note">All dialogue is written. Sound starts muted. Untimed riots keep the same rewards.</p>
    <button class="primary" onclick={closeSettings}>Back to court</button>
   </dialog>
  {/if}

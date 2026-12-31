@@ -2,10 +2,11 @@
  import {tick} from 'svelte'
  import {stamp,type CourtRecord} from '../domain/record'
  import type {Finding,OrderId} from '../domain/content'
+ import Performance from './Performance.svelte'
  import VerdictTray from './VerdictTray.svelte'
  import {pranks,type CourtCase} from '../domain/content'
  import {hear,type Hearing,type HearingAction} from '../domain/hearing'
- let {courtCase,hearing=$bindable(),record=$bindable()}:{courtCase:CourtCase;hearing:Hearing;record:CourtRecord}=$props()
+ let {courtCase,hearing=$bindable(),record=$bindable(),reduced=false}:{courtCase:CourtCase;hearing:Hearing;record:CourtRecord;reduced?:boolean}=$props()
  let receipt=$derived(record.receipts[0])
  let focus=$state<HTMLElement>()
  async function commit(f:Finding,o:OrderId){record=stamp(record,'week/1/A',courtCase,f,o,hearing);await tick();focus?.focus()}
@@ -14,7 +15,7 @@
 <div class="hearing-panel">
  <div class="hearing-top"><span>{courtCase.id} · {courtCase.charge}</span><b>Monday • Theft desk</b></div>
  {#if receipt}
-  <div class="filed"><span class="filed-mark">Filed!</span><span class="speaker">Public record • {receipt.caseId}</span><h1 class="dialogue" tabindex="-1" bind:this={focus}>{receipt.instruction}</h1><p>{receipt.gag}</p><blockquote>{receipt.reply}</blockquote><p><b>{record.score.tp} trolling points · {record.score.heat} heat</b></p><p class="hint">One ruling. One receipt. The court will remember this.</p></div>
+  <Performance {receipt} {reduced}/>
  {:else if hearing.phase==='claim'||hearing.phase==='defence'}
   <div class="testimony"><span class="speaker">{hearing.phase==='claim'?courtCase.filer:courtCase.accused}</span>
   <h1 class="dialogue" tabindex="-1" bind:this={focus}>{hearing.phase==='claim'?courtCase.claim:courtCase.defence}</h1></div>
@@ -37,7 +38,7 @@
  {/if}
 </div>
 <style>
- .filed{position:relative;padding-top:25px}.filed-mark{display:block;width:120px;text-align:center;border:5px double #a4312c;color:#a4312c;font-weight:900;font-size:27px;transform:rotate(-9deg);margin-bottom:25px;animation:stamp-in .3s ease-out}blockquote{margin:18px 0;padding:18px;background:#e5dcf4;font:italic 21px/1.4 Georgia}@keyframes stamp-in{from{transform:scale(2) rotate(-18deg);opacity:0}to{transform:scale(1) rotate(-9deg);opacity:1}}
+
  .hearing-panel{width:100%}.hearing-top{display:flex;justify-content:space-between;gap:12px;font-size:12px;color:#705479;margin-bottom:25px}.hearing-top b{white-space:nowrap}
  .testimony{margin-bottom:24px}.exhibit-sheet{background:#fffaf0;padding:22px;border:2px solid #d0b58b;transform:rotate(-.5deg);margin-bottom:22px;box-shadow:4px 4px #d7c297}.exhibit-sheet>span{font-size:12px;color:#705479}.exhibit-sheet h1{margin-top:15px}
  p{font:18px/1.5 Georgia;max-width:65ch}summary{cursor:pointer;min-height:44px;font-size:14px}.secondary,.prank{border:2px solid #29203e;background:#e4dcfa;padding:12px 16px;border-radius:8px;min-height:48px;font-weight:750}

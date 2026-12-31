@@ -9,7 +9,7 @@ const receiptSchema=z.object({
 })
 export const saveSchema=z.object({
  version:z.literal(1),revision:z.number().int().nonnegative(),
- settings:z.object({reduced:z.boolean(),large:z.boolean(),untimed:z.boolean()}),
+ settings:z.object({reduced:z.boolean(),large:z.boolean(),untimed:z.boolean(),sound:z.boolean().default(false)}),
  progress:z.object({caseId:z.string().regex(/^([AB][1-7][1-4]|C[1-7])$/),phase:z.enum(['claim','defence','exhibit','question','reply','verdict','filed']),pressed:z.boolean().default(false),prank:z.enum(['Hit','Miss','Skip']).nullable().default(null),reply:z.string().max(600).default(''),score:scoreSchema,receipts:z.array(receiptSchema).max(21)})
 })
 export type Save=z.infer<typeof saveSchema>

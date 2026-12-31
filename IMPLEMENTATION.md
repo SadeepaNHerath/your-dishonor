@@ -31,3 +31,5 @@ F05 adds all ten order previews and all three liable parties. The pure scorer im
 F06 adds immutable, idempotent receipts and the animated stamp. Fourteen unit tests and seven browser tests passed locally. GitHub checks for F03–F05 reported browser timeouts on Linux. Investigating the shared CI issue before merging those features.
 
 F07 adds IndexedDB storage, revision conflict protection, portable JSON and save status. A browser test exposed a stale Saved indicator during queued writes. The indicator now waits for the latest write, and reload preserves the stamped receipt. Save recovery currently supports version 1.
+
+F08 adds a Motion stamp and prop performance with reduced-motion support. Original synthesized stamp, paper and spring sounds use Howler and start muted. Fifteen unit tests and eight browser tests passed. GitHub checks for F06 and F07 passed after the stable hover fix.
