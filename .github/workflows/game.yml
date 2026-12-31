@@ -39,7 +39,7 @@ jobs:
     runs-on: ubuntu-latest
     container:
       image: mcr.microsoft.com/playwright:v1.66.1-noble
-      options: --ipc=host
+      options: --init --ipc=host --user 1001
     defaults:
       run:
         working-directory: game
