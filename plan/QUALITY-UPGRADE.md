@@ -27,3 +27,5 @@ All scope above remains open until implemented and verified. Existing cartoons, 
 The sentencing reveal now focuses its containing region without scrolling to the receipt heading. It then brings the cartoon into view. Browser regression checks at 390 and 1366 pixel widths verify keyboard focus and the complete cartoon within an 844 pixel viewport. Svelte and TypeScript checks pass.
 
 This change is the first presentation fix. Reaction correctness, compact hearing layout and all gameplay expansion remain outstanding.
+
+Order reactions now select dialogue by punishment and finding. Kit's sandwich costume and telephone lines have separate handling. Existing filed receipts derive the corrected display on load. New reaction lines are currently text only. Matching existing voice clips remain available. A saved moon verdict was verified through browser reload, and all 53 unit tests passed. Further character-specific writing and matching audio remain to do.

@@ -7,14 +7,19 @@
  import ShareCard from './ShareCard.svelte'
  import PropWorkshop from './PropWorkshop.svelte'
  import type {Verdict} from '../domain/verdict'
+ import {week} from '../content/week'
+ import {reactionRecording,verdictReply} from '../domain/reactions'
  let {receipt,reduced=false}:{receipt:Verdict;reduced?:boolean}=$props()
+ let courtCase=$derived(week.find(c=>c.id===receipt.caseId))
+ let reply=$derived(courtCase?verdictReply(courtCase,receipt.finding,receipt.orderId):receipt.reply)
+ let recording=$derived(courtCase?reactionRecording(courtCase,receipt.finding,receipt.orderId):undefined)
  let reveal:HTMLElement
  let seal:HTMLElement
  onMount(()=>{
   reveal.focus({preventScroll:true})
   reveal.scrollIntoView({block:'start',behavior:'instant'})
   playSound('stamp')
-  const voice=setTimeout(()=>speakLine(receipt.caseId+'_reaction'+receipt.finding),800)
+  const voice=setTimeout(()=>{if(recording)speakLine(recording)},800)
   const cough=receipt.heat>=70?setTimeout(()=>playSound('cough'),750):undefined
   if(reduced||matchMedia('(prefers-reduced-motion: reduce)').matches)return ()=>{clearTimeout(cough);clearTimeout(voice);stopVoice()}
   const a=animate(seal,{transform:['scale(2.2) rotate(-18deg)','scale(.95) rotate(-9deg)','scale(1) rotate(-9deg)'],opacity:[0,1,1]},{duration:.38})
@@ -28,9 +33,9 @@
  <span class="speaker">Public record • {receipt.caseId}</span>
  <h1 class="dialogue">{receipt.instruction}</h1>
  <p>{receipt.gag}</p>
- <blockquote>{receipt.reply}</blockquote>
+ <blockquote>{reply}</blockquote>
  <p><b>{receipt.next.tp} trolling points · {receipt.next.heat} heat</b></p>
- <button class="quiet" onclick={()=>speakLine(receipt.caseId+'_reaction'+receipt.finding)}>Hear the reaction ↻</button>
+ {#if recording}<button class="quiet" onclick={()=>recording&&speakLine(recording)}>Hear the reaction ↻</button>{/if}
  <PropWorkshop order={receipt.orderId} {reduced}/>
  <ShareCard verdicts={[receipt]}/>
 </div>

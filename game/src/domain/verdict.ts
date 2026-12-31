@@ -1,5 +1,6 @@
 import {orders,responsible,type CourtCase,type Finding,type OrderId} from './content'
 import type {Hearing} from './hearing'
+import {verdictReply} from './reactions'
 export type ScoreState={heat:number;tp:number;streak:number;previous:string|null;counts:Record<string,number>}
 export const initialScore=():ScoreState=>({heat:15,tp:0,streak:0,previous:null,counts:{}})
 export function preview(s:ScoreState,c:CourtCase,finding:Finding,orderId:OrderId,prank:Hearing['prank'],invoke=false){
@@ -20,7 +21,7 @@ export function preview(s:ScoreState,c:CourtCase,finding:Finding,orderId:OrderId
  }
  const gain=Object.values(terms).reduce((a,b)=>a+b,0)
  return {caseId:c.id,finding,orderId,key,target:responsible(c,finding),instruction:orderId==='Gold'?c.goldPreviews[finding]:orderId==='Warning'?finding==='Acquit'?'Release the accused.':'Issue a warning.':responsible(c,finding)+' receives '+order.name.toLowerCase()+'.',
-  gag:orderId==='Gold'?c.gold:order.gag,reply:c.reactions[finding],heat,riot:heat===100,gain,terms,
+  gag:orderId==='Gold'?c.gold:order.gag,reply:verdictReply(c,finding,orderId),heat,riot:heat===100,gain,terms,
   next:{heat,tp:s.tp+gain,streak:streak%3,previous:key,counts:{...s.counts,[key]:count+1}} satisfies ScoreState}
 }
 export type Verdict=ReturnType<typeof preview>
