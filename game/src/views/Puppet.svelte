@@ -38,4 +38,10 @@
   {/if}
  </g>
 </svg>
-<style>svg{width:100%;height:100%;overflow:visible}.head{transform-origin:120px 175px}</style>
+<style>
+ svg{width:100%;height:100%;overflow:visible}.head{transform-origin:120px 175px}
+ .head{animation:ponder 7s ease-in-out infinite}
+ @keyframes ponder{0%,75%,100%{transform:rotate(0)}82%{transform:rotate(-3deg)}89%{transform:rotate(2deg)}}
+ :global(.reduced) .head{animation:none}
+ @media(prefers-reduced-motion:reduce){.head{animation:none}}
+</style>
