@@ -1,0 +1,18 @@
+import {test,expect} from '@playwright/test'
+test('custom terms change the preview and persist in a stamped sentence',async({page})=>{
+ await page.goto('/')
+ for(const name of ['Straight to the sandwich','Question the witness','Move on without a prank'])await page.getByRole('button',{name}).click()
+ const heat=await page.getByLabel('Predicted gallery heat').getAttribute('value')
+ await page.getByText('Add conditions to the sentence').click()
+ await page.getByLabel('Courtroom costume').selectOption('Chicken suit')
+ await page.getByLabel('Additional duty schedule').selectOption('Every Monday')
+ await page.getByLabel('Extra condition').selectOption('Apologise to the evidence')
+ await expect(page.getByLabel('Predicted gallery heat')).toHaveAttribute('value',String(Number(heat)+15))
+ await expect(page.locator('.receipt h2')).toContainText('chicken suit')
+ await page.getByRole('button',{name:'STAMP VERDICT'}).click()
+ await expect(page.locator('.performance h1')).toContainText('every monday')
+ await expect(page.getByText('Saved',{exact:true})).toBeVisible()
+ await page.reload()
+ await expect(page.locator('.performance h1')).toContainText('chicken suit')
+ await expect(page.locator('.performance')).toContainText('pockets for my appeal')
+})

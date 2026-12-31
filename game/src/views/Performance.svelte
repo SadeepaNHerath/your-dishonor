@@ -1,4 +1,5 @@
 <script lang="ts">
+ import {sentenceTerms} from '../domain/sentence'
  import {onMount} from 'svelte'
  import {animate} from 'motion'
  import {playSound} from '../platform/audio'
@@ -34,6 +35,7 @@
  <h1 class="dialogue">{receipt.instruction}</h1>
  <p>{receipt.gag}</p>
  <blockquote>{reply}</blockquote>
+ {#if sentenceTerms(receipt.sentence).reply}<blockquote>{sentenceTerms(receipt.sentence).reply}</blockquote>{/if}
  <p><b>{receipt.next.tp} trolling points · {receipt.next.heat} heat</b></p>
  {#if recording}<button class="quiet" onclick={()=>recording&&speakLine(recording)}>Hear the reaction ↻</button>{/if}
  <PropWorkshop order={receipt.orderId} {reduced}/>

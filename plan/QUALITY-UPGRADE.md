@@ -35,3 +35,7 @@ Returning petitions now persist as part of the court record and portable saves. 
 These consequences currently influence heat and trial testimony. They do not yet alter available endings, case generation, economics or combat. Those remain part of the larger story expansion.
 
 Final settlements now have twelve civic outcomes across the four final orders and three public support states. The statute answer changes the judicial terms, including self-application or reopening sentences under citizen supervision. A preview shows these terms before signing, and the postcard derives the same outcome from persisted record and answer. This is narrative branching. Actual reopened hearing gameplay and a subsequent government simulation remain unfinished.
+
+Sentence terms now support three extra duty schedules, three costumes and three conditions alongside unchanged defaults. Players can combine these terms with a base order, review the full sentence and heat change, and preserve it in saved receipts. Each added term raises heat by five. Base order durations remain explicit, and schedules apply to additional duties. Matching extra dialogue appears in the performance. The saved receipt deep-freezes sentence terms. All 56 unit tests, type checks and a browser preview/stamp/reload test pass.
+
+Costumes are currently specified in text rather than drawn on the character. Fifty base punishments, multiple simultaneous orders and dedicated combined animations remain outstanding.
