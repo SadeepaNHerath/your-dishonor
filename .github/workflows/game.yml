@@ -37,6 +37,9 @@ jobs:
   release-browsers:
     if: github.event_name == 'workflow_dispatch' || github.event_name == 'push'
     runs-on: ubuntu-latest
+    container:
+      image: mcr.microsoft.com/playwright:v1.66.1-noble
+      options: --ipc=host
     defaults:
       run:
         working-directory: game
@@ -48,7 +51,6 @@ jobs:
           cache: npm
           cache-dependency-path: game/package-lock.json
       - run: npm ci
-      - run: npx playwright install --with-deps chromium firefox webkit
       - run: npm run test:browser -- --workers=3
         env:
           PLAYWRIGHT_ALL_BROWSERS: '1'
