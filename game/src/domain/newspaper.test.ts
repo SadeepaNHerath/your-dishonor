@@ -16,3 +16,16 @@ describe('court newspaper',()=>{
   expect(frontPage(newRecord())).toBeUndefined()
  })
 })
+it('selects the latest riot of the requested day before a quiet ruling',async()=>{
+ const {dailyEdition}=await import('./newspaper')
+ const c=week[0], base=preview(initialScore(),c,'Guilty','Gold','Skip')
+ const r={score:base.next,receipts:[
+  {...base,id:'1/2/0',riot:true},
+  {...base,id:'1/2/1',riot:true},
+  {...base,id:'1/2/2',riot:false},
+  {...base,id:'1/3/0',riot:false}
+ ]}
+ expect(dailyEdition(r,2)?.id).toBe('1/2/1')
+ expect(dailyEdition(r,3)?.id).toBe('1/3/0')
+ expect(dailyEdition(r,4)).toBeUndefined()
+})

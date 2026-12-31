@@ -11,6 +11,7 @@
   <h2>{page.headline}</h2>
   <p>{page.deck}</p>
   <blockquote>“{page.quote}”</blockquote>
+  {#if page.correction}<p>{page.correction}</p>{/if}
   <p class="credit">Filed by our courtroom correspondent</p>
  </div>
 </details>

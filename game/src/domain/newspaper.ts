@@ -12,9 +12,15 @@ const byFinding:Record<Finding,string>={Guilty:'Accused receives order',Acquit:'
 export function newspaper(v:Verdict){
  return {headline:headlines[v.orderId],deck:byFinding[v.finding]+'. '+v.instruction,
   edition:v.riot?'Late edition · Gallery riot':'Court edition · Filed',
+  correction:v.riot?'Bea requests overtime. The gallery petitions for protective hats.':undefined,
   quote:v.reply}
 }
 export function frontPage(record:CourtRecord){
  const last=record.receipts.at(-1)
  return last?newspaper(last):undefined
+}
+
+export function dailyEdition(record:CourtRecord,day:number){
+ const dayReceipts=record.receipts.filter(r=>Number(r.id.split('/')[1])===day)
+ return [...dayReceipts].reverse().find(r=>r.riot)??dayReceipts.at(-1)
 }
