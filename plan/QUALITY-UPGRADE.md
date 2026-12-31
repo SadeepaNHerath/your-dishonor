@@ -1,0 +1,29 @@
+# Quality upgrade
+
+The target is an independently validated exceptional courtroom comedy game. A numeric rating is not established by automated checks.
+
+## Delivery scope
+
+- Repair mobile presentation, punishment reveal visibility and mismatched reactions.
+- Expand sentencing to 50 base punishments with combinations, conditions, durations and accessories.
+- Develop persistent character relationships, distinct personalities and courtroom interruptions.
+- Upgrade judge customisation, character expressions, speech animation, evidence illustrations, camera direction and individual gallery responses.
+- Build gavel combat with deflection, charged attacks, assistance, recess, destructible props and five distinct bosses.
+- Diversify hearings with investigation, manipulation, interrogation, double trials, optional timed emergencies, bribes, impostors and reverse trials.
+- Connect the five chapter story to persistent consequences and the judge's final trial.
+- Add judge ranks, unlockable equipment, decorations, achievements and secret cases.
+- Add verdict clips, daily challenges, sharing, moderated community cases, voting, weekly competitions and spectator participation.
+- Evaluate reusable technology through prototypes where required. Preserve the functioning Svelte foundation.
+- Playtest desktop and mobile, verify saved games, balance progression and seek independent player feedback.
+
+## Evidence and outstanding work
+
+Initial review reproduced a punishment reveal scrolling above the mobile viewport, reactions shared across unrelated orders, and 60 cases using generic file artwork. These are concrete first priorities.
+
+All scope above remains open until implemented and verified. Existing cartoons, ten orders and the seven day campaign provide the starting point. Human recordings were explicitly waived by the user.
+
+### Verified work
+
+The sentencing reveal now focuses its containing region without scrolling to the receipt heading. It then brings the cartoon into view. Browser regression checks at 390 and 1366 pixel widths verify keyboard focus and the complete cartoon within an 844 pixel viewport. Svelte and TypeScript checks pass.
+
+This change is the first presentation fix. Reaction correctness, compact hearing layout and all gameplay expansion remain outstanding.

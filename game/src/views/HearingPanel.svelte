@@ -25,7 +25,7 @@
  $effect(()=>{courtCase.id;storySeen=false})
  let receipt=$derived(record.receipts.find(r=>r.id===receiptId))
  let focus=$state<HTMLElement>()
- async function commit(f:Finding,o:OrderId){record=stamp(record,receiptId,courtCase,f,o,hearing,invoke);if(invoke)onlaw?.(true);invoke=false;await tick();focus?.focus()}
+ async function commit(f:Finding,o:OrderId){record=stamp(record,receiptId,courtCase,f,o,hearing,invoke);if(invoke)onlaw?.(true);invoke=false;await tick()}
  async function quickQuestion(){
   stopVoice()
   while(['claim','defence','exhibit'].includes(hearing.phase))hearing=hear(hearing,{type:'next'},courtCase)

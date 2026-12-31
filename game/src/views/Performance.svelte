@@ -8,10 +8,11 @@
  import PropWorkshop from './PropWorkshop.svelte'
  import type {Verdict} from '../domain/verdict'
  let {receipt,reduced=false}:{receipt:Verdict;reduced?:boolean}=$props()
- let heading:HTMLElement
+ let reveal:HTMLElement
  let seal:HTMLElement
  onMount(()=>{
-  heading.focus()
+  reveal.focus({preventScroll:true})
+  reveal.scrollIntoView({block:'start',behavior:'instant'})
   playSound('stamp')
   const voice=setTimeout(()=>speakLine(receipt.caseId+'_reaction'+receipt.finding),800)
   const cough=receipt.heat>=70?setTimeout(()=>playSound('cough'),750):undefined
@@ -21,11 +22,11 @@
  })
 
 </script>
-<div class="performance">
+<div class="performance" bind:this={reveal} tabindex="-1" role="region" aria-label={receipt.instruction}>
  <div class="seal" bind:this={seal}>Filed!</div>
  <VerdictTheatre {receipt} {reduced}/>
  <span class="speaker">Public record • {receipt.caseId}</span>
- <h1 class="dialogue" tabindex="-1" bind:this={heading}>{receipt.instruction}</h1>
+ <h1 class="dialogue">{receipt.instruction}</h1>
  <p>{receipt.gag}</p>
  <blockquote>{receipt.reply}</blockquote>
  <p><b>{receipt.next.tp} trolling points · {receipt.next.heat} heat</b></p>
@@ -35,6 +36,6 @@
 </div>
 <style>
  .performance>.speaker{display:block;margin-top:12px}
- .performance{position:relative;padding-top:25px}.seal{display:block;width:120px;text-align:center;border:5px double #a4312c;color:#a4312c;font-weight:900;font-size:27px;transform:rotate(-9deg);margin-bottom:25px}
+ .performance{scroll-margin-top:12px;position:relative;padding-top:25px}.seal{display:block;width:120px;text-align:center;border:5px double #a4312c;color:#a4312c;font-weight:900;font-size:27px;transform:rotate(-9deg);margin-bottom:25px}
  blockquote{margin:18px 0;padding:18px;background:#e5dcf4;font:italic 21px/1.4 Georgia}
 </style>
