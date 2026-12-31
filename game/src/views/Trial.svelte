@@ -1,4 +1,5 @@
 <script lang="ts">
+ import {consequenceText,publicSupport} from '../domain/consequences'
  import {trialLaw} from '../domain/trial'
  import type {CourtRecord} from '../domain/record'
  import type {LawBook} from '../domain/laws'
@@ -12,6 +13,15 @@
  <h1 class="dialogue">The law comes back.</h1>
  {#if record.receipts[0]}<Locker first={record.receipts[0]} trial/>{/if}
  {#if nell}<p class="breakfast">{nell==='Acquit'?'Nell brings a packed breakfast.':nell==='Guilty'?'Nell brings breakfast sealed as EVIDENCE.':'The mayor receives a bill for 200 breakfasts.'} She angles the tin towards Min.</p>{/if}
+ {#if record.petitions?.length}
+  <section aria-label="Testimony about your decisions">
+   <h2>The town takes the stand</h2>
+   {#each record.petitions as petition}
+    <blockquote><b>{petition.name} · Day {petition.day}</b><p>{consequenceText(petition)}</p><p>{petition.choice==='relief'?'“You listened when I came back. I will speak for you.”':'“You saw what happened and signed it again. I kept the receipt.”'}</p></blockquote>
+   {/each}
+   <p>{publicSupport(record)>0?'The public gallery asks for leniency.':publicSupport(record)<0?'The public gallery asks for your resignation.':'The public gallery is divided. Bea counts the raised hands twice.'}</p>
+  </section>
+ {/if}
  {#if law}
   <blockquote><b>{law[0]}</b><p>{law[1]} is entered into evidence.</p></blockquote>
   <p>Kit reads the rule back to you. “Still fond of your handwriting?”</p>

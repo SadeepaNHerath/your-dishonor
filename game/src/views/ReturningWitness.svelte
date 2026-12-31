@@ -1,20 +1,21 @@
 <script lang="ts">
  import {returningRequest} from '../domain/returns'
+ import {resolvePetition,consequenceText} from '../domain/consequences'
  import type {CourtRecord} from '../domain/record'
- let {record,day}:{record:CourtRecord;day:number}=$props()
+ let {record=$bindable(),day}:{record:CourtRecord;day:number}=$props()
  let request=$derived(returningRequest(record,day))
- let answer=$state<'file'|'clerk'|undefined>()
- $effect(()=>{day;answer=undefined})
+ let answer=$derived(record.petitions?.find(p=>p.day===day))
 </script>
 {#if request}
  <aside class="return">
   <p class="case-number">Returning witness · Request from yesterday</p>
   <b>{request.name}</b><p class="quote">“{request.line}”</p>
   {#if answer}
-   <p role="status">{answer==='file'?'Min files it under EXCELLENT QUESTION.':'Min takes the form. “I shall add it to the other form.”'}</p>
+   <p role="status">{consequenceText(answer)}</p>
   {:else}
-   <button onclick={()=>answer='file'}>File request</button>
-   <button onclick={()=>answer='clerk'}>Ask the clerk</button>
+   <p>Your reply changes tomorrow’s town and becomes evidence in your trial.</p>
+   <button onclick={()=>record=resolvePetition(record,day,'relief')}>Grant relief · Cool the gallery by 10</button>
+   <button onclick={()=>record=resolvePetition(record,day,'enforce')}>Enforce the order · Raise heat by 10, up to 99</button>
   {/if}
  </aside>
 {/if}

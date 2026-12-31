@@ -29,3 +29,7 @@ The sentencing reveal now focuses its containing region without scrolling to the
 This change is the first presentation fix. Reaction correctness, compact hearing layout and all gameplay expansion remain outstanding.
 
 Order reactions now select dialogue by punishment and finding. Kit's sandwich costume and telephone lines have separate handling. Existing filed receipts derive the corrected display on load. New reaction lines are currently text only. Matching existing voice clips remain available. A saved moon verdict was verified through browser reload, and all 53 unit tests passed. Further character-specific writing and matching audio remain to do.
+
+Returning petitions now persist as part of the court record and portable saves. Granting relief lowers heat by 10, while enforcing raises it by 10 capped at 99 so this interaction does not bypass the sentencing riot transition. Each of ten orders has two town outcomes, available throughout the week in the town record. Final trial testimony quotes these decisions and reports public support. Choices cannot be repeated for heat changes. Unit verification covers subsequent sentencing preserving petitions. Browser verification covers answering a petition, saving, reloading and preventing a second response. All 54 unit tests and type checks pass.
+
+These consequences currently influence heat and trial testimony. They do not yet alter available endings, case generation, economics or combat. Those remain part of the larger story expansion.
