@@ -3,7 +3,7 @@ import type {CourtCase,Finding,OrderId} from './content'
 import type {Hearing} from './hearing'
 import type {Sentence} from './sentence'
 import type {Petition} from './consequences'
-export type CourtRecord={petitions?:Petition[];score:ScoreState;receipts:Readonly<Verdict & {id:string;filedAt?:number;prank?:Hearing['prank']}>[]}
+export type CourtRecord={reviews?:import('./reviews').Review[];petitions?:Petition[];score:ScoreState;receipts:Readonly<Verdict & {id:string;filedAt?:number;prank?:Hearing['prank']}>[]}
 export const newRecord=():CourtRecord=>({score:initialScore(),receipts:[]})
 export function stamp(record:CourtRecord,id:string,c:CourtCase,f:Finding,o:OrderId,hearing:Hearing,invoke=false,sentence?:Sentence):CourtRecord{
  if(hearing.caseId!==c.id||hearing.phase!=='verdict'||hearing.prank===null||record.receipts.some(r=>r.id===id))return record
