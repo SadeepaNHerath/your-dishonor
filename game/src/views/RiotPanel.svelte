@@ -1,4 +1,5 @@
 <script lang="ts">
+ import {bossAbilities,canUseBossAbility,useBossAbility} from '../domain/boss-abilities'
  import {bosses} from '../domain/bosses'
  import {onMount} from 'svelte'
  import {resolveBeat,timedStrike,callBea,chargedSlam,drawCurtain,emergencyRecess,resumeRiot,type Riot} from '../domain/riot'
@@ -7,6 +8,7 @@
  import GavelImpact from './GavelImpact.svelte'
  let {riot=$bindable(),untimed=false,reduced=false,lastOrder='the last order',onfinish}:{riot:Riot;untimed?:boolean;reduced?:boolean;lastOrder?:string;onfinish:()=>void}=$props()
  let boss=$derived(riot.boss===undefined?undefined:bosses[riot.boss])
+ let bossAbility=$derived(riot.boss===undefined?undefined:bossAbilities[riot.boss])
  let arcade:HTMLDialogElement
  let impact=$state<{hit:boolean;combo:number;id:number}|undefined>()
  let impactTimer:ReturnType<typeof setTimeout>|undefined
@@ -55,6 +57,14 @@
   if(next===riot)return
   riot=next;combatMessage='The courtroom curtain covers two missed attacks. The curtain may require repairs.'
  }
+ function bossMove(){
+  const next=useBossAbility(riot)
+  if(next===riot)return
+  const advanced=next.beat!==riot.beat
+  riot=next;combatMessage=bossAbility?.description??'The gallery accepts your request.'
+  playSound('paper')
+  if(advanced)after()
+ }
  function pause(){clear();riot={...riot,paused:true};ready=false}
  function recess(){
   const next=emergencyRecess(riot)
@@ -62,7 +72,7 @@
   clear();riot=next;ready=false
  }
  function resume(){riot=resumeRiot(riot);cue()}
- function key(e:KeyboardEvent){if(e.repeat||(document.querySelector('dialog[open]')!==arcade))return;if(e.key.toLowerCase()==='r'){e.preventDefault();recess();return}if(e.key.toLowerCase()==='c'){e.preventDefault();scenery();return}if(e.key.toLowerCase()==='s'){e.preventDefault();slam();return}if(e.key.toLowerCase()==='b'){e.preventDefault();assist();return}const n=Number(e.key);if(n>=1&&n<=3){e.preventDefault();swing(n-1)}}
+ function key(e:KeyboardEvent){if(e.repeat||(document.querySelector('dialog[open]')!==arcade))return;if(e.key.toLowerCase()==='g'){e.preventDefault();bossMove();return}if(e.key.toLowerCase()==='r'){e.preventDefault();recess();return}if(e.key.toLowerCase()==='c'){e.preventDefault();scenery();return}if(e.key.toLowerCase()==='s'){e.preventDefault();slam();return}if(e.key.toLowerCase()==='b'){e.preventDefault();assist();return}const n=Number(e.key);if(n>=1&&n<=3){e.preventDefault();swing(n-1)}}
  onMount(()=>{mode=untimed;arcade.showModal();playSound('sticks');cue();return ()=>{clear();clearTimeout(impactTimer);arcade.close()}})
 </script>
 <svelte:window onkeydown={key} onblur={pause}/>
@@ -86,6 +96,11 @@
   <p aria-live="polite">{boss && riot.beat>=6?boss.prop:threats[riot.beat]} · {lanes[riot.lanes[riot.beat]]} lane</p>
   <div class="lanes">{#each lanes as lane,i}<button class={{active:ready&&riot.lanes[riot.beat]===i}} onclick={()=>swing(i)}>{lane}<small>Key {i+1}</small></button>{/each}</div>
   <p>{riot.hits} hits · Combo {riot.combo}</p>
+  {#if bossAbility && riot.beat>=6}
+   <button class="secondary boss-move" disabled={!canUseBossAbility(riot)} onclick={bossMove}>
+    {bossAbility.name} <small>Key G · {riot.bossMoveUsed?'Used this riot':bossAbility.description}</small>
+   </button>
+  {/if}
   <div class="abilities">
    <button class="primary" disabled={(riot.charge??0)<3} onclick={slam}>Charged slam · {riot.charge??0}/3 <small>Key S · Clears the current attack in every lane</small></button>
    <button class="secondary" disabled={riot.sceneryUsed} onclick={scenery}>Draw curtain <small>Key C · Covers two misses per riot</small></button>
@@ -104,6 +119,7 @@
  .arcade{position:fixed;inset:0;margin:0;width:100vw;height:100dvh;max-width:none;max-height:none;border:0;border-radius:0;box-shadow:none;background:radial-gradient(ellipse at top,#e0c3e6,#b499c8 70%,#8b709f);padding:clamp(14px,4vw,44px);overflow:auto}
  .arcade[open]{display:flex;align-items:safe center;justify-content:center}
  .riot-panel{width:min(100%,850px);background:#fff2d2;border:4px solid #29203e;border-radius:14px;padding:clamp(14px,3vw,30px);box-shadow:7px 8px #493b62}
+ .boss-move{width:100%;padding:12px;border:2px solid #7967aa;border-radius:8px;margin-bottom:12px}.boss-move small{display:block}.boss-move:disabled{opacity:.55}
  .boss{padding:12px;background:#e5dcf4;border-left:5px solid #7967aa;font:17px/1.4 Georgia}
  .stage-wrap{position:relative}
  .abilities{display:flex;gap:10px;flex-wrap:wrap}.abilities button{flex:1;min-width:180px;padding:12px;border:2px solid #29203e;border-radius:8px;min-height:60px}.abilities small{display:block;font-size:12px;font-weight:400;margin-top:5px}
