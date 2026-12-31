@@ -22,6 +22,7 @@ jobs:
       - run: npm ci
       - run: npm run check
       - run: npm test
+      - run: npm run check:voices
       - run: npm run build
       - run: npm run test:smoke
       - run: npx playwright install --with-deps chromium

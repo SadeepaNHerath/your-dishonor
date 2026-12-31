@@ -74,7 +74,7 @@
   const c=week.find(c=>c.id===s.progress.caseId)
   if(!c)throw new Error('This hearing is unavailable.')
   campaign=s.campaign??newCampaign();wig=s.wig;riot=s.riot;lawBook=s.lawBook??newLawBook();answer=s.answer;archive=s.archive??emptyArchive();ending=s.ending
-  hearing={caseId:c.id,phase:s.progress.phase==='filed'?'verdict':s.progress.phase,pressed:s.progress.pressed,prank:s.progress.prank,reply:s.progress.reply}
+  hearing={caseId:c.id,phase:s.progress.phase==='filed'?'verdict':s.progress.phase,pressed:s.progress.pressed,inspected:s.progress.inspected,prank:s.progress.prank,reply:s.progress.reply}
   record={score:s.progress.score,receipts:s.progress.receipts}
   reduced=s.settings.reduced;large=s.settings.large;untimed=s.settings.untimed;sound=s.settings.sound;musicOn=s.settings.music??false;voiceOn=s.settings.voice??false;musicPreference=musicOn;voicePreference=voiceOn;musicLevel=s.settings.musicLevel??.32;voiceLevel=s.settings.voiceLevel??.85;setVoiceLevel(voiceLevel);setMusic(musicOn);setVoice(voiceOn);setMusicLevel(musicLevel);volume=s.settings.volume??.45;fast=s.settings.fast??false;setVolume(volume);setSound(sound)
   screen=s.screen??(riot?'riot':c.id.startsWith('C')&&s.progress.phase==='filed'&&campaign.day<7&&lawBook.chosen.length===campaign.day-1?'statute':campaign.offers.length>1 && s.progress.phase==='claim' && !s.progress.pressed ? 'folders':'hearing');revision=s.revision
@@ -83,7 +83,7 @@
   loadSave().then(s=>{if(s)restore(s)}).catch(()=>{status='Saved record could not be opened. Export or continue in temporary mode.'}).finally(()=>ready=true)
  })
  function snapshot():Save{
-  return {version:1,answer,archive,ending,wig,screen:screen==='title'||screen==='opening'||screen==='court'?'hearing':screen,campaign,riot,lawBook,revision:(revision??-1)+1,settings:{reduced,large,untimed,sound,volume,fast,music:musicOn,voice:voiceOn,musicLevel,voiceLevel},progress:{caseId:hearing.caseId,phase:record.receipts.some(r=>r.id===receiptId)?'filed':hearing.phase,pressed:hearing.pressed,prank:hearing.prank,reply:hearing.reply,score:record.score,receipts:record.receipts}}
+  return {version:1,answer,archive,ending,wig,screen:screen==='title'||screen==='opening'||screen==='court'?'hearing':screen,campaign,riot,lawBook,revision:(revision??-1)+1,settings:{reduced,large,untimed,sound,volume,fast,music:musicOn,voice:voiceOn,musicLevel,voiceLevel},progress:{caseId:hearing.caseId,phase:record.receipts.some(r=>r.id===receiptId)?'filed':hearing.phase,pressed:hearing.pressed,inspected:hearing.inspected,prank:hearing.prank,reply:hearing.reply,score:record.score,receipts:record.receipts}}
  }
  function persist(){
   const s=snapshot()

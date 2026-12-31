@@ -1,8 +1,9 @@
 <script lang="ts">
+ import EvidenceChallenge from './EvidenceChallenge.svelte'
  import ExhibitArt from './ExhibitArt.svelte'
  import {playSound} from '../platform/audio'
  import type {CourtCase} from '../domain/content'
- let {courtCase}:{courtCase:CourtCase}=$props()
+ let {courtCase,inspected=false,oninspect}:{courtCase:CourtCase;inspected?:boolean;oninspect:()=>void}=$props()
  let back=$state(false)
  $effect(()=>{courtCase.id;back=false})
  function turn(){back=!back;playSound('paper')}
@@ -17,6 +18,7 @@
   </div>
  </div>
  <button class="turn" onclick={turn}>{back?'Turn to the front':'Turn the exhibit over'} <span aria-hidden="true">↻</span></button>
+ <EvidenceChallenge {courtCase} {inspected} {oninspect}/>
 </div>
 <style>
  .exhibit-sheet{background:#fffaf0;padding:20px;border:2px solid #d0b58b;margin-bottom:20px;box-shadow:4px 4px #d7c297}

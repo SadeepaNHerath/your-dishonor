@@ -3,6 +3,7 @@
  import {speakLine,stopVoice} from '../platform/score'
  import {stamp,type CourtRecord} from '../domain/record'
  import type {Finding,OrderId} from '../domain/content'
+ import EvidenceChallenge from './EvidenceChallenge.svelte'
  import EvidenceDesk from './EvidenceDesk.svelte'
  import StoryScene from './StoryScene.svelte'
  import Performance from './Performance.svelte'
@@ -10,9 +11,12 @@
  import {pranks,type CourtCase} from '../domain/content'
  import {hear,type Hearing,type HearingAction} from '../domain/hearing'
  let {courtCase,hearing=$bindable(),record=$bindable(),reduced=false,fast=false,oncontinue,receiptId,day=1,law,onlaw}:{courtCase:CourtCase;hearing:Hearing;record:CourtRecord;reduced?:boolean;fast?:boolean;oncontinue?:()=>void;receiptId:string;day?:number;law?:string;onlaw?:(v:boolean)=>void}=$props()
- $effect(()=>{
+ let spokenLine=$derived.by(()=>{
   const part=hearing.phase==='claim'?'claim':hearing.phase==='defence'?'defence':hearing.phase==='question'&&hearing.pressed?'press':hearing.phase==='reply'?'prank'+courtCase.prankReplies.indexOf(hearing.reply):undefined
-  if(part)speakLine(courtCase.id+'_'+part)
+  return part?courtCase.id+'_'+part:undefined
+ })
+ $effect(()=>{
+  if(spokenLine)speakLine(spokenLine)
   else stopVoice()
   return stopVoice
  })
@@ -23,10 +27,11 @@
  let focus=$state<HTMLElement>()
  async function commit(f:Finding,o:OrderId){record=stamp(record,receiptId,courtCase,f,o,hearing,invoke);if(invoke)onlaw?.(true);invoke=false;await tick();focus?.focus()}
  async function quickQuestion(){
+  stopVoice()
   while(['claim','defence','exhibit'].includes(hearing.phase))hearing=hear(hearing,{type:'next'},courtCase)
   await tick();focus?.focus()
  }
- async function act(a:HearingAction){hearing=hear(hearing,a,courtCase);await tick();focus?.focus()}
+ async function act(a:HearingAction){if(a.type==='next')stopVoice();hearing=hear(hearing,a,courtCase);await tick();focus?.focus()}
 </script>
 <div class="hearing-panel">
  <div class="hearing-top"><span>{courtCase.id} · {courtCase.charge}</span><b>{['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'][day-1]} • {courtCase.id.startsWith('A')?'Theft':courtCase.id.startsWith('B')?'Complaint':'Story'} desk</b></div>
@@ -45,6 +50,7 @@
    <p><b>Exhibit</b> · {courtCase.exhibit}</p>
    <details><summary>Describe the exhibit</summary><p>{courtCase.exhibitAlt}</p></details>
   </div>
+  <EvidenceChallenge {courtCase} inspected={hearing.inspected} oninspect={()=>hearing=hear(hearing,{type:'inspect'},courtCase)}/>
   <button class="primary" onclick={quickQuestion}>Question the witness <span>→</span></button>
  {:else if hearing.phase==='claim'||hearing.phase==='defence'}
   <div class="testimony"><span class="speaker">{hearing.phase==='claim'?courtCase.filer:courtCase.accused}</span>
@@ -52,11 +58,12 @@
   <button class="quiet" onclick={()=>speakLine(courtCase.id+'_'+hearing.phase)}>Hear it again ↻</button>
   <button class="primary" onclick={()=>act({type:'next'})}>{hearing.phase==='claim'?'Hear the defence':'Examine evidence'} <span>→</span></button>
  {:else if hearing.phase==='exhibit'}
-  <h1 class="dialogue" tabindex="-1" bind:this={focus}>A very inconvenient timestamp</h1><EvidenceDesk {courtCase}/>
+  <h1 class="dialogue" tabindex="-1" bind:this={focus}>A very inconvenient timestamp</h1><EvidenceDesk {courtCase} inspected={hearing.inspected} oninspect={()=>hearing=hear(hearing,{type:'inspect'},courtCase)}/>
   <button class="primary" onclick={()=>act({type:'next'})}>Question the witness <span>→</span></button>
  {:else if hearing.phase==='question'}
   <h1 class="dialogue" tabindex="-1" bind:this={focus}>{hearing.pressed?courtCase.press:'Any questions, Your Dishonor?'}</h1>
   {#if !hearing.pressed}<button class="secondary" onclick={()=>act({type:'press'})}>Press the witness</button>{:else}<p class="hint">Min underlines something in her notes. That sounded like a hint.</p>{/if}
+  {#if hearing.inspected}<p class="hint">Min’s note: Try <b>{courtCase.bestPrank}</b>.</p>{/if}
   <p>One bench prank per hearing. Make it count.</p><div class="prank-options">{#each pranks as p,i}<button class="prank" onclick={()=>act({type:'prank',index:i})}><span>{['✋','¶','⚑'][i]}</span>{p}</button>{/each}</div>
   <button class="quiet" onclick={()=>act({type:'skip'})}>Move on without a prank</button><small class="hint">Skip gives up the 30 TP prank bonus and resets your streak.</small>
  {:else if hearing.phase==='reply'}

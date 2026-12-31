@@ -37,7 +37,7 @@ test('Player 2 explores both sides of the exhibit',async({page})=>{
  await page.getByRole('button',{name:'Turn the exhibit over'}).click()
  await expect(page.getByText('Notes on the back')).toBeVisible()
  await page.getByRole('button',{name:'Turn to the front'}).click()
- await expect(page.getByText('Filed evidence')).toBeVisible()
+ await expect(page.getByText('Filed evidence',{exact:true})).toBeVisible()
  await page.getByRole('button',{name:'Question the witness'}).click()
  await expect(page.getByRole('button',{name:'Press the witness'})).toBeVisible()
 })
