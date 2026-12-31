@@ -77,3 +77,5 @@ The next campaign week now opens a civic council based on the previous ending, p
 A later week now follows the previous settlement with seven authored audit hearings, an ending-specific opening and a distinct final decision. The scene reset found during browser testing was fixed by keeping each hearing panel scoped to its receipt. A complete second-week browser playthrough covers the transition and ending. The new audit scenes are text-only.
 
 Campaign simulations and an opt-in playtest feedback form support further balance and usability work. The simulator uses the game's scoring functions and reports modeled outcomes, while the feedback protocol describes collecting independent observations.
+
+The third week opens a ballot docket with seven new story hearings, council agendas and final orders. The council recalls the last decision from the previous term. Older saves remain compatible. Later weeks reuse this ballot arc with the previous council result and the current settlement. A full third-week browser playthrough covers the new ending.

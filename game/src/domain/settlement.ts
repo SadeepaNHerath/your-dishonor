@@ -9,6 +9,12 @@ const civicTerms=[
  ['Passengers win a free lunch allowance before Quill can sell subscriptions. He invoices the negotiating table.','Quill keeps the lease, subject to monthly public accounts. Min requests the original receipts.','Quill keeps the lease. The witnesses refuse subscriptions and open a rival breakfast cooperative.'],
  ['The witnesses take turns paying your lunch debt. Your first free afternoon is spent washing their plates.','You pay the daily crew shift. Min establishes a transparent fund so the town can help.','You pay the debt under supervision. The witnesses appoint Bea to collect it and elect a replacement judge.']
 ] as const
+const ballotTerms=[
+ ['The passengers elect a board to administer the crossing fund. Bea keeps the public ballot box.','The board controls the fund under a public register.','The voters remove you from the board and elect Bea.'],
+ ['The town votes to close the election account and maintain the bridge itself.','Min closes the account after posting the final balance.','The passengers appoint a new clerk to close the account.'],
+ ['The passengers negotiate a monthly public ballot on the lease. Quill invoices the meeting.','The lease survives with open ballots and public accounts.','The passengers reject the private count and appoint their own observers.'],
+ ['The crew offers to help pay the election debt. You wash the ballot box.','Your office pays the debt into the public fund.','Your office pays under supervision. Bea signs the receipt.']
+] as const
 export function settlement(record:CourtRecord,id:EndingId,answer?:TrialAnswer){
  const support=publicSupport(record)
  const relieved=record.petitions?.filter(p=>p.choice==='relief').length??0
@@ -20,6 +26,6 @@ export function settlement(record:CourtRecord,id:EndingId,answer?:TrialAnswer){
    ?'You repeal the law in public. Its affected sentences reopen, and your next judgments require a citizen countersignature.'
    :'The final settlement proceeds without a ruling on the statute.'
  const office=support<0?'The town votes to replace you.':answer==='tear'?'You keep the bench under public supervision.':support>0?'The town asks you to stay on the bench.':'You remain in office with a public review next month.'
- return {support,relieved,enforced,terms:civicTerms[id][position],law,office,
+ return {support,relieved,enforced,terms:((record.civic?.term??1)>=2?ballotTerms:civicTerms)[id][position],law,office,
   title:support>0?'A town willing to help':support<0?'A town demanding change':'A divided town'}
 }
