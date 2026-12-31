@@ -11,3 +11,7 @@ Run `npm run check:voices` from the game directory to check that every dialogue 
 To regenerate music, install NumPy and ffmpeg, then run `python3 scripts/make-score.py`.
 
 To regenerate dialogue, install kokoro-onnx, NumPy and ffmpeg in a local Python environment. Obtain the model and voice files from the upstream release. Set `KOKORO_MODEL` and `KOKORO_VOICES` to their paths. Run `node scripts/export-voices.mjs`, then `python3 scripts/render-voices.py`. Existing clips are skipped. Remove the specific clip before rendering a changed line. Run the voice check and listen to changed lines before committing them.
+
+## Recorded performances
+
+The [casting sheets](casting/README.md) contain the recurring characters’ spoken lines and instructions for importing authorised recordings. Imported takes play in place of the matching synthesized clips. No human recordings are included yet.

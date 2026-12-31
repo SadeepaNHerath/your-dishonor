@@ -30,3 +30,5 @@ dialog input[type=range]{width:min(180px,45%);height:auto}
 .desk:has(.postcard)>*{width:100%;min-width:0}
 /* The riot is its own full-viewport scene. */
 .arcade .theatre svg{max-height:42dvh}
+
+.desk:has(.reel){flex-direction:column;align-items:stretch;gap:14px}

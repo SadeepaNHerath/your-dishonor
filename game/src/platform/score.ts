@@ -1,4 +1,5 @@
 import {Howl} from 'howler'
+import {recordedLines} from '../content/recordings'
 type Track='court'|'riot'|'verdict'
 let musicOn=false
 let voiceOn=false
@@ -33,11 +34,19 @@ export function speakLine(id:string){
  stopVoice()
  if(!voiceOn||!(/^(opening[0-5])$/.test(id)||/^([AB][1-7][1-4]|C[1-7])_(claim|defence|press|prank[0-2]|reaction(Guilty|Acquit|Blame)|scene[0-9]+)$/.test(id)))return
  const token=voiceToken
- const audio=new Audio(import.meta.env.BASE_URL+'voices/'+id+'.mp3')
- audio.volume=voiceLevel
- voice=audio
- if(active)music(active).volume(level*.35)
- const finish=()=>{if(token===voiceToken){voice=undefined;if(active)music(active).volume(level)}}
- audio.onended=finish;audio.onerror=finish
- audio.play().catch(finish)
+ function start(recorded:boolean){
+  const folder=recorded?'performances/':'voices/'
+  const audio=new Audio(import.meta.env.BASE_URL+folder+id+'.mp3')
+  audio.volume=voiceLevel
+  voice=audio
+  if(active)music(active).volume(level*.35)
+  const finish=()=>{if(token===voiceToken&&voice===audio){voice=undefined;if(active)music(active).volume(level)}}
+  audio.onended=finish
+  audio.onerror=()=>{
+   if(recorded&&token===voiceToken){audio.pause();start(false)}
+   else finish()
+  }
+  audio.play().catch(finish)
+ }
+ start(recordedLines.has(id))
 }
