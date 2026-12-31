@@ -10,6 +10,8 @@ export function nearbyNote(text:string):string|undefined{
   const shifted=((Number(h)%12)*60+Number(m)+10)%(12*60)
   return String(Math.floor(shifted/60)||12)+':'+String(shifted%60).padStart(2,'0')
  })
+ const spoon=/\bgive me back my spoon\b/i
+ if(spoon.test(text))return text.replace(spoon,m=>m.replace(/spoon/i,'fork'))
  const forgotToEmpty=/\bforgot to empty\b/i
  if(forgotToEmpty.test(text))return text.replace(forgotToEmpty,m=>m.replace(/empty/i,'fill'))
  const pairs=[['left','right'],['front','back'],['before','after'],['open','closed'],['first','last'],['inside','outside'],['underneath','above'],['below','above'],['top','bottom']]
