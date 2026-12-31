@@ -4,7 +4,7 @@ import {editionName} from './catalog'
 export const durations=['As ordered','One afternoon','Every Monday','Until the moon apologises'] as const
 export const costumes=['Court clothes','Chicken suit','Traffic cone','Royal bathrobe'] as const
 export const conditions=['No extra condition','Apologise to the evidence','Bring a signed permission slip','Provide emotional support to a sandwich'] as const
-export const sentenceSchema=z.object({duration:z.enum(durations),costume:z.enum(costumes),condition:z.enum(conditions),edition:z.number().int().min(0).max(4).optional(),additional:z.enum(orderIds).optional()})
+export const sentenceSchema=z.object({duration:z.enum(durations),costume:z.enum(costumes),condition:z.enum(conditions),edition:z.number().int().min(0).max(4).optional(),additional:z.enum(orderIds).optional(),counter:z.enum(['Guilty','Acquit']).optional()})
 export type Sentence=z.infer<typeof sentenceSchema>
 export function plainSentence():Sentence{return {duration:durations[0],costume:costumes[0],condition:conditions[0],edition:0}}
 export function sentenceTerms(s?:Sentence,order?:OrderId){

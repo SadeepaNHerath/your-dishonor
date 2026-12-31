@@ -1,4 +1,5 @@
 <script lang="ts">
+ import {counterclaim} from '../domain/double'
  import {editions} from '../domain/catalog'
  import {durations,costumes,conditions,plainSentence,type Sentence} from '../domain/sentence'
  import {orders,findings,type CourtCase,type Finding,type OrderId} from '../domain/content'
@@ -19,6 +20,18 @@
  <h1 class="dialogue">The court has heard enough.</h1>
  <fieldset><legend>Who pays?</legend><div class="choices">{#each findings as f}<button class={{selected:finding===f}} aria-pressed={finding===f} onclick={()=>finding=f}>{labels[f]}<small>{f==='Acquit'?'Court pays':f==='Blame'?courtCase.filer:courtCase.accused}</small></button>{/each}</div></fieldset>
  <fieldset><legend>Choose the order</legend><div class="order-options">{#each available as o}<button class={{selected:order===o.id}} aria-pressed={order===o.id} onclick={()=>{order=o.id;sentence.edition=0;if(sentence.additional===order)sentence.additional=undefined}}>{o.id==='Gold'?courtCase.gold:o.name}{#if o.id===courtCase.fit}<small>★ Fits the exhibit</small>{/if}</button>{/each}</div></fieldset>
+ {#if counterclaim(courtCase.id)}
+  <fieldset class="counterclaim">
+   <legend>Counterclaim against {courtCase.filer}</legend>
+   <p>{counterclaim(courtCase.id)}</p>
+   <div class="choices">
+    <button class={{selected:sentence.counter==='Guilty'}} aria-pressed={sentence.counter==='Guilty'} onclick={()=>sentence.counter='Guilty'}>Hold responsible <small>Heat +5</small></button>
+    <button class={{selected:sentence.counter==='Acquit'}} aria-pressed={sentence.counter==='Acquit'} onclick={()=>sentence.counter='Acquit'}>Clear the filer <small>Heat −5</small></button>
+    <button class={{selected:!sentence.counter}} aria-pressed={!sentence.counter} onclick={()=>sentence.counter=undefined}>Dismiss counterclaim</button>
+   </div>
+   <small>Deciding the counterclaim earns 10 points.</small>
+  </fieldset>
+ {/if}
  {#if !all}<button class="quiet" onclick={()=>all=true}>All 10 orders</button>{/if}
  <details class="sentence-builder">
   <summary>Add conditions to the sentence</summary>
@@ -38,6 +51,7 @@
  <p class="hint">Review the responsible party before stamping. Your ruling will become public record.</p>
 </div>
 <style>
+ .counterclaim{background:#e5dcf4;padding:12px;border:2px solid #7967aa;border-radius:8px}.counterclaim p{font:17px/1.4 Georgia}
  .sentence-builder{border:2px solid #7967aa;border-radius:8px;padding:12px;margin:18px 0;background:#e5dcf4}summary{cursor:pointer;min-height:44px;font-weight:700}label{display:block;margin:12px 0}select{display:block;width:100%;min-height:44px;font:inherit;background:#fffaf0;color:#29203e;border:2px solid #7967aa;border-radius:6px;padding:8px}
  .stamp-button{display:block;background:#a4312c;color:#fff4d5;box-shadow:4px 5px #29203e;font-weight:900;letter-spacing:.06em;padding:18px 28px;transform:rotate(-2deg)}
  fieldset{border:0;padding:0;margin:22px 0}legend{font-weight:800;font-size:14px;margin-bottom:10px}.choices,.order-options{display:flex;gap:10px;flex-wrap:wrap}

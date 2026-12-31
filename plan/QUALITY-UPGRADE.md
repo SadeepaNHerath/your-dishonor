@@ -51,3 +51,5 @@ The sentencing catalog now offers 50 named variants across ten order families. P
 Cross examination now lets players compare two accounts against the exhibit in fast and standard hearings. Wrong answers provide feedback and can be retried. Resolving the contradiction awards ten points once at sentencing and persists through reload. Existing saves accept missing cross examination fields. All 63 unit tests, type checks and the focused browser save test pass.
 
 This is a single investigation mechanic. Double trials, bribes, impostors and reverse trials remain outstanding.
+
+Six complaint cases now include an authored counterclaim. Players can independently clear or hold the filer responsible, or dismiss the counterclaim. The decision changes heat and awards ten points once for deciding it. The verdict and saved receipt retain the second decision. Unit and browser tests cover independent findings and reload. Other hearing formats remain open.
