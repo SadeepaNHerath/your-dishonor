@@ -8,6 +8,7 @@
     "build": "vite build",
     "preview": "vite preview",
     "check": "svelte-check --tsconfig ./tsconfig.app.json && tsc -p tsconfig.node.json",
+    "check:voices": "node scripts/export-voices.mjs --check",
     "test:smoke": "node scripts/check-build.mjs",
     "test": "vitest run",
     "storybook": "storybook dev -p 6006",

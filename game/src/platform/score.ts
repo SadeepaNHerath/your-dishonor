@@ -1,0 +1,43 @@
+import {Howl} from 'howler'
+type Track='court'|'riot'|'verdict'
+let musicOn=false
+let voiceOn=false
+let level=.32
+let voiceLevel=.85
+let active:Track|undefined
+const tracks:Partial<Record<Track,Howl>>={}
+let voice:HTMLAudioElement|undefined
+let voiceToken=0
+function music(track:Track){
+ return tracks[track]??=new Howl({src:[import.meta.env.BASE_URL+'music/'+track+'.mp3'],loop:true,volume:0,html5:true})
+}
+export function setMusic(on:boolean){musicOn=on;if(!on){for(const t of Object.values(tracks))t.stop();active=undefined}}
+export function setMusicLevel(v:number){level=Math.min(1,Math.max(0,v));if(active)music(active).volume(level*(voice?0.35:1))}
+export function setVoiceLevel(v:number){voiceLevel=Math.min(1,Math.max(0,v));if(voice)voice.volume=voiceLevel}
+export function setVoice(on:boolean){voiceOn=on;if(!on)stopVoice()}
+export function playTrack(track:Track){
+ if(!musicOn||active===track)return
+ const oldTrack=active
+ const old=oldTrack?tracks[oldTrack]:undefined
+ active=track
+ const next=music(track)
+ next.volume(level*(voice?.src?.length?0.35:1));next.play()
+ if(old){old.fade(old.volume(),0,250);setTimeout(()=>{if(active!==oldTrack)old.stop()},300)}
+}
+export function stopVoice(){
+ voiceToken++
+ if(voice){voice.pause();voice=undefined}
+ if(active)music(active).volume(level)
+}
+export function speakLine(id:string){
+ stopVoice()
+ if(!voiceOn||!(/^(opening[0-5])$/.test(id)||/^([AB][1-7][1-4]|C[1-7])_(claim|defence|press|prank[0-2]|reaction(Guilty|Acquit|Blame)|scene[0-9]+)$/.test(id)))return
+ const token=voiceToken
+ const audio=new Audio(import.meta.env.BASE_URL+'voices/'+id+'.mp3')
+ audio.volume=voiceLevel
+ voice=audio
+ if(active)music(active).volume(level*.35)
+ const finish=()=>{if(token===voiceToken){voice=undefined;if(active)music(active).volume(level)}}
+ audio.onended=finish;audio.onerror=finish
+ audio.play().catch(finish)
+}

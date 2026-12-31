@@ -2,10 +2,12 @@
  import {scenes} from '../content/story'
  import EvidenceMap from './EvidenceMap.svelte'
  import {tick} from 'svelte'
+ import {speakLine,stopVoice} from '../platform/score'
  let {id,ondone}:{id:string;ondone:()=>void}=$props()
  let index=$state(0)
  let focus=$state<HTMLElement>()
  let lines=$derived(scenes[id]??[])
+ $effect(()=>{speakLine(id+'_scene'+index);return stopVoice})
  async function next(){index++;if(index===lines.length)ondone();await tick();focus?.focus()}
 </script>
 {#if index<lines.length}
