@@ -6,7 +6,7 @@
 <aside class="guide" aria-label="First hearing guide">
  <div class="guide-copy">
   <b>Clerk’s guide · Step {step} of 3</b>
-  <p>{step===1?'Read both accounts and the exhibit. You can question the witness whenever you’re ready.':step===2?'Try a prank for points, or move on. The exhibit can help you choose one.':'Choose who pays and an order. The preview shows gallery heat before you stamp. At 100, the gallery riots.'}</p>
+ <p>{step===1?'Read both accounts and describe the exhibit. Optional: match the evidence note for a prank hint or cross-examine for 10 bonus points. Question the witness when ready.':step===2?'Try a prank for points, or move on. The exhibit can help you choose one.':'Choose who pays and an order. The preview shows gallery heat before you stamp. At 100, the gallery riots.'}</p>
  </div>
  <button class="quiet" onclick={ondismiss}>Hide guide</button>
 </aside>

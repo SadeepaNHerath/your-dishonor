@@ -14,6 +14,7 @@ test('first hearing guide and verdict support keyboard focus and accessibility c
  await page.goto('/')
  await page.getByRole('button',{name:'Straight to the sandwich'}).click()
  await expect(page.getByRole('complementary',{name:'First hearing guide'})).toContainText('Step 1 of 3')
+ await expect(page.getByRole('complementary',{name:'First hearing guide'})).toContainText('match the evidence note for a prank hint or cross-examine for 10 bonus points')
  const scan=async()=>new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']).analyze()
  expect((await scan()).violations.map(v=>({id:v.id,targets:v.nodes.map(n=>n.target)}))).toEqual([])
  await page.getByRole('button',{name:'Question the witness'}).focus()
