@@ -3,10 +3,34 @@
  import {orders} from './domain/content'
  import {laws,newLawBook,enact,eligible} from './domain/laws'
  import Disposition from './views/Disposition.svelte'
- import Postcard from './views/Postcard.svelte'
- import ReopenedDocket from './views/ReopenedDocket.svelte'
- import CommunityCourt from './views/CommunityCourt.svelte'
+ let EndingDesk=$state<typeof import('./views/EndingDesk.svelte').default>()
+ let endingLoading=$state(false)
+ let endingLoadError=$state(false)
+ function loadEndingDesk(){
+  if(EndingDesk||endingLoading)return
+  endingLoading=true;endingLoadError=false
+  void import('./views/EndingDesk.svelte').then(module=>EndingDesk=module.default).catch(()=>endingLoadError=true).finally(()=>endingLoading=false)
+ }
+ let RiotPanel=$state<typeof import('./views/RiotPanel.svelte').default>()
+ let riotLoading=$state(false)
+ let riotLoadError=$state(false)
+ function loadRiotPanel(){
+  if(RiotPanel||riotLoading)return
+  riotLoading=true;riotLoadError=false
+  void import('./views/RiotPanel.svelte').then(module=>RiotPanel=module.default).catch(()=>riotLoadError=true).finally(()=>riotLoading=false)
+ }
+ let CommunityCourt=$state<typeof import('./views/CommunityCourt.svelte').default>()
  let communityOpen=$state(false)
+ let communityLoading=$state(false)
+ let communityLoadError=$state(false)
+ async function openCommunity(){
+  communityOpen=true
+  communityLoading=true
+  communityLoadError=false
+  try{CommunityCourt??=(await import('./views/CommunityCourt.svelte')).default}
+  catch{communityLoadError=true}
+  finally{communityLoading=false}
+ }
  import {recordChallenges} from './domain/challenges'
  import JudgeCabinet from './views/JudgeCabinet.svelte'
  import {equipped} from './domain/progression'
@@ -16,10 +40,6 @@
  import Newspaper from './views/Newspaper.svelte'
  import GalleryReel from './views/GalleryReel.svelte'
  import {dailyEdition} from './domain/newspaper'
- import Appeals from './views/Appeals.svelte'
- import CaseRegister from './views/CaseRegister.svelte'
- import ShareCard from './views/ShareCard.svelte'
- import RiotPanel from './views/RiotPanel.svelte'
  import {newRiot,type Riot} from './domain/riot'
  import CourtStage from './views/CourtStage.svelte'
  import StageControls from './views/StageControls.svelte'
@@ -27,7 +47,6 @@
  import ReturningWitness from './views/ReturningWitness.svelte'
  import TownRecord from './views/TownRecord.svelte'
  import CivicCouncil from './views/CivicCouncil.svelte'
- import PlaytestForm from './views/PlaytestForm.svelte'
  import {startCivic} from './domain/civic'
  import {caseForWeek} from './domain/sequel'
  import {monday} from './content/monday'
@@ -77,7 +96,6 @@
  $effect(()=>{hearing.caseId;hearing.phase;stageTake=0})
  let lawIndex=$derived(eligible(lawBook,campaign.day,hearing.caseId))
  let yesterday=$derived(dailyEdition(record,campaign.day-1))
- let finalEdition=$derived(dailyEdition(record,7))
  let revision:number|null=null
  let ready=$state(false)
  let status=$state('')
@@ -152,13 +170,15 @@
   const next=recordChallenges(archive,record,Date.now())
   if(next!==archive)archive=next
  })
+ $effect(()=>{if(screen==='ending'&&ending!==undefined&&!EndingDesk&&!endingLoading&&!endingLoadError)loadEndingDesk()})
+ $effect(()=>{if(screen==='riot'&&riot&&!RiotPanel&&!riotLoading&&!riotLoadError)loadRiotPanel()})
  $effect(()=>{if(ready && (screen==='hearing'||screen==='folders'||screen==='ending'||screen==='riot'||screen==='statute'||screen==='trial'||screen==='disposition')){JSON.stringify([campaign,riot,lawBook,answer,archive,ending,wig,hearing,record,guide,reduced,large,untimed,sound,volume,fast,musicOn,voiceOn,musicLevel,voiceLevel]);persist()}})
  async function closeSettings(){dialog?.close();settings=false;await tick();settingsButton.focus()}
  async function showSettings(){settings=true;await tick();dialog?.showModal()}
 </script>
 <svelte:head><title>Your Dishonor! · The People v. Lunch</title><meta name="description" content="A courtroom comedy where your most ridiculous verdict comes back to judge you." /></svelte:head>
 <div class={["game",{reduced,large}]} inert={!ready} aria-busy={!ready}>
- <header><a href="#court" onclick={(e)=>{e.preventDefault();change('title')}}>Botherby Municipal Court <span>Est. by accident</span></a><button class="utility" onclick={()=>communityOpen=true}>Community court</button><button class="utility" bind:this={settingsButton} onclick={showSettings}>Settings</button></header>
+ <header><a href="#court" onclick={(e)=>{e.preventDefault();change('title')}}>Botherby Municipal Court <span>Est. by accident</span></a><button class="utility" onclick={openCommunity}>Community court</button><button class="utility" bind:this={settingsButton} onclick={showSettings}>Settings</button></header>
  <main>
   <div class="court-frame"><CourtStage caseId={screen==='title'||screen==='opening'||screen==='court'?undefined:current.id} decoration={equipped(archive)} title={screen==='title'} prop={screen==='title'||screen==='opening'||screen==='court'?'sandwich':current.prop} heat={record.score.heat} riot={screen==='riot'} witness={screen==='hearing'&&hearing.phase==='claim'?current.filer:current.accused} shot={screen==='hearing'?hearing.phase:'wide'} take={stageTake} active={screen==='hearing' && hearing.phase!=='verdict' && !record.receipts.some(r=>r.id===receiptId)} mood={record.receipts.some(r=>r.id===receiptId)?(record.receipts.find(r=>r.id===receiptId)?.finding==='Acquit'?'happy':'shocked'):'nervous'}/><div class="case-tab">{screen==='title'||screen==='opening'||screen==='court'?'The People v. Lunch':'The People v. '+current.accused}</div></div>
   {#if screen==='hearing' && hearing.phase!=='verdict' && !record.receipts.some(r=>r.id===receiptId)}
@@ -188,18 +208,15 @@
    <div><p class="case-number">New statute · Day {campaign.day}</p><h1 class="dialogue">Your law takes effect.</h1><p>Choose the rule the court will remember.</p>
    <div class="folder-list">{#each laws.slice((campaign.day-1)*2,campaign.day*2) as law,i}<button class="primary" onclick={()=>chooseLaw(i)}>{law[0]}<small>{law[1]}</small></button>{/each}</div></div>
   {:else if screen==='riot' && riot}
-   <RiotPanel bind:riot={riot} {untimed} {reduced} lastOrder={orders.find(o=>o.id===record.receipts.at(-1)?.orderId)?.name} onfinish={finishRiot}/>
+   {#if RiotPanel}<RiotPanel bind:riot={riot} {untimed} {reduced} lastOrder={orders.find(o=>o.id===record.receipts.at(-1)?.orderId)?.name} onfinish={finishRiot}/>
+   {:else if riotLoadError}<p role="alert">The gallery cannot be reached yet. Your verdict is saved. <button class="quiet" onclick={loadRiotPanel}>Try again</button></p>
+   {:else}<p role="status">The gallery is gathering…</p>{/if}
   {:else if screen==='folders'}
    <div><p class="case-number">Day {campaign.day} · Choose a folder</p><h1 class="dialogue">Which complaint comes first?</h1><div class="folder-list">{#each offers as c}<button class="primary" onclick={()=>choose(c.id)}>{c.title}</button>{/each}</div></div>
   {:else if screen==='ending' && ending!==undefined}
-   {#if finalEdition}<Newspaper verdict={finalEdition}/>{/if}
-   <GalleryReel receipts={record.receipts} day={7} selectable {reduced}/>
-   {#if answer==='tear'}<ReopenedDocket bind:record/>{/if}
-   <Postcard {record} {answer} id={ending} {archive} tp={record.score.tp} riots={record.receipts.filter(r=>r.riot).length} onreplay={replay}/>
-   {#if record.receipts.length}<Appeals {record}/><ShareCard verdicts={record.receipts}/>{/if}
-   <details><summary>Give playtest feedback</summary><PlaytestForm {record}/></details>
-   <JudgeCabinet bind:archive/>
-   <CaseRegister {archive}/>
+   {#if EndingDesk}<EndingDesk bind:record {answer} id={ending} {archive} tp={record.score.tp} riots={record.receipts.filter(r=>r.riot).length} {reduced} onreplay={replay}/>
+   {:else if endingLoadError}<p role="alert">The ending desk could not open. Your filed week is saved. <button class="quiet" onclick={loadEndingDesk}>Try again</button></p>
+   {:else}<p role="status">Preparing the final record…</p>{/if}
   {:else}
    <div class="testimony"><span class="speaker">Min Potts · Court clerk</span><h1 class="dialogue" bind:this={heading} tabindex="-1">First on the docket. A sandwich with an alibi.</h1><p>Please keep the accused away from the exhibit.</p></div>
    <div class="controls"><button class="primary" onclick={()=>change('hearing')}>Call the first case</button><button class="quiet" onclick={()=>{line=0;change('opening')}}>Replay opening</button></div>
@@ -209,7 +226,11 @@
  </main>
  <div class="save-tools"><span role="status">{status}</span><button class="quiet" onclick={download}>Export record</button></div>
  <footer><span>A very serious court. A deeply unserious judge.</span><span>Keep your receipt.</span></footer>
- {#if communityOpen}<CommunityCourt onclose={()=>communityOpen=false}/>{/if}
+ {#if communityOpen}
+  {#if CommunityCourt}<CommunityCourt onclose={()=>communityOpen=false}/>
+  {:else if communityLoadError}<dialog open aria-labelledby="community-load-error"><h2 id="community-load-error">The community desk is unavailable.</h2><p>Your hearing is still saved. Try opening the desk again.</p><button class="utility" onclick={openCommunity}>Try again</button><button class="utility" onclick={()=>communityOpen=false}>Close</button></dialog>
+  {:else if communityLoading}<dialog open aria-live="polite"><p>Opening the community desk…</p></dialog>{/if}
+ {/if}
  {#if settings}
   <dialog bind:this={dialog} oncancel={(e)=>{e.preventDefault();closeSettings()}}>
    <h2>Make yourself comfortable</h2><p>The court accommodates everyone. Except the soup.</p>

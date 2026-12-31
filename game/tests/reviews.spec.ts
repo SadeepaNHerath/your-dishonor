@@ -1,6 +1,9 @@
 import {test,expect} from '@playwright/test'
 test('ending feedback can include optional aggregate run counts and review them before sharing',async({page})=>{
+ const requests:string[]=[]
+ page.on('request',request=>requests.push(request.url()))
  await page.goto('/')
+ expect(requests.some(url=>/EndingDesk[^/]*\.js/.test(url))).toBe(false)
  for(const n of ['Straight to the sandwich','Question the witness','Move on without a prank','999 years on hold','STAMP VERDICT'])
   await page.getByRole('button',{name:n,exact:false}).click()
  await expect(page.getByText('Saved',{exact:true})).toBeVisible()
@@ -14,6 +17,8 @@ test('ending feedback can include optional aggregate run counts and review them 
   }
  }))
  await page.reload()
+ await expect(page.getByText('Give playtest feedback')).toBeVisible()
+ expect(requests.some(url=>/EndingDesk[^/]*\.js/.test(url))).toBe(true)
  await page.getByText('Give playtest feedback').click()
  await page.getByLabel('Enjoyment').selectOption('9')
  await page.getByLabel('Clarity').selectOption('8')

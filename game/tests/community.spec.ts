@@ -1,4 +1,15 @@
 import {test,expect} from '@playwright/test'
+test('community court code loads only when the player opens it',async({page})=>{
+ const requests:string[]=[]
+ page.on('request',request=>requests.push(request.url()))
+ await page.goto('/')
+ await expect(page.getByRole('button',{name:'Straight to the sandwich'})).toBeVisible()
+ expect(requests.some(url=>/CommunityCourt[^/]*\.js/.test(url))).toBe(false)
+ await page.getByRole('button',{name:'Community court'}).click()
+ await expect(page.getByRole('dialog',{name:'Community court'})).toBeVisible()
+ expect(requests.some(url=>/CommunityCourt[^/]*\.js/.test(url))).toBe(true)
+})
+
 test('spectators vote locally and a case draft can be previewed',async({page})=>{
  await page.setViewportSize({width:390,height:844})
  await page.goto('/')
