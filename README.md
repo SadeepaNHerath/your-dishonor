@@ -21,7 +21,7 @@ npm run preview
 
 ## Play
 
-Take the bench, read the testimony and exhibit, optionally question the witness, then choose a finding and order. The preview shows the responsible party, points and gallery heat before you stamp. At 100 heat, use the three lanes or keys 1–3 to restore order. Settings offer untimed riots, reduced motion, larger text, music, voices and sound effects with volume controls. Turn exhibits over, replay dialogue and try the spring gavel after a verdict.
+Take the bench, read the testimony and exhibit, optionally question the witness, then choose a finding and order. The preview shows the responsible party, points and gallery heat before you stamp. At 100 heat, use the three lanes or keys 1–3 to restore order. Settings offer untimed riots, reduced motion, larger text, music, voices and sound effects with volume controls. Turn exhibits over, replay dialogue and try the spring gavel after a verdict. The gallery reaction reel plays the previous day’s rulings and lets you revisit each day at the ending.
 
 Progress is saved locally in IndexedDB. Use **Export record** to keep a portable JSON copy and **Settings → Import record** to restore it. Saves belong to the browser and site origin. The ending screen includes the case register, read-only appeals and locally generated spoiler-controlled share cards.
 
@@ -61,7 +61,7 @@ The suite covers all 1,890 case/finding/order combinations, 48 law pairings, 10,
 
 ## Design archive
 
-The [player review](plan/06-player-review.md) records five simulated sessions. Audio credits and regeneration instructions are in [Court audio](game/ASSETS.md).
+The [player review](plan/06-player-review.md) records five simulated sessions. Audio credits and regeneration instructions are in [Court audio](game/ASSETS.md). The [casting sheets](game/casting/README.md) cover recurring character performances.
 
 The [story](plan/01-story.md), [docket](plan/02-docket.md), [play rules](plan/03-play.md), [engineering plan](plan/04-engineering.md) and [review](plan/05-review.md) preserve the design decisions. They contain ending spoilers. The standalone [planning board](index.html) is separate from the playable game. Its tooling lives in `tools/board/`.
 
