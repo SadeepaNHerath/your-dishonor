@@ -32,7 +32,7 @@ export function stopVoice(){
 }
 export function speakLine(id:string){
  stopVoice()
- if(!voiceOn||!(/^(opening[0-5])$/.test(id)||/^([AB][1-7][1-4]|C[1-7])_(claim|defence|press|prank[0-2]|reaction(Guilty|Acquit|Blame)|scene[0-9]+)$/.test(id)))return
+ if(!voiceOn||!(/^(opening[0-5]|hint[0-2])$/.test(id)||/^([AB][1-7][1-4]|C[1-7])_(claim|defence|press|prank[0-2]|reaction(Guilty|Acquit|Blame)|scene[0-9]+)$/.test(id)))return
  const token=voiceToken
  function start(recorded:boolean){
   const folder=recorded?'performances/':'voices/'

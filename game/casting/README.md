@@ -12,7 +12,7 @@ Each CSV contains the spoken lines for one recurring character. The take column 
 | Quill | Polished and confident. Keep the smile audible. |
 | Bea | Calm and firm. Treat the absurd instruction as routine. |
 
-Record one clean take per file in a quiet space. Keep the words as written, leave a short pause at each end and avoid background music. WAV is preferred. MP3 and M4A also work. Use the take ID as the filename, such as `C5_scene3.wav`.
+Record one clean take per file in a quiet space. Use the spoken column for numbers and times. Keep the words as written, leave a short pause at each end and avoid background music. WAV is preferred. MP3 and M4A also work. Use the take ID as the filename, such as `C5_scene3.wav`.
 
 Only submit recordings you have permission to use in the game. Keep performer credits and the agreed usage terms with the project records.
 

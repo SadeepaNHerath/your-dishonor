@@ -6,7 +6,7 @@ Kokoro model and voice files are published by the [Kokoro project](https://huggi
 
 ## Updating audio
 
-Run `npm run check:voices` from the game directory to check that every dialogue line has a clip. The exporter writes its line list into the ignored `.cache` directory.
+Run `npm run check:voices` from the game directory to check that every dialogue line has a clip and its spoken text matches the render record. The exporter writes its line list into the ignored `.cache` directory.
 
 To regenerate music, install NumPy and ffmpeg, then run `python3 scripts/make-score.py`.
 
@@ -15,3 +15,5 @@ To regenerate dialogue, install kokoro-onnx, NumPy and ffmpeg in a local Python 
 ## Recorded performances
 
 The [casting sheets](casting/README.md) contain the recurring characters’ spoken lines and instructions for importing authorised recordings. Imported takes play in place of the matching synthesized clips. No human recordings are included yet.
+
+The speech preparation step expands clock times, numbers and years before rendering. After editing dialogue, run the exporter and the renderer. Changed lines are rendered again and their hashes are recorded in `voice-manifest.json`.
