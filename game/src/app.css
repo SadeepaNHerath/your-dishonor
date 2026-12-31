@@ -34,3 +34,5 @@ dialog input[type=range]{width:min(180px,45%);height:auto}
 .desk:has(.reel){flex-direction:column;align-items:stretch;gap:14px}
 
 @media(max-width:560px){header{flex-wrap:wrap;gap:8px}header a{flex-basis:100%}header .utility{flex:1}}
+/* Council business precedes the docket on both desktop and narrow screens. */
+.desk:has(.council){flex-direction:column;align-items:stretch;gap:14px}
