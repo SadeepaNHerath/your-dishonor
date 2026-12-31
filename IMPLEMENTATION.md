@@ -47,3 +47,5 @@ F13 preserves the current screen with the campaign snapshot, including folder an
 F14–F16 add the seven story scenes, including the ferry wage, private rain, flood promise, carbon copies, auction and Sunday testimony. Scenes can be skipped and the mandatory evidence remains available. The three campaign browser tests passed.
 
 F17 adds the Sunday trial, the hottest statute with earliest tie break, the first-order callback and Thursday's breakfast response. A full browser week reaches the trial and disposition. Twenty-three unit tests passed.
+
+F18 adds four final orders, ending postcards, the case register, best score and replay. The full-week browser test files the breakfast ending and starts another week. Twenty-four unit tests passed.
