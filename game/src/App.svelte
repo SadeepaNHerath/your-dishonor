@@ -16,6 +16,7 @@
  import {newRiot,type Riot} from './domain/riot'
  import CourtStage from './views/CourtStage.svelte'
  import HearingPanel from './views/HearingPanel.svelte'
+ import ReturningWitness from './views/ReturningWitness.svelte'
  import {monday} from './content/monday'
  import {week} from './content/week'
  import {newCampaign,advance,type Campaign} from './domain/campaign'
@@ -26,7 +27,7 @@
  let archive=$state<Archive>(emptyArchive())
  let ending=$state<EndingId|undefined>()
  function finish(id:EndingId){ending=id;archive=fileEnding(archive,id,{...campaign.seen,[hearing.caseId]:(campaign.seen[hearing.caseId]??0)+1},record.score.tp,record.receipts.filter(r=>r.riot).length);screen='ending'}
- function replay(){campaign=newCampaign(campaign.run+1,archive.seen,campaign.seed);record=newRecord();wig=undefined;lawBook=newLawBook();answer=undefined;ending=undefined;hearing=newHearing(week.find(c=>c.id===campaign.offers[0])!);screen=campaign.offers.length>1?'folders':'hearing'}
+ function replay(){campaign=newCampaign(campaign.run+1,archive.seen,campaign.seed);record=newRecord();fast=true;wig=undefined;lawBook=newLawBook();answer=undefined;ending=undefined;hearing=newHearing(week.find(c=>c.id===campaign.offers[0])!);screen=campaign.offers.length>1?'folders':'hearing'}
  let answer=$state<'honour'|'tear'|undefined>()
  let lawBook=$state(newLawBook())
  let riot=$state<Riot|undefined>()
@@ -73,14 +74,14 @@
   campaign=s.campaign??newCampaign();wig=s.wig;riot=s.riot;lawBook=s.lawBook??newLawBook();answer=s.answer;archive=s.archive??emptyArchive();ending=s.ending
   hearing={caseId:c.id,phase:s.progress.phase==='filed'?'verdict':s.progress.phase,pressed:s.progress.pressed,prank:s.progress.prank,reply:s.progress.reply}
   record={score:s.progress.score,receipts:s.progress.receipts}
-  reduced=s.settings.reduced;large=s.settings.large;untimed=s.settings.untimed;sound=s.settings.sound;volume=s.settings.volume??.45;setVolume(volume);setSound(sound)
+  reduced=s.settings.reduced;large=s.settings.large;untimed=s.settings.untimed;sound=s.settings.sound;volume=s.settings.volume??.45;fast=s.settings.fast??false;setVolume(volume);setSound(sound)
   screen=s.screen??(riot?'riot':c.id.startsWith('C')&&s.progress.phase==='filed'&&campaign.day<7&&lawBook.chosen.length===campaign.day-1?'statute':campaign.offers.length>1 && s.progress.phase==='claim' && !s.progress.pressed ? 'folders':'hearing');revision=s.revision
  }
  onMount(()=>{
   loadSave().then(s=>{if(s)restore(s)}).catch(()=>{status='Saved record could not be opened. Export or continue in temporary mode.'}).finally(()=>ready=true)
  })
  function snapshot():Save{
-  return {version:1,answer,archive,ending,wig,screen:screen==='title'||screen==='opening'||screen==='court'?'hearing':screen,campaign,riot,lawBook,revision:(revision??-1)+1,settings:{reduced,large,untimed,sound,volume},progress:{caseId:hearing.caseId,phase:record.receipts.some(r=>r.id===receiptId)?'filed':hearing.phase,pressed:hearing.pressed,prank:hearing.prank,reply:hearing.reply,score:record.score,receipts:record.receipts}}
+  return {version:1,answer,archive,ending,wig,screen:screen==='title'||screen==='opening'||screen==='court'?'hearing':screen,campaign,riot,lawBook,revision:(revision??-1)+1,settings:{reduced,large,untimed,sound,volume,fast},progress:{caseId:hearing.caseId,phase:record.receipts.some(r=>r.id===receiptId)?'filed':hearing.phase,pressed:hearing.pressed,prank:hearing.prank,reply:hearing.reply,score:record.score,receipts:record.receipts}}
  }
  function persist(){
   const s=snapshot()
@@ -109,6 +110,7 @@
  let large=$state(false)
  let untimed=$state(false)
  let sound=$state(false)
+ let fast=$state(false)
  let volume=$state(.45)
  let heading=$state<HTMLElement>()
  let dialog=$state<HTMLDialogElement>()
@@ -123,7 +125,7 @@
  ]
  async function change(next:typeof screen){screen=next;await tick();heading?.focus()}
  async function next(){if(line<opening.length-1){line++;await tick();heading?.focus()}else await change('court')}
- $effect(()=>{if(ready && (screen==='hearing'||screen==='folders'||screen==='ending'||screen==='riot'||screen==='statute'||screen==='trial'||screen==='disposition')){JSON.stringify([campaign,riot,lawBook,answer,archive,ending,wig,hearing,record,reduced,large,untimed,sound,volume]);persist()}})
+ $effect(()=>{if(ready && (screen==='hearing'||screen==='folders'||screen==='ending'||screen==='riot'||screen==='statute'||screen==='trial'||screen==='disposition')){JSON.stringify([campaign,riot,lawBook,answer,archive,ending,wig,hearing,record,reduced,large,untimed,sound,volume,fast]);persist()}})
  async function closeSettings(){dialog?.close();settings=false;await tick();settingsButton.focus()}
  async function showSettings(){settings=true;await tick();dialog?.showModal()}
 </script>
@@ -131,17 +133,18 @@
 <div class={["game",{reduced,large}]}>
  <header><a href="#court" onclick={(e)=>{e.preventDefault();change('title')}}>Botherby Municipal Court <span>Est. by accident</span></a><button class="utility" bind:this={settingsButton} onclick={showSettings}>Settings</button></header>
  <main>
-  <div class="court-frame"><CourtStage title={screen==='title'} prop={screen==='title'||screen==='opening'||screen==='court'?'sandwich':current.prop} heat={record.score.heat} riot={screen==='riot'}/><div class="case-tab">The People v. Lunch</div></div>
+  <div class="court-frame"><CourtStage title={screen==='title'} prop={screen==='title'||screen==='opening'||screen==='court'?'sandwich':current.prop} heat={record.score.heat} riot={screen==='riot'} witness={screen==='hearing'&&hearing.phase==='claim'?current.filer:current.accused} shot={screen==='hearing'?hearing.phase:'wide'} mood={record.receipts.some(r=>r.id===receiptId)?(record.receipts.find(r=>r.id===receiptId)?.finding==='Acquit'?'happy':'shocked'):'nervous'}/><div class="case-tab">The People v. Lunch</div></div>
   <section class="desk">
   {#if screen==='hearing' && campaign.day>1 && record.receipts.length && !record.receipts.some(r=>r.id===receiptId)}<div class="locker-wrap">{#if wig}<p class="wig-tag">{wig==='clean'?'Bea saved the wig.':'Your replacement wig is made of jelly.'}</p>{/if}<Locker first={record.receipts[0]} trial={campaign.day===7}/>{#if yesterday}<Newspaper verdict={yesterday}/>{/if}</div>{/if}
+  {#if screen==='hearing' && campaign.day>1 && campaign.slot===0 && !record.receipts.some(r=>r.id===receiptId)}<ReturningWitness {record} day={campaign.day}/>{/if}
   {#if screen==='title'}
    <div class="title-copy"><p class="case-number">Case no. 001 · One missing lunch hour</p><h1 bind:this={heading} tabindex="-1">Your Dishonor!</h1><p>Someone stole noon. You have seven days, a stamp, and absolutely no qualifications.</p></div>
-   <div class="start"><button class="primary" onclick={()=>{line=0;change('opening')}}>Take the bench <span>↗</span></button><p>“How hard can justice be?”<br/><small>— the previous judge</small></p></div>
+   <div class="start"><button class="primary" onclick={()=>{line=0;change('opening')}}>Take the bench <span>↗</span></button><button class="quiet" onclick={()=>{fast=true;change('hearing')}}>Straight to the sandwich</button></div>
   {:else if screen==='opening'}
    <div class="testimony" aria-live="polite"><span class="speaker">{opening[line][0]}</span><h1 class="dialogue" bind:this={heading} tabindex="-1">{opening[line][1]}</h1></div>
    <div class="controls"><button class="primary" onclick={next}>{line===opening.length-1?'Take your seat':'Continue'} <span>→</span></button><button class="quiet" onclick={()=>change('court')}>Skip opening</button></div>
   {:else if screen==='hearing'}
-   <HearingPanel courtCase={current} bind:hearing bind:record {reduced} {receiptId} day={campaign.day} law={lawIndex===undefined?undefined:laws[lawIndex][0]} onlaw={invokeLaw} oncontinue={nextCase}/>
+   <HearingPanel {fast} courtCase={current} bind:hearing bind:record {reduced} {receiptId} day={campaign.day} law={lawIndex===undefined?undefined:laws[lawIndex][0]} onlaw={invokeLaw} oncontinue={nextCase}/>
   {:else if screen==='trial'}
    <Trial {record} book={lawBook} onanswer={(a)=>{answer=a;screen='disposition'}}/>
   {:else if screen==='disposition'}
@@ -172,6 +175,7 @@
    <label><input type="checkbox" bind:checked={reduced}/> Reduce motion</label>
    <label><input type="checkbox" bind:checked={large}/> Larger text</label>
    <label><input type="checkbox" bind:checked={untimed}/> Untimed riots</label>
+   <label><input type="checkbox" bind:checked={fast}/> Fast hearings</label>
    <label><input type="checkbox" checked={sound} onchange={(e)=>{sound=e.currentTarget.checked;setSound(sound);if(sound)playSound('paper')}}/> Sound effects</label>
    <label>Effects volume <input type="range" min="0" max="1" step=".05" bind:value={volume} oninput={(e)=>setVolume(Number(e.currentTarget.value))}/></label>
    <button class="quiet" onclick={()=>importInput?.click()}>Import record</button><input type="file" accept="application/json,.json" bind:this={importInput} onchange={importFile} hidden/>
