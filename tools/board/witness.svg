@@ -1,0 +1,41 @@
+<svg role="img" aria-label="A very nervous sandwich swears an oath on a law book beneath the missing lunch hour." viewBox="0 0 480 400" xmlns="http://www.w3.org/2000/svg">
+<defs>
+ <pattern id="dots" x="0" y="0" width="8" height="8" patternUnits="userSpaceOnUse"><circle cx="3" cy="4" r="1.6" fill="#635694" opacity=".35"/></pattern>
+ <path id="toast" d="M-90-19 Q-117-27-106-54 C-90-98 82-104 104-55 Q116-31 90-19 L88 74 Q89 91 67 91 L-72 91 Q-90 91-90 73Z"/>
+</defs>
+<g stroke="#29203e" stroke-width="5.5" stroke-linejoin="round" stroke-linecap="round">
+ <circle cx="249" cy="197" r="184" fill="#c6b5fc" stroke="none"/>
+ <path fill="url(#dots)" stroke="none" d="M422 130A184 184 0 1 1 93 300Z"/>
+ <g transform="translate(338 100) rotate(13)">
+ <circle r="78" fill="#7760b1"/><circle r="67" fill="#fff6db"/>
+ <path d="M0-65V0L35-56" fill="#f26349" stroke="none"/>
+ <path d="M-57 0h7M57 0h-7M0 57v-7M0-57v7M-40-40l4 4M40 40l-4-4M-40 40l4-4M40-40l-4 4M0-40V0L33-30" fill="none"/>
+ <circle r="6" fill="#fecc54"/>
+ </g>
+ <path d="M78 106l-24-29 32 9-1-34 22 32M390 172l27-7-12 26 30 6-29 12" fill="#ffd65d"/>
+ <g transform="translate(218 199) rotate(-9)">
+ <use href="#toast" fill="#c86c42" transform="translate(23 8)"/>
+ <path d="M85-19q37-19 30 9t-5 30q22 13-3 22l5 29-28 6" fill="#73bd72"/>
+ <path d="M84-10l34 33-26 4 16 37-27-3" fill="#ffcc46"/>
+ <use href="#toast" fill="#eda349"/>
+ <use href="#toast" transform="scale(.89 .87)" fill="#fff2bd" stroke="none"/>
+ <path d="M-55-51l8-4m-13 92l4 6m119-96l4 5M54 37l4 1m-70-64 5-3m69 84 4 2" stroke="#edb458"/>
+ <g fill="#fff"><ellipse cx="-28" cy="-2" rx="22" ry="26"/><ellipse cx="18" cy="-5" rx="21" ry="26"/></g>
+ <g fill="#29203e"><ellipse cx="-34" cy="-3" rx="5" ry="9"/><ellipse cx="13" cy="-6" rx="5" ry="9"/></g>
+ <path d="M-56-27q14 1 23-13M19-41q9 12 24 10M-27 46q21-24 43-5z" fill="#29203e"/>
+ <path d="M63-21q-21 28-4 30 19 0 4-30Z" fill="#84e3eb" stroke-width="3.5"/>
+ </g>
+ <path d="M139 235q-62 52-76-34M319 231q49 0 51 55" fill="none" stroke-width="11"/>
+ <path d="M48 206q-8-17-23-29-10-20 16-10l-8-40q4-13 14-3l8 21 2-33q11-12 16 2l1 34 11-18q12-6 13 7l-9 36q2 26-15 35Z" fill="#fffaf1"/>
+ <path d="M44 166q18-2 20 15M46 199l35-1 4 15-39 1Z" fill="#fffaf1" stroke-width="4"/>
+ <path d="M24 297l47-30h341l44 30-32 15v40H54v-40Z" fill="#bc6248"/>
+ <path d="M24 297h432v19H24z" fill="#f19554"/>
+ <path d="M54 317h370v12H54z" fill="#29203e" stroke="none"/>
+ <path d="M265 283v-25l28-12h104l17 23-20 17z" fill="#19735d"/>
+ <path d="M285 280v-15h109v15Z" fill="#fff6db" stroke-width="3"/>
+ <path d="M309 236q14-19 33-11 45-2 43 23-6 11-14 4-8 12-19 4-8 8-19 0-29 3-24-20Z" fill="#fffaf1"/>
+ <path d="M333 256l-1-11m20 11-3-12m22 8-5-10" stroke-width="3"/>
+ <rect x="129" y="310" width="220" height="58" rx="5" fill="#ffd65d"/>
+ <g fill="#29203e" stroke="none"><circle cx="143" cy="339" r="4"/><circle cx="335" cy="339" r="4"/>
+ <text x="239" y="348" text-anchor="middle" font-family="Georgia,serif" font-size="26" font-weight="bold">Exhibit A</text></g>
+</g></svg>

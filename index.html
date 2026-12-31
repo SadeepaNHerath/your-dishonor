@@ -1,0 +1,942 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Your Dishonor! · Game design file</title>
+<style>:root{--ink:#29203e;--sheet:#fffae9;--lilac:#c6b5fc;--gold:#ffd65d;--red:#aa2c28;--green:#155c50}
+*{box-sizing:border-box}
+body{background:#a495da;color:var(--ink);font:17px/1.55 "Avenir Next",Avenir,Arial,sans-serif;margin:auto;padding:0 5% 30px;max-width:1290px}
+h1,h2,h3,strong,b,nav,button,.button{font-weight:800}
+header,footer,.actions,nav{display:flex;align-items:center;gap:1em;flex-wrap:wrap}
+header,footer{justify-content:space-between;padding:24px 0}
+header strong{font: bold 1.22em Georgia,serif}
+header span,footer{font-size:.92em;font-weight:600}
+nav{gap:5px;position:relative;line-height:1.2;padding-left:10px}
+a{color:inherit;text-underline-offset:4px;font-weight:700}
+nav a{background:#e0d7ff;text-decoration:none;border:2px solid var(--ink);padding:13px clamp(10px,1.45vw,24px);border-radius:12px 12px 0 0;margin-bottom:-2px;font-size:.94em}
+nav a[aria-current]{background:var(--sheet);border-bottom-color:var(--sheet)}
+nav a:hover{background:var(--gold)}
+main{background:var(--sheet);border:2px solid var(--ink);border-radius:12px;box-shadow:5px 6px var(--ink);min-height:62vh}
+main:focus{outline:none}
+.sheet{padding:clamp(24px,4.2vw,62px)}
+article{max-width:950px;margin:auto}
+h1,h2,h3,p{margin:0 0 .7em}
+h1,h2,h3{line-height:1.12;letter-spacing:-.035em;text-wrap:balance}
+h1{font-size:clamp(2rem,4vw,3.5rem)}
+h2{font-size:1.6em}
+h3{font-size:1.3em}
+article :is(h2,h3){margin-top:1.5em}
+article h1+h2{margin-top:0}
+article p,article li,.pitch p,#bench>p{max-width:72ch}
+li{padding-left:.25em;margin:0 0 .8em}
+blockquote{margin:1em 0;padding:18px 25px;background:#ece6ff;border-left:6px solid var(--ink)}
+blockquote p{margin:0}
+article a{color:#54409e}
+.hero{display:grid;grid-template-columns:1.16fr 1fr;align-items:center;gap:1vw;padding-bottom:2em}
+.hero h1{font-family:"Avenir Next",Arial,sans-serif;font-weight:950;font-size:clamp(3.2rem,6.1vw,5.75rem);letter-spacing:-.07em;line-height:1.06;margin:0 0 .15em;transform:rotate(-3deg);transform-origin:left}
+.hero h2{color:var(--red);font:italic bold clamp(1.6rem,2.6vw,2.4rem) Georgia,serif}
+.hero p{font-size:1.19em;max-width:36ch}
+.hero svg{display:block;width:100%}
+.pitch{border-top:2px dashed #a495bd;padding-top:2em}
+.pitch h2{font-family:Georgia,serif}
+.quiet{color:#55486c;font-size:.95em}
+.button,button{background:var(--gold);padding:11px 17px;border-radius:9px;border:2px solid var(--ink);box-shadow:2px 3px var(--ink);text-decoration:none;line-height:1.4;cursor:pointer;font-size:inherit;color:inherit}
+.button:hover,button:hover{background:#ffe79e}
+.actions{margin-top:1.4em}
+:focus-visible{outline:4px solid #1069ba;outline-offset:3px}
+.scroll{overflow:auto;margin:1em 0}
+table{border-collapse:collapse;font-size:.93em;width:100%;line-height:1.42}
+td,th{padding:10px;text-align:left;vertical-align:top;min-width:8em;border-bottom:1px solid #b6a99d}
+th{background:var(--ink);color:var(--sheet)}
+tr:nth-child(even){background:#f7efd9}
+.filters,.controls{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:1em;margin-bottom:1em}
+label{font-size:.95em;font-weight:700;min-width:0;display:block}
+select,input{width:100%;height:48px;border:2px solid var(--ink);padding:0 10px;border-radius:8px;font:inherit;font-weight:500;background:white;color:inherit;display:block;margin-top:5px}
+details,.hearing{border-top:2px solid var(--ink)}
+summary{padding:16px 5px;cursor:pointer;font-weight:700}
+summary:hover,details[open] summary{background:#eee7ff}
+summary span{display:inline-block;color:var(--green);font-size:.88em;min-width:7.2em}
+details p{margin:8px 16px}
+details p:last-child{padding-bottom:1em}
+.hearing{padding:20px 0}
+.hearing h2{font-size:1.29em}
+.hearing p{font-size:.96em}
+.gag{font-family:Georgia,serif;font-style:italic}
+.bill{background:#eee8ff;padding:12px 16px;border-left:6px solid var(--ink)}
+.bill span{display:block;font-size:.91em}
+.hot{background:#ffddcb;border-color:var(--red)}
+#result{font-weight:800;color:white;font-size:1.28em;background:var(--green);padding:16px;border-radius:9px}
+@media(max-width:1060px){nav{padding:0;gap:6px;margin-bottom:14px}nav a{border-radius:9px;padding:10px 12px;margin:0}nav a[aria-current]{border-color:var(--ink);background:var(--gold)}}
+@media(max-width:790px){body{font-size:16px;padding:0 4% 20px}.hero{display:flex;flex-direction:column-reverse;padding-bottom:1.5em}.hero svg{max-width:290px;margin-bottom:15px}.hero h1{font-size:clamp(2.1rem,10.6vw,4rem)}header{gap:2px;padding:14px 0;flex-direction:column;align-items:start}.hero p{font-size:1.06em}.sheet{padding:20px}.filters,.controls{grid-template-columns:1fr 1fr;gap:9px}.filters label:first-child,.controls label:first-child{grid-column:1/-1}nav a{font-size:.88em;padding:11px 9px}.actions{gap:14px}summary span{display:block}ol,ul{padding-left:1.1em}footer{flex-wrap:wrap}label{font-size:1em}.pitch h2{font-size:1.4em}th,td{min-width:7em}article{overflow-wrap:anywhere}}
+@media print{body{background:white;color:black;font-size:10pt;padding:0}header,nav,footer,.actions,.filters,#total,#bench{display:none!important}main{border:0;box-shadow:none}.sheet{display:block!important;padding:0;break-before:page}#cover{break-before:auto}tr,details,blockquote,h2,h3{break-inside:avoid}h2,h3{break-after:avoid}.scroll{overflow:visible}td,th{min-width:0;padding:5px}th{color:inherit;border-bottom:2px solid}summary{padding:6px}details p{margin:0}details p:last-child{padding-bottom:6px}.pitch{padding-top:15px}.hero h1{font-size:36pt}.hero{display:grid}}
+</style>
+</head><body>
+<header><strong>Botherby Municipal Court</strong><span>Game design file &nbsp; / &nbsp; v1.0</span></header>
+<nav aria-label="Planning sections">
+<a href="#cover">Pitch</a><a href="#story">Story</a><a href="#docket">63 cases</a><a href="#bench">Verdict lab</a><a href="#play">Rules &amp; script</a><a href="#tech">Engineering</a><a href="#review">Four reviews</a>
+</nav>
+<main tabindex="-1">
+<section id="cover" class="sheet">
+<div class="hero"><div>
+<h1>Your Dishonor!</h1>
+<h2>The People v. Lunch</h2>
+<p>Someone stole the city's lunch hour. You have seven court days to get it back. On Sunday, the city puts <em>you</em> on trial.</p>
+<div class="actions"><a class="button" href="#bench">Try Monday’s verdicts</a><a href="#story">Read the story</a></div>
+</div><svg role="img" aria-label="A very nervous sandwich swears an oath on a law book beneath the missing lunch hour." viewBox="0 0 480 400" xmlns="http://www.w3.org/2000/svg">
+<defs>
+ <pattern id="dots" x="0" y="0" width="8" height="8" patternUnits="userSpaceOnUse"><circle cx="3" cy="4" r="1.6" fill="#635694" opacity=".35"/></pattern>
+ <path id="toast" d="M-90-19 Q-117-27-106-54 C-90-98 82-104 104-55 Q116-31 90-19 L88 74 Q89 91 67 91 L-72 91 Q-90 91-90 73Z"/>
+</defs>
+<g stroke="#29203e" stroke-width="5.5" stroke-linejoin="round" stroke-linecap="round">
+ <circle cx="249" cy="197" r="184" fill="#c6b5fc" stroke="none"/>
+ <path fill="url(#dots)" stroke="none" d="M422 130A184 184 0 1 1 93 300Z"/>
+ <g transform="translate(338 100) rotate(13)">
+ <circle r="78" fill="#7760b1"/><circle r="67" fill="#fff6db"/>
+ <path d="M0-65V0L35-56" fill="#f26349" stroke="none"/>
+ <path d="M-57 0h7M57 0h-7M0 57v-7M0-57v7M-40-40l4 4M40 40l-4-4M-40 40l4-4M40-40l-4 4M0-40V0L33-30" fill="none"/>
+ <circle r="6" fill="#fecc54"/>
+ </g>
+ <path d="M78 106l-24-29 32 9-1-34 22 32M390 172l27-7-12 26 30 6-29 12" fill="#ffd65d"/>
+ <g transform="translate(218 199) rotate(-9)">
+ <use href="#toast" fill="#c86c42" transform="translate(23 8)"/>
+ <path d="M85-19q37-19 30 9t-5 30q22 13-3 22l5 29-28 6" fill="#73bd72"/>
+ <path d="M84-10l34 33-26 4 16 37-27-3" fill="#ffcc46"/>
+ <use href="#toast" fill="#eda349"/>
+ <use href="#toast" transform="scale(.89 .87)" fill="#fff2bd" stroke="none"/>
+ <path d="M-55-51l8-4m-13 92l4 6m119-96l4 5M54 37l4 1m-70-64 5-3m69 84 4 2" stroke="#edb458"/>
+ <g fill="#fff"><ellipse cx="-28" cy="-2" rx="22" ry="26"/><ellipse cx="18" cy="-5" rx="21" ry="26"/></g>
+ <g fill="#29203e"><ellipse cx="-34" cy="-3" rx="5" ry="9"/><ellipse cx="13" cy="-6" rx="5" ry="9"/></g>
+ <path d="M-56-27q14 1 23-13M19-41q9 12 24 10M-27 46q21-24 43-5z" fill="#29203e"/>
+ <path d="M63-21q-21 28-4 30 19 0 4-30Z" fill="#84e3eb" stroke-width="3.5"/>
+ </g>
+ <path d="M139 235q-62 52-76-34M319 231q49 0 51 55" fill="none" stroke-width="11"/>
+ <path d="M48 206q-8-17-23-29-10-20 16-10l-8-40q4-13 14-3l8 21 2-33q11-12 16 2l1 34 11-18q12-6 13 7l-9 36q2 26-15 35Z" fill="#fffaf1"/>
+ <path d="M44 166q18-2 20 15M46 199l35-1 4 15-39 1Z" fill="#fffaf1" stroke-width="4"/>
+ <path d="M24 297l47-30h341l44 30-32 15v40H54v-40Z" fill="#bc6248"/>
+ <path d="M24 297h432v19H24z" fill="#f19554"/>
+ <path d="M54 317h370v12H54z" fill="#29203e" stroke="none"/>
+ <path d="M265 283v-25l28-12h104l17 23-20 17z" fill="#19735d"/>
+ <path d="M285 280v-15h109v15Z" fill="#fff6db" stroke-width="3"/>
+ <path d="M309 236q14-19 33-11 45-2 43 23-6 11-14 4-8 12-19 4-8 8-19 0-29 3-24-20Z" fill="#fffaf1"/>
+ <path d="M333 256l-1-11m20 11-3-12m22 8-5-10" stroke-width="3"/>
+ <rect x="129" y="310" width="220" height="58" rx="5" fill="#ffd65d"/>
+ <g fill="#29203e" stroke="none"><circle cx="143" cy="339" r="4"/><circle cx="335" cy="339" r="4"/>
+ <text x="239" y="348" text-anchor="middle" font-family="Georgia,serif" font-size="26" font-weight="bold">Exhibit A</text></g>
+</g></svg>
+</div>
+<div class="pitch"><h2>“Ask the sandwich. It saw both sides.”</h2>
+<p>Kit Lift has mustard on his hands and a curious alibi. The camera caught him returning the sandwich at 12:07, a time that no longer exists. Call the sandwich to testify. Sentence Kit to 999 years on hold. Then wait for the phone to ring at your own trial.</p>
+<p>Every day brings a theft, a complaint and a clue. Pick a prank, stamp your ruling and turn a ridiculous idea into law. At 100 heat, grab the spring-loaded gavel and fend off a gallery on wheels.</p>
+<p><b>One week</b> takes about half an hour. Across four runs, discover 28 thefts, 28 complaints and seven story cases. Decide who pays for the ferry in four endings.</p>
+<p class="quiet">A single-player web game plan for phones and desktops. The verdict lab is a paper prototype for comparing choices.</p></div>
+</section>
+<section class="sheet" id="docket" hidden>
+<h1>The docket</h1>
+<div class="filters"><label>Search the files<input id="search" type="search" placeholder="Try yacht or Kit"></label>
+<label>Day<select id="day"><option value="">All week</option></select></label>
+<label>Desk<select id="desk"><option value="">All hearings</option><option value="A">Thefts</option><option value="B">Complaints</option><option value="C">Story cases</option></select></label></div>
+<p id="total" role="status"></p><div id="files"></div>
+</section>
+<section class="sheet" id="bench" hidden>
+<h1>Monday’s verdict lab</h1>
+<p>Change any ruling to recalculate the rest of the day. Start at 15 heat. Each riot resets heat to 25. Use this paper model to compare trolling points (TP) and gallery reactions.</p>
+<div id="choices"></div>
+<div id="result" role="status"></div>
+<div class="actions"><button id="reset">Restore example</button><button id="riot">Try a riot</button><a href="#play">See rules and dialogue</a></div>
+</section>
+<article class="sheet" id="story" hidden><h1>Your Dishonor!</h1>
+<h2>The People v. Lunch · Story bible</h2>
+<p><strong>The pitch</strong> • In the city of Botherby, the clock goes from 11:59 to 1:00. You have seven court days to find the missing hour. You can sentence a sandwich thief to 999 years on hold, fine a yacht club one moon, or sentence the city to listen to the end of a sentence. On Sunday the city tries you under the rule you wrote when the gallery was angriest.</p>
+<p><strong>The promise</strong> • A courtroom comedy for teens and adults who pass the phone around to see what their friends dare to stamp. A small, legible mystery underneath the nonsense. The joke belongs to whoever makes the choice. Give the straight ruling a punchline too.</p>
+<h3>Opening, before the title</h3>
+<p>Black. A clock ticks. A lunch bell inhales. Cut to a cook opening her lunch tin at 11:59. The note on the egg reads “Sunday lunch with Min. Last shift before retirement.” The hand jumps to 1:00. The tin is shut. The egg has a parking ticket.</p>
+<p>A hand pushes a judge&#39;s robe through a serving hatch.</p>
+<blockquote>
+<p><strong>YOU</strong>  I ordered the soup.<br><strong>MIN</strong>  We&#39;re out. Can you cover until Sunday?<br><strong>YOU</strong>  Do what?<br><strong>MIN</strong>  All rise.</p>
+</blockquote>
+<p>The jury stands. One person, halfway through putting on a sweater, stays that way for the entire week. The title lands with the first stamp. Offer skip and replay. On repeat runs the egg gets a different ticket.</p>
+<h3>How the theft works</h3>
+<p>During a flood years ago, cook Nell Potts lent the ferry <strong>one</strong> lunch hour for an emergency crossing. The municipal clock exchanges one surrendered hour for one crew shift. Starting this Monday, Deputy Mayor Lyle Quill copies Nell’s signature onto a form marked ALL RESIDENTS, instead of ONE VOLUNTEER. At noon the clock collects 60 minutes per resident at noon. One resident’s hour pays the ferry, Quill sells the rest as slices of private noon and banks the proceeds in his yacht fund. Buyers can re-enter the missing hour, as can the crew. Kit sneaks aboard the first crossing to set a lunch table. An inspector throws him out before he gets his guests past the gate. On Sunday Quill intends to sell the right to collect every future noon.</p>
+<p>The clock obeys signed public orders literally. It can move a block of time, never duplicate it. The theatre can simulate time but cannot mint hours. A 999-year sentence runs inside a tiny wind-up model theatre, all 999 years before the curtain closes. Nobody ages. People walk out with terrible souvenirs. This lets any witness return. The crew also accepts cash. On Sunday court opens early. The auction is scheduled for 11:59 and the final order takes effect at noon.</p>
+<h3>People to care about</h3>
+<div tabindex="0" class="scroll"><table>
+<thead>
+<tr>
+<th>Character</th>
+<th>Wants and voice</th>
+<th>A tell to animate</th>
+<th>Where they land</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Min Potts, your clerk</td>
+<td>One meal with her mother Nell before Nell retires on Sunday. Exact, almost allergic to metaphor. “I have pencilled in joy.”</td>
+<td>Folds rejected summonses into a tiny table for two.</td>
+<td>Confesses she put a stranger in the robe because all licensed judges own noon shares. Hands you the last clean sheet.</td>
+</tr>
+<tr>
+<td>Nell Potts, ferry cook</td>
+<td>Keep the ferry AND see Min. “A promise is like a pie. I know how many I baked.”</td>
+<td>Slices everything in unequal halves, always gives the larger one away.</td>
+<td>Refuses to sign again. Speaks for herself even if you convicted her.</td>
+</tr>
+<tr>
+<td>Kit Lift, professional petty thief</td>
+<td>Steal one whole lunch for the Pottses. Talks like a tour guide through his own crimes.</td>
+<td>Pockets the subtitles&#39; decorative border. Text stays still.</td>
+<td>Returns with an item from your first hearing and puts you under citizen&#39;s arrest.</td>
+</tr>
+<tr>
+<td>Lyle Quill, Deputy Mayor</td>
+<td>Keep a profitable emergency going. Warm, maddeningly reasonable. “I saved the ferry. The yacht was a rounding error.”</td>
+<td>Clips coupons off every official form, including his own indictment.</td>
+<td>Can lose his fortune, his monopoly, or just the nameplate on his door.</td>
+</tr>
+<tr>
+<td>Bea Tonn, bailiff and weekend drummer</td>
+<td>A peaceful room so she can hear a single clean downbeat.</td>
+<td>Counts the gallery in just before they erupt.</td>
+<td>Plays the first lunch bell, or an increasingly vindictive triangle.</td>
+</tr>
+<tr>
+<td>The gallery</td>
+<td>Ferry commuters want service. Lunch workers want their time. Both hate a rigged hearing.</td>
+<td>Two benches, banners and named hecklers.</td>
+<td>Carry your actual rulings on placards into the finale.</td>
+</tr>
+</tbody></table></div>
+<h3>Seven days, three hearings a day</h3>
+<p>Each day starts with one theft, then one complaint, then the named story case. The clue in the story case is compulsory, physically placed on Min&#39;s growing desk map. The optional hearings foreshadow it. The player cannot miss the solution by choosing wrong. No reading exam. Each evening ends on a concrete question.</p>
+<ol>
+<li><strong>Monday • A sandwich with an alibi.</strong> A still seems to show Kit stealing a sandwich. Run the clip. He is returning it at 12:07, a time that doesn&#39;t exist. In <strong>C1, City v. The Lunch Bell</strong>, Bea shakes a receipt from the clapper. “One hour, collected. Counterfoil 01.” On the back is the time-stamped ferry photo of Kit returning the sandwich. Play the whole clip here if A11 was absent, otherwise zoom in on the ticket in his pocket. The bell pleads the fifth by ringing four times. Min draws a line from clock to cash drawer. <em>Who gets a receipt for Tuesday?</em></li>
+<li><strong>Tuesday • Rush hour.</strong> In <strong>C2, The Ferry v. Its Passengers</strong>, a conductor bills commuters for a crossing they cannot remember. A punched ticket fits yesterday&#39;s receipt. Kit steps off the boat older by one very long moustache. It&#39;s glued on. His disguise worked so well they hired him. A printed rate on the stub reads ONE VOLUNTEER HOUR = ONE CREW SHIFT. The wages are real. <em>Who paid them?</em></li>
+<li><strong>Wednesday • Rich people have lunch.</strong> In <strong>C3, The Man With Two Afternoons</strong>, a yacht broker sues because his private noon contained eleven minutes of public rain. Pour the water from his cuff onto the ticket. A watermark blooms. QUILL • FRACTIONAL HOURS. Min laughs for the first time. Her mother packed that exact raincoat. <em>But whose signature sold the hour?</em></li>
+<li><strong>Thursday • Mum&#39;s the word.</strong> In <strong>C4, The City v. Nell Potts</strong>, Quill plays a recording of Nell offering her lunch “for as long as it takes.” Stop the tape. Turn it over. “...to get these six people across, Lyle. And give me back my spoon.” A soggy original is dated the flood. Min steps out of frame to ask her mother if she ate. Give them a quiet beat. <em>How did one promise turn into a week?</em></li>
+<li><strong>Friday • Repeat offender.</strong> In <strong>C5, Seven Counts of the Same Signature</strong>, Kit lifts Quill&#39;s glove and exposes seven carbons. Five used, two ready for the weekend. Under the top flap, ONE VOLUNTEER has been changed to ALL RESIDENTS. Min points at your pad. Raise it. There is a fresh copy of your very first verdict underneath. Quill has been using the carbon impressions of your stamp to certify the next day&#39;s withdrawals. Monday&#39;s seal belonged to the previous judge. Two place cards marked MIN and MUM fall from Kit’s evidence bag. He stole lunch to set a table in the missing hour and found only the crew could get in for free. Min admits how she picked you. “You were the only person in the queue who let someone go first.” <em>What else has your stamp bought?</em></li>
+<li><strong>Saturday • Everything must go.</strong> In <strong>C6, The Auction v. The Highest Bidder</strong>, Quill offers you lot 12, every future noon. This morning&#39;s rehearsal counts as a binding bid. A bidder raises a paddle. Another raises a paddle. The third is your stamp on a stick. Min cuts the strings. Under the auctioneer&#39;s cloth lies a sale ledger. The yacht fund alone could pay a year&#39;s ferry wages. Kit steals your chair with you still on it. <em>“Do you swear to tell the truth, Your Former Honor?”</em></li>
+<li><strong>Sunday • A jury of your receipts.</strong> Hear two final petitions from the witness box, using the stamp tied to your ankle. In <strong>C7, Botherby v. You</strong>, Kit chairs court. He steals two jury chairs for Min and Nell. Min unfolds the egg note. Play back your first order. Kit reads back the rule passed on the hottest story hearing, with its original filer in the front row. Min lays your first receipt on top of the contract. Every judgment here has a carbon copy, including today&#39;s. Quill reaches for it. Nell reaches for her fork. <strong>You still have the stamp.</strong> Rule on yourself, then sign the disposition of noon.</li>
+</ol>
+<h3>Sunday table read · the last 90 seconds</h3>
+<p>The clock is stuck at 11:59. Hold it there for as long as the player wants. Kit&#39;s feet don&#39;t reach the floor of the judge&#39;s chair. He&#39;s stolen a footstool too.</p>
+<blockquote>
+<p><strong>KIT</strong>  For the record, how did you get this job?<br><strong>YOU</strong>  I was in line for soup.<br><strong>KIT</strong>  Let the record show premeditated lunch.</p>
+</blockquote>
+<p>Play the first-order interruption. The gallery laughs. Min&#39;s pencil keeps moving.</p>
+<blockquote>
+<p><strong>QUILL</strong>  Look at the signatures. Every single one authorised by this court.<br><strong>MIN</strong>  He&#39;s right.<br><strong>NELL</strong>  Min.<br><strong>MIN</strong>  I know, Mum. That&#39;s why I wrote it down.</p>
+</blockquote>
+<p>Reveal the carbon. Press → “All the important bits are underneath.” Read the fine print lands the prank. The signature box says PERSON RESPONSIBLE. Underneath it says OR NEAREST PERSON HOLDING SOUP. Demonstrate squeezes mustard out of the stamp. Call an object earns a formal refusal from the footstool.</p>
+<p>Stamp the C7 finding and order. Resolve any riot. Kit applies the law, and you honour or tear it. The minute hand trembles.</p>
+<blockquote>
+<p><strong>QUILL</strong>  You can&#39;t give them something for nothing. Who do you propose we charge?<br><strong>NELL</strong>  I paid once.<br><strong>MIN</strong>  I have the receipt.</p>
+</blockquote>
+<p>The camera pulls back. Seven exhibits fit together on Min&#39;s desk like a place setting. Nell pins Quill&#39;s sleeve. Min slides a dinner plate under the final form so the stamp cannot mark another sheet. Choose who pays. The clock accepts this single public order and cancels the old authority, including the unused Sunday copy. The auction paddle falls, hitting Quill&#39;s little desk bell. If the ringing law survived, the bell asks for a lawyer.</p>
+<h3>Ending scene</h3>
+<p>Guilty sends your double into the theatre (“I object to the likeness”). Acquit sends the empty courthouse (“Court is in recess. The building has left”). Blame Botherby sends in a folding street map (“Please keep your suburbs inside the ride”). A warning simply opens the trapdoor to the exit. Kit cites your recorded law. Choose <strong>honour it</strong> to see its prop played against you, or <strong>tear it up</strong> to have the crowd recite it from memory. If honoured, the prop is the centrepiece of the Pottses’ meal. If torn, the gallery folds the scraps into a little table for two. Either way the actual decision is yours. Preview all four outcomes in plain words. No secret morality threshold.</p>
+<div tabindex="0" class="scroll"><table>
+<thead>
+<tr>
+<th>Final order</th>
+<th>Visible price</th>
+<th>Last shot and button line</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Return noon. Seize the yacht fund.</td>
+<td>Ferry paid for one year. You must chair next year&#39;s budget meeting.</td>
+<td>At 12:01, Nell splits the egg. Min puts down her pen. A silent minute on the clock passes in three seconds. “Shall I put you down for next Sunday?”</td>
+</tr>
+<tr>
+<td>Return noon. Close the ferry.</td>
+<td>The east bank has to row.</td>
+<td>Min and Nell eat on the town’s first attempt at a footbridge. Cut wide. It&#39;s two hundred people holding planks. “Single file. Especially the soup.”</td>
+</tr>
+<tr>
+<td>Ratify Quill&#39;s lease.</td>
+<td>Permanent ferry. Lunch becomes a subscription.</td>
+<td>A velvet rope divides the Pottses at one table. Nell slides half an egg underneath. Quill invoices the yolk.</td>
+</tr>
+<tr>
+<td>Take the debt yourself.</td>
+<td>Everybody gets noon except the judge. Your lunch pays the daily ferry shift.</td>
+<td>Min writes BREAKFAST across the note and wedges the hatch open at 11:58. Every person you judged has brought a plate. Even the bell. “We moved breakfast.”</td>
+</tr>
+</tbody></table></div>
+<p>After the shot, show a headline with the exact ruling, the first thief with the original exhibit, and a tag for your riot record. Zero riots yields CLEAN ROBE, one or two yield LIGHT STAINS, three or more yield JELLY IS NOW A PUBLIC UTILITY. Credits over the sweater juror finally emerging. They are wearing a second sweater.</p>
+<h3>Writer&#39;s room rules</h3>
+<ul>
+<li>Give each speaker a want before a pun. A defendant can be right about one inconvenient thing. Let Nell win the argument even under a ridiculous sentence.</li>
+<li>A case gets one visual reveal, one reversible assumption and one line short enough to retell. Leave silence after the stamp. Keep evidence legible after all visual pranks. Joke about power, voluntary bad decisions and civic machinery. No identity punchlines, gore or realism in punishments.</li>
+<li>The clock, egg, tin and carbon paper do the exposition. Teach carbon transfers by showing the pen mark travel through two sheets on Monday. On Friday, let the player lift the pad themselves. Never make evidence depend on hearing audio or dragging.</li>
+<li>Keep the first run in English. Write alternate text for every sight gag, reserve space for text expansion, and keep names and punchlines in editable content. Workshop the title and names before public release.</li>
+</ul>
+</article>
+<article class="sheet" id="play" hidden><h1>Rules of the bench · Revised balance for playtesting</h1>
+<p><strong>Session.</strong> One player, portrait phone or desktop. A hearing takes 35–70 seconds once familiar. One day is a three-to-five-minute stopping point. A week is roughly 25–35 minutes. No timer on reading or judgment. The game remembers where you stopped.</p>
+<h2>Call a case</h2>
+<ol>
+<li>Pick one of two named folders. See the accuser, accused and complaint. On first Monday present A11 then B11 directly. For other A and B slots deal two unseen cases from that day&#39;s four by seeded shuffle. When just one unseen case remains, show that single file. Once exhausted offer two of the least played, shuffling ties. After four finished weeks all 63 will have been heard. C always follows. A declined card stays eligible next run. Track hearings completed, never impressions.</li>
+<li>Read the claim and defence. Tap <strong>Exhibit</strong> to flip the evidence, then <strong>Press</strong> or <strong>Move on</strong>. Press exposes a line that supports one of three marked tactics. The reveal always advances the mystery on C. A case can be resolved without pressing.</li>
+<li>Once per hearing, optionally interrupt with a <strong>bench prank</strong>. The buttons read <strong>Demonstrate</strong>, <strong>Read the fine print</strong>, <strong>Call an object</strong>. One earns the case&#39;s comic payoff, signalled by the Press line. The others get a curt reaction. No retry. On B, a previous law may also be invoked.</li>
+<li>Pick a finding <strong>Acquit</strong>, <strong>Guilty</strong>, or <strong>Blame the filer</strong>. Then pick one order. Acquit releases the accused and puts the order on the court. Guilty puts it on the accused. Blame puts it on the filer. Preview a complete sentence, target, points, projected gallery heat and riot warning. One large <strong>STAMP</strong> commits. No reroll on reload.</li>
+<li>Read the one-line comeback and watch the puppet theatre execute the order. At 100 heat, resolve a riot. File the receipt. After C1–C6 choose a precedent. After C7 dispose of noon. Next day opens with a headline.</li>
+</ol>
+<h2>Authority and trolling points (TP)</h2>
+<p>Every order is available immediately. In the model theatre all punishments are reversible. Orders address the liable party. Gold orders instead enforce an action in the world, with the liable party <strong>responsible for implementation</strong>. Write the actual target in the preview. The no-order option simply releases or admonishes.</p>
+<div tabindex="0" class="scroll"><table>
+<thead>
+<tr>
+<th>Order</th>
+<th align="right">TP</th>
+<th align="right">Heat</th>
+<th>Stage gag</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Walk / warning</td>
+<td align="right">0</td>
+<td align="right">−20</td>
+<td>A door labelled CONSEQUENCES misses the puppet.</td>
+</tr>
+<tr>
+<td>Make it right</td>
+<td align="right">10</td>
+<td align="right">−10</td>
+<td>A tiny repair crew invoices the liable party.</td>
+</tr>
+<tr>
+<td>Gold case order</td>
+<td align="right">45</td>
+<td align="right">+20</td>
+<td>Unique line from the docket, shared paper cutout rig.</td>
+</tr>
+<tr>
+<td>One million apologies</td>
+<td align="right">30</td>
+<td align="right">+15</td>
+<td>Printer unrolls a carpet of sorry.</td>
+</tr>
+<tr>
+<td>Forty years of jury duty</td>
+<td align="right">40</td>
+<td align="right">+25</td>
+<td>A wig grows its own wig.</td>
+</tr>
+<tr>
+<td>999 years on hold</td>
+<td align="right">60</td>
+<td align="right">+45</td>
+<td>At year 998 a voice asks for the account number.</td>
+</tr>
+<tr>
+<td>Banish to next Monday</td>
+<td align="right">50</td>
+<td align="right">+35</td>
+<td>A calendar spits them back out on Sunday night.</td>
+</tr>
+<tr>
+<td>Fine one moon</td>
+<td align="right">55</td>
+<td align="right">+40</td>
+<td>A tiny tide floods the front row.</td>
+</tr>
+<tr>
+<td>Promote to mayor of the problem</td>
+<td align="right">35</td>
+<td align="right">+20</td>
+<td>A sash drops. So does the inbox.</td>
+</tr>
+<tr>
+<td>Outlaw their favourite vowel</td>
+<td align="right">40</td>
+<td align="right">+25</td>
+<td>A speech balloon limps away on crutches.</td>
+</tr>
+</tbody></table></div>
+<ul>
+<li><strong>Heat</strong> starts at 15. Keep it across days. Add base order heat, +10 for blaming the filer, +10 for a missed prank, −10 for landing one, +10 for invoking a law. Clamp the sum with prior heat to 0–100 once. No hidden dice. Dialogues for both benches react to cause. Always print changes as text. From 70 Bea counts in.</li>
+<li><strong>TP</strong> = adjusted base order points + 25 for the exhibit&#39;s featured order + 30 for landing the prank + 20 for invoking yesterday&#39;s law in B + 25 if the stamped heat lands in 75–99. If three consecutive successful pranks, add 40 then reset the streak. A skip or miss resets the streak. No TP for rioting. The featured bonus is only available on the first two uses of an order in a week and never on consecutive repeats. See the docket’s Fit column. A highlighted suggestion stays optional.</li>
+<li><strong>Repetition.</strong> Back-to-back use scores zero base. Otherwise, from the third weekly use on, halve base points, rounding down. Every Gold is its own order keyed by case ID. Findings change the person paying, never the identity of the order. No reduction in heat. Show each term. A quiet run can earn a separate <strong>Clean Robe</strong> ribbon for zero riots. Reward a full run of successful pranks with <strong>Professional Nuisance</strong>.</li>
+<li><strong>Why stop short?</strong> A riot knocks heat down to 25, costs the opportunity to keep collecting the brink bonus and marks the newspaper. The rowdiest ending tag is exclusive to three or more riots. No lives, grinding, daily obligations or paid retries.</li>
+<li><strong>Laws.</strong> After each C1–C6 choose one of two ridiculous rules from that day&#39;s pair. It may be invoked once in the <em>next</em> B to add a line and prop. All six remain admissible at trial. Kit selects the one from the C hearing with greatest stamped heat before any reset. Oldest wins ties. Show the current frontrunner each evening. The original C filer or its representative holds the prop. At C7 choose honour or tear before the final order on noon. This is an epilogue gag, separate from the C7 stamp.</li>
+</ul>
+<h2>The statute book</h2>
+<div tabindex="0" class="scroll"><table>
+<thead>
+<tr>
+<th>Day</th>
+<th>Rule 1</th>
+<th>Rule 2</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>Anything that rings must testify. • Bell in a wig</td>
+<td>All lunch breaks require a witness. • Sandwich on a stand</td>
+</tr>
+<tr>
+<td>2</td>
+<td>A queue counts as one long person. • Concertina coat</td>
+<td>All official business must float. • Water wings</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Rain belongs to whoever catches it. • Bucket crown</td>
+<td>A yacht is a bathtub with ambition. • Rubber duck</td>
+</tr>
+<tr>
+<td>4</td>
+<td>A promise expires after one pie. • Pastry timer</td>
+<td>A mother may interrupt any recording. • Giant pause key</td>
+</tr>
+<tr>
+<td>5</td>
+<td>A copy owes rent to its original. • Paper landlord</td>
+<td>A signature must be accompanied by its hand. • Glove puppet</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Bidders must purchase their own enthusiasm. • Applause meter</td>
+<td>Everything on a stick is a public official. • Sworn lollipop</td>
+</tr>
+</tbody></table></div>
+<h2>Riot · Order in the food court</h2>
+<p>The stage flips to three lanes at the bench. One gallery hurls soft exhibits and the other rolls in on wheeled benches waving petitions. Swing a giant spring gavel to deflect a prop or bounce a charging bench back to its seat. Everything lands in a huge tray of jelly. No damage to people.</p>
+<p><strong>Choreography.</strong> Beats 1–3 teach single swings against flying lunch tins. At 4–6 a wheeled jury bench lunges down one lane at a time. At 7–9 the two threats alternate and the crowd chants the last order. Each third consecutive hit turns that swing into <strong>Overruled!</strong> The spring sends the whole front row back into their seats in a domino chain. The tenth target is the giant inflating hand of objection. Connect to stamp DENIED on its palm, miss and it tips your wig over your eyes. The combo and last hit alter the show only. Seven total hits still decide who keeps the wig. Use one seeded lane per beat, never the same lane three times running.</p>
+<ul>
+<li>Ten beats, one threat each. Show a lane marker and icon for 1.4 s, then accept a strike during a highlighted 0.8 s. First strike inside the highlighted window commits. Early strikes are ignored. After ten, seven hits saves the wig. Miss four and play out for fun or yield. No score difference. One line for victory, a jelly wig through the next case for defeat. Either resets heat to 25. Last riot changes the credits wig.</li>
+<li>Tap the labelled lane or use 1/2/3. Pause on blur. Untimed mode gives exactly the same results and rewards. Wait for <strong>Swing</strong> and let the player pick a lane without a deadline. Keep a text cue like “Left lane, incoming pie, beat 3 of 10” and three stable named buttons. Switch modes freely, restarting the unresolved beat. Pause until explicit resume. <strong>Let Bea handle it</strong> takes the messy outcome immediately. No flashing, essential sound cue, multitouch, drag or compulsory reflexes. A distinct finale palette, bigger placards and the law prop change the spectacle.</li>
+<li>Opt-in sound starts on a gesture. A stamp thud, paper shuffle, gallery cough and Bea&#39;s sticks leave a deliberate silence before the comeback. Store volume, reduced motion, larger text and untimed preference. Replace shake and flying objects with still panels under reduced motion.</li>
+</ul>
+<h2>Replay contract</h2>
+<p>The register shows 63 empty spaces, four ending postcards and a list of silly statutes. Show the next unseen cases, one changed newspaper headline and an optional replay button after credits. Decline without losing anything. Repeat C scenes can jump straight to the evidence. Make a local share card of the case, ruling and reply with a text equivalent and spoiler controls. The player initiates any sharing. Keep best TP and discovered outcomes locally. No competitive public score. Test whether people repeat for curiosity before spending effort on more modes.</p>
+<h2>New comic payoffs · proposed for the game</h2>
+<h3>The evidence locker</h3>
+<p>Every evening Bea puts one souvenir from that day&#39;s theft on a shelf. The order family determines the prop. A small tag shows who was responsible. Each morning the newest object gets a three-second sight gag while the next folder opens. Tap it for a line or read it in the transcript. No extra meter or points. Keep the first souvenir visible through Sunday so the player can anticipate the final callback.</p>
+<ul>
+<li><strong>999 years on hold.</strong> On Tuesday a tiny telephone displays “Estimated wait 998 years”. If the bell law is invoked the phone rings under oath. “For quality assurance, this testimony may be recorded.” Min whispers “Finally. A confession.” Keep the normal B21 clue and line. The handset returns to the judge on Sunday.</li>
+<li><strong>Fine one moon.</strong> The paper moon disappears from the courtroom window and sits in a jar marked PAID. A tiny werewolf in the gallery requests a receipt for business expenses. On Sunday the tide comes to collect.</li>
+<li><strong>Warning.</strong> The door marked CONSEQUENCES creeps one seat closer each morning. At first it has to buy two tickets. On Saturday the jury saves it a seat. Sunday pays off the door gag even for the kindest judge.</li>
+</ul>
+<p>Prototype the handset first. Reuse the ten existing finale props, with a single generic morning reaction per order family and one special bell interaction. Apply the phone line only when both conditions are met. Skip a second animation on a busy story reveal. The prop never changes the evidence, hearing order, score or heat.</p>
+<h3>The gallery files a complaint</h3>
+<p>Turn the most recent ruling that caused a riot into tomorrow&#39;s newspaper. Use the responsible party and order from the frozen receipt. If Bea intervened, she claims overtime. If the judge won, the gallery petitions for protective hats. If the judge lost, the newspaper prints a jelly stain in place of the portrait. Show a quiet-day headline from that day&#39;s last verdict when there was no riot. Sunday&#39;s version appears in the credits.</p>
+<blockquote>
+<p><strong>BOTHERBY EVENING SPOON</strong><br>Public calls for shorter sentences after judge spends 999 years on a single one.<br>Corrections department currently on hold.</p>
+</blockquote>
+<p>The crowd chants a short caption from the current order during beats 7–9. The soft prop changes with the order family. A moon fine sends a foam moon rolling down a lane. The warning sends the door back on casters. Keep timing, lane outlines and hit regions identical across all ten families.</p>
+<h3>Optional appeal after the credits</h3>
+<p><strong>“My friend would have done worse.”</strong> Pick a completed receipt and pass the device. A second player sees the same evidence and starting heat, with the original ruling hidden. They choose a finding and order. Reveal both rulings side by side with their one-line reactions, heat and TP changes. Keep the original prank, law, usage counts and streak from immediately before that ruling fixed. Offer an optional local newspaper card with names of fictional characters only.</p>
+<p>Use a read-only copy of the original pre-verdict state. Never rewrite the week, award extra archive entries, run a second campaign or require a login. If an old save lacks the required rules version or context, offer its original receipt alone. Test this feature only after the core story earns repeat plays.</p>
+<h2>Monday table read • all three hearings</h2>
+<p><strong>A11.</strong> Nell slides a sandwich under glass. “I marked the thief with mustard.” Kit raises a yellow hand. “A terrible time to ask for a show of hands.” The still looks damning. Play the exhibit. Kit replaces a bitten sandwich at 12:07. “I stole it at 11:58. At 12:07 I was returning the bit I didn’t need.” Min circles the time. Press → Kit says “Ask the sandwich. It saw both sides.” <strong>Call an object</strong> → sandwich opens. “I identify the gentleman by his bite.” Demonstrate → “We are now down two bites.” Fine print → “Contains wheat.” </p>
+<p>Choose <strong>Guilty • 999 years on hold</strong>. The headset crumbles before Kit does. Kit says “They&#39;ve transferred me to bread.” Heat 15 − 10 + 45 = <strong>50</strong>. TP 30 + 60 + 25 fit = <strong>115</strong>. Alternatively acquit and walk. Nell says “Lovely. Now he can deliver it.” Blame Nell for the gold order and she hands Kit a toothpick flag reading EXHIBIT A.</p>
+<p><strong>B11.</strong> Mrs Pike puts down her spoon. “The bisque knows my postcode.” Dave shrugs. “You ticked personalised seasoning.” Exhibit shows the spoon playing a hot insurance deal in her area. Press → “It&#39;s on the underside of the receipt.” <strong>Read the fine print</strong> → “By stirring you agree to occasional phone calls from the sea.” Demonstrate → the broth says “Skip ad in five.” Call an object → spoon declines to comment.</p>
+<p>Choose <strong>Blame the filer • Gold</strong>. The soup bubbles. Caption reads [unskippable parsley]. Mrs Pike pays a letterer. Heat 50 − 10 + 10 + 20 = <strong>70</strong>. TP 115 + 30 + 45 + 25 fit = <strong>215</strong>. Acquit Dave with a warning and the soup whispers “Before you go...” Give Dave jury duty and a crouton asks to be excused.</p>
+<p><strong>C1.</strong> Bea points at the bell. “It didn&#39;t ring at noon.” Bell replies in writing. “Show me noon.” Turn it upside down. Receipt 01, the ferry photograph on the back. Press → “Can we reproduce the fault?” <strong>Demonstrate</strong> → Bea swings the clapper and a second receipt marked HANDLING FEE falls out. Fine print → “Polish weekly.” Call an object → Min says “It&#39;s already here.”</p>
+<p>Choose <strong>Guilty • Gold</strong>. The bell rings once. All eyes turn to Quill, chewing in the back row. Heat 70 − 10 + 20 = <strong>80</strong>. TP 215 + 30 + 45 unique gold + 25 fit + 25 brink + 40 streak = <strong>380</strong>. Choose <strong>Anything that rings must testify</strong>. Tomorrow a bicycle bell will be sworn in, if you invoke it, even from the other end of town. Or choose <strong>999 years</strong> here. Heat hits 100, TP ends at <strong>345</strong> (215 + 30 + 60 + 40), the gallery surges and Bea shouts “Protect the custard!”</p>
+<h2>What comes back</h2>
+<p><strong>First stamp.</strong> Kit calls your first filer to the gallery on Sunday and the court replays the order family once. A fresh prop enters the witness box. Each line works for any first defendant.</p>
+<div tabindex="0" class="scroll"><table>
+<thead>
+<tr>
+<th>First order</th>
+<th>C7 interruption</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Warning</td>
+<td>The door labelled CONSEQUENCES finally catches up with you. “Sorry. Traffic.”</td>
+</tr>
+<tr>
+<td>Repair</td>
+<td>A foreman puts a spirit level on the bench. “Found the problem. Whole system&#39;s crooked.”</td>
+</tr>
+<tr>
+<td>Gold</td>
+<td>A gilded copy of the first absurd instruction arrives. Min reads it aloud, then whispers “I told them it was a draft.”</td>
+</tr>
+<tr>
+<td>Apologies</td>
+<td>The printer stops at 999,999. The last slip is blank, addressed to you.</td>
+</tr>
+<tr>
+<td>Jury</td>
+<td>A roomful of wigs asks to be excused on the grounds of knowing you personally.</td>
+</tr>
+<tr>
+<td>Hold</td>
+<td>A handset rings. “Thank you for holding. Your appeal is important to us.” Kit hands it to you. “It&#39;s for you.”</td>
+</tr>
+<tr>
+<td>Monday</td>
+<td>The judge from next Monday arrives. “Whatever you&#39;re about to do, could you please do the other thing?”</td>
+</tr>
+<tr>
+<td>Moon</td>
+<td>The tide delivers a past-due notice. Somewhere a wolf gets cut off mid-howl.</td>
+</tr>
+<tr>
+<td>Mayor</td>
+<td>A sash descends. The inbox is now big enough to live in. Kit hands you keys.</td>
+</tr>
+<tr>
+<td>Vowel</td>
+<td>Kit tries to read the indictment without an E. “Th p opl v— oh, forg t it.” The clerk displays the full text.</td>
+</tr>
+</tbody></table></div>
+<p><strong>Thursday matters.</strong> On Sunday, if you acquitted Nell, she brings a packed breakfast. Convict her and the same tin wears an EVIDENCE seal. Blame the city and the mayor receives a bill for 200 breakfasts. Nell angles the tin towards Min in every version. Thursday&#39;s finding changes this cameo independently of the ending.</p>
+<p><strong>Teaching a law.</strong> B21, conductor on the stand. If the bell law was chosen, tap Invoke to swear in the cyclist&#39;s bell. It rings twice. “Two stops late,” Min translates. With the lunch law a sandwich confirms the boat sailed without it. Invoke gives 20 TP and 10 heat once, even in another B case. A declined invocation expires. Neither choice replaces evidence.</p>
+<h2>Direction and interaction</h2>
+<p>The desk is a toy theatre. Crooked municipal woodwork below, torn-paper characters in the middle, a clock with a conspicuously vacant wedge above. Make the stamp head larger than the judge. Keep a single set and swap a few props across seven days. Use thick indigo ink, butter-yellow paper, violet shadows and tomato-red sealing wax. Illustrate the first sandwich like a terrified informant. During riots the gallery rolls forward and petitions turn into paddles. Keep the same horizon so players understand where to look.</p>
+<ul>
+<li><strong>Phone.</strong> Put the persistent heat and TP readout above the stage. Show one decision at a time below it. On A11 label findings “Acquit Kit · Court pays”, “Convict Kit”, “Blame Nell”. Next show Warning, Sandwich witness, 999 years and <strong>All 10 orders</strong>. With Blame plus Gold show “Nell must arrange Kit&#39;s sandwich costume.” Allow editing until stamp. Skipping a prank shows foregone 30 TP and streak reset. Always show the net change before commitment.</li>
+<li><strong>Desktop.</strong> Stage and exhibit left, one active decision panel right. Tab and Enter operate every action. Include a focusable log with the receipt, discovered clues, active law and a one-line recap on resume. Use natural document order. Focus the new heading each phase, announce a single receipt and prevent a sticky stamp from obscuring focus. Reflow the controls at zoom.</li>
+<li><strong>Before opening.</strong> Text descriptions of visual jokes, reduced motion, captions, larger text, mute and untimed play are available before the cold open. No essential information relies on colour. A player may read the full transcript after the scene.</li>
+</ul>
+</article>
+<article class="sheet" id="tech" hidden><h1>Engineering and release plan · Your Dishonor!</h1>
+<p><strong>Choose Svelte 5, Vite 8 and strict TypeScript for a static, single-player browser game.</strong> Use layered SVG puppets, Motion for coordinated gags, Howler for sound and IndexedDB for saves. GitHub will hold one independently reversible change per feature. Connect Vercel only at release preparation.</p>
+<p><strong>Scope</strong> • Planning only. English first, portrait phones and keyboard desktops. No account, paid service, public leaderboard, runtime AI or server dependency during a loaded day. Original courtroom art and writing. Costs, frame times and pace estimates remain targets until measured. This decision supersedes the original vanilla TypeScript and Cloudflare proposal.</p>
+<h2>Why this framework fits</h2>
+<p>Most of a week is 21 short conversations, decisions and receipts. A riot is ten lane choices with a defined clock. The hardest work is making hundreds of punchlines feel intentional while keeping buttons responsive and readable.</p>
+<div tabindex="0" class="scroll"><table>
+<thead>
+<tr>
+<th>Candidate</th>
+<th>Best use here</th>
+<th>Decision</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a href="https://svelte.dev/docs/svelte/overview">Svelte</a> with <a href="https://vite.dev/guide/">Vite’s Svelte TypeScript template</a></td>
+<td>One component per prop, witness and decision. Accessible document order and a shared preview for writers.</td>
+<td><strong>Start here.</strong> Render the whole game in one page. Keep the domain independent of Svelte.</td>
+</tr>
+<tr>
+<td><a href="https://pixijs.com/8.x/guides/components/application">PixiJS</a></td>
+<td>Many moving sprites in the gallery or a busy riot.</td>
+<td>Reserve for the stage only. Profile the same ten-beat trace first. Keep lane buttons, timing and text in HTML.</td>
+</tr>
+<tr>
+<td><a href="https://docs.phaser.io/phaser/concepts/scenes">Phaser</a></td>
+<td>Camera, scene lifecycle, spatial combat, input and optional physics if a later version adds a walkable courtroom.</td>
+<td>No spatial simulation is required by the current rules. Reconsider if movement and collisions determine hits.</td>
+</tr>
+<tr>
+<td>SvelteKit or Next.js</td>
+<td>Multiple public pages, server-rendered case pages or accounts.</td>
+<td>Leave out of the initial single-screen game. Revisit only for a product requirement such as public profile URLs.</td>
+</tr>
+<tr>
+<td>Vanilla DOM</td>
+<td>Very small throwaway experiments.</td>
+<td>Keep the existing board independent. Use components for repeated panels, character states and accessible dialogs in production.</td>
+</tr>
+</tbody></table></div>
+<p><strong>Renderer decision test.</strong> On a named mid-range Android device, run the same ten-beat riot three times with full art, then with particles and filters removed. Record frame intervals, input delays, memory after five remounts and transferred bytes. If p95 stays above 20 ms and profiling attributes that to drawing, compare a lazy Pixi stage under the same conditions. Adopt only if it passes the budget and preserves the silent, reduced-motion and no-canvas paths. Never ship two full interactive scenes. If input, storage or layout is the bottleneck, fix that first.</p>
+<h2>Reusable toolkit</h2>
+<div tabindex="0" class="scroll"><table>
+<thead>
+<tr>
+<th>Area</th>
+<th>Adopt and reuse</th>
+<th>Application to this game</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Components</td>
+<td>Svelte 5, scoped CSS, native controls, <a href="https://bits-ui.com/docs/components/dialog">Bits UI Dialog</a> if the order tray needs modal focus handling</td>
+<td>Keep the stamp, testimony and heat meter custom. Use <a href="https://lucide.dev/guide/packages/lucide-svelte">Lucide for Svelte</a> for a few utilities such as sound, settings and replay, with visible names.</td>
+</tr>
+<tr>
+<td>Motion</td>
+<td>CSS for simple feedback, <a href="https://motion.dev/docs/animate">Motion hybrid animate</a> for multi-step SVG timelines</td>
+<td>One cancellable sequence per performance. For example, drop stamp, compress paper, launch wig, pause for comeback. End each sequence in a stable still on skip or reduced motion.</td>
+</tr>
+<tr>
+<td>Sound</td>
+<td><a href="https://github.com/goldfire/howler.js">Howler</a> and its TypeScript types, <a href="https://github.com/KilledByAPixel/ZzFX">ZzFX</a> as an optional offline effect designer</td>
+<td>Export original springs and beeps to files. Combine with recorded paper and gavel sounds, group by cue and cap simultaneous voices. Load after sound opt-in. No second live audio engine.</td>
+</tr>
+<tr>
+<td>Core and saves</td>
+<td>Pure TypeScript transitions, <a href="https://github.com/jakearchibald/idb">idb</a> for IndexedDB</td>
+<td>One run, one archive and one settings record. Wait for transaction completion before promising persistence. No separate global state framework or database service.</td>
+</tr>
+<tr>
+<td>Case writing</td>
+<td><a href="https://zod.dev/json-schema">Zod 4</a> with JSON Schema export and <a href="https://storybook.js.org/docs/get-started/frameworks/svelte-vite">Storybook for Svelte and Vite</a></td>
+<td>Offer editor completion for a case file. Use <a href="https://storybook.js.org/docs/essentials/controls">Controls</a> for case, finding, order, law and motion setting. Reuse actual game components. Keep Storybook and bulk validation out of production.</td>
+</tr>
+<tr>
+<td>Art</td>
+<td>Layered SVG, compressed WebP backdrops and <a href="https://svgo.dev/docs/introduction/">SVGO</a></td>
+<td>Retain rig handles, viewBox, gradients and accessible descriptions. Prefix IDs for repeated puppets. Compare frames before and after optimisation.</td>
+</tr>
+<tr>
+<td>Verification</td>
+<td><a href="https://vitest.dev/guide/">Vitest</a>, <a href="https://fast-check.dev/docs/introduction/">fast-check</a>, <a href="https://playwright.dev/docs/accessibility-testing">Playwright with axe</a></td>
+<td>Run examples and generated event sequences, deterministic screenshot checks and keyboard flows. Confirm focus, cue timing and jokes with real people.</td>
+</tr>
+</tbody></table></div>
+<h3>Version policy</h3>
+<p>A read-only npm registry check on 31 December 2026 produced these candidate versions. They are a planning snapshot. No install, resolved lockfile or application build was attempted.</p>
+<ul>
+<li><strong>Build</strong> • <a href="https://nodejs.org/en/about/previous-releases">Node 24 LTS</a>, npm, Svelte 5.64.0, Vite 8.4.6, official Svelte plugin 7.4.0 and svelte-check 4.8.2. Use a supported Node 24 patch in development and CI. Match the <a href="https://vercel.com/docs/functions/runtimes/node-js/node-js-versions">Vercel Node major</a> later.</li>
+<li><strong>Type compatibility</strong> • Start with TypeScript 6.0.3, ESLint 10, typescript-eslint 8.79.0, eslint-plugin-svelte 3 and Prettier 3 with prettier-plugin-svelte 4. The registry offered TypeScript 7.1.2, but <a href="https://typescript-eslint.io/users/dependency-versions/">typescript-eslint’s primary dependency range</a> stops below 6.1. Recheck at kickoff. Keep one compiler until the toolchain supports the upgrade together. Run separate framework checks and strict type checks because <a href="https://vite.dev/guide/features.html#typescript">Vite transpiles TypeScript</a>.</li>
+<li><strong>Runtime and development</strong> • Candidate Motion 15, Howler 2.2, idb 8, Zod 4, Storybook and its Svelte adapter 11.1, Vitest 5.1, fast-check 5, Playwright 1.66 and axe Playwright 4.14. Add each with its first feature. Resolve exact compatible patches and commit the lockfile with that change. Verify peer dependencies, licences, build, tests and bundle size before adopting updates. No forced peer overrides.</li>
+<li><strong>Dependency limit</strong> • Each library needs a named use, a measured cost and a removal path. Keep CSV editors, remote content services, a second narrative interpreter, analytics SDKs and PWA caching outside the initial scope. Check package updates in separate maintenance PRs. Track each third-party asset’s author, source, terms, permitted edits and required credit before inclusion.</li>
+</ul>
+<h2>One project with separate outputs</h2>
+<p>The current root contains an offline planning board, scripts for that board and spoiler-heavy design documents. Keep those intact. At implementation time place the standalone game package in <strong>game/</strong> with its own manifest, lockfile and build output. No monorepo framework is required. The paths below are proposed paths inside that package. Only <strong>game/dist/</strong> is intended to ship. Keep writer tools, source art, fixtures, tests and planning documents outside the public build.</p>
+<p><strong>Data flow</strong> • A labelled control emits an intent. A pure transition calculates the next state and immutable receipt. The coordinator serialises saves, then releases the result to the Svelte screen and its animation and sound cues. A failed save switches to visible temporary mode with an export option. Keep input feedback immediate. Never delay or invalidate a timed hit because a write or animation took longer than expected.</p>
+<p><strong>Reusable parts</strong> • Hearing frame, exhibit flip, testimony, prank buttons, responsible-party preview, order tray, stamp, receipt, reaction theatre, law card, lane panel and closing newspaper. Preview each with short text, long names, high heat, large text and muted motion. Keep string references and rig slots separate so art and writing can change independently.</p>
+<h2>Boundaries</h2>
+<ul>
+<li><strong>content/</strong> holds briefs promoted into tagged JSON. <strong>src/domain/</strong> owns deterministic dealing, prank resolution, scoring, laws, riot beats, endings. Never reads a clock, storage or document. <strong>src/views/</strong> renders the bench, evidence, stamping, theatre, riot and archive. <strong>src/platform/</strong> wraps persistence, audio, visibility, motion, inputs, timing and optional local share image. <strong>tests/</strong> keeps golden traces, migrations and browsers.</li>
+<li>Flow = start → deal → opening → reveal → optional press/prank → preview → stamp → reaction → optional riot → file → next slot / statute / trial choice and disposition → credits. At trial pick the law response after the riot. Preview is a pure selector using the same scorer as commit. A receipt freezes the inputs, chosen order, target, previous heat, clamped heat, terms, lines, invoked law if any and riot seed. Save the starting streak, previous order ID and order-use counts with the receipt for a read-only appeal. The later enactment references the C receipt. Never rewrite that receipt. Store the picked offers, opening progress, prank (skip, hit or miss) and B invocation before revealing outcomes. Key stamps and one-time archive increments by runId/day/slot. File even if the player exits during the reaction. Disallow duplicate events by expected phase, revision and event ID. No duplicate stamp action outside preview. Lock the control during commit.</li>
+<li>A run stores runId, week-start archive counts, formatVersion, contentVersion, rulesVersion, seed, PRNG state, day, slot, current offers, phase, selected card, flags, heat, TP, streak, previous order, laws, receipts, riot state, ending and revision. Seeded shuffle with stable ID sorting and separate riot stream. Persist drawn offers. Tests inject seed and event sequence. Animation and audio cannot alter results. Timed input passes a monotonic elapsed value to the reducer. No frame-rate-dependent hits. In milliseconds from cue start, ignore [0,1400), accept the first input in [1400,2200), resolve a miss at 2200 if still open. Ignore key repeats and activate via one input path per gesture. Use the sampled monotonic handler time for both expiry and activation. Commit one result per receipt and beat index, with hit total and combo length, before the next cue. Blur and visibility loss pause immediately, restore the same unresolved beat from cue start on explicit resume. Untimed mode removes expiry.</li>
+<li>Write state and archive discoveries in one readwrite transaction, await completion, then show “Saved”. Compare revision in the same transaction to catch a stale tab. Offer reload on conflict. On failed writes keep current state in memory with persistent warning and export. Resume a committed verdict at the reaction, never restamp. Resume riot at start of next unresolved beat. Export contains only bounded game data. Validate size, version, enum IDs, ranges and references. Reject unknown future versions without overwriting. Keep prior generation backup before migration. Render normal escaped Svelte text bindings for content. Keep author text out of raw HTML.</li>
+<li>First release supports only its own format. Before any update guarantee a tested migration or retain both compatible rules and a data pack for unfinished weeks. Exercise upgrades and rollback on a midweek save. When downgrading is unsupported, preserve the original slot and allow export. Cache hashed assets long and HTML briefly. No service worker until tested offline install is required. Load core and day one first. Warm later packs while reading. Show the next day’s readiness, save before crossing the boundary and offer retry on failure. Cold reload can require a network connection. Show retry if an asset is missing, replace optional art with captioned placeholders. Do not evict assets a running version needs during deploy.</li>
+</ul>
+<h2>Content contract</h2>
+<p>One case carries id/day/slot, cast with typed filer, accused and gold subject, title, claim, defence, exhibit and alt text, required clue if C, press hint, best prank and three replies, gold order, cameo prop, finding-specific comebacks, optional override for a finding/order pair, featured order ID and complete gold preview for each finding. Reuse ten first-order callbacks, one per order family. Priority is exact override → finding line + order vignette. One universal performance for each of ten orders. Each law has text, prop, B interrupt, honour and tear lines. This avoids writing 1,890 bespoke verdict scenes. Produce a local phone-width writer preview with case, finding, order and law selectors. Validate 63 × 3 × 10 = 1,890 verdicts plus 6 × 4 × 2 = 48 eligible B/law combinations. Validate ID uniqueness, slot/day counts, references, fallback matrix, valid tokens, lengths and missing alt text. Snapshot the generated copy for writers. No per-case logic inside views. Each content batch must supply fixture data and pass the same validator. During development validate only included cases plus declared fixtures. Require full counts for release. Keep solution keys, remaining cases and developer selectors out of the normal interface. Local content can be inspected by anyone who downloads the build.</p>
+<h2>Budgets and tests</h2>
+<p>Target core JS ≤150 KiB gzip, first playable ≤1.5 MiB compressed transfer, first interactive choice within 3 s at simulated 6 Mbps/150 ms with 4× CPU slowdown. Measure cold. Target 60 fps on a mid-range Android, investigate p95 frame intervals above 20 ms in a riot. Fit 320 CSS px width through desktop, 200% text zoom, large targets (48 CSS px), readable contrast, focus return, screen reader order and live result summaries. No horizontal scroll for gameplay. Prevent keyboard repeat, touch double activation and focus loss on rerender. Pause on visibility changes, expose untimed and skip before the first beat.</p>
+<p>Release checks include Monday golden path and riot branch, repeated order zero, heat 95/100 (increments are five), clamp below zero, law tie, all endings, refresh mid-commit, back/forward restore, double tap, private mode, stale revision, corrupt export, large fonts and muted motion. Test loss of network at the day transition, old asset versions, fallback when art fails, early and boundary inputs, timeout races, refreshed verdict → riot → statute or trial, and closure at every persisted event. Complete a hearing and untimed riot with VoiceOver on iOS Safari and TalkBack on Android Chrome. Run 10,000 quick seeded simulations and a full keyboard run. Check all slots reachable over four weeks, no skipped clues, credit totals, exact resume and no looping screens. Run physical devices on slow connection and rotate during a riot. No analytics by default. Use observed playtests with consent.</p>
+<h2>GitHub delivery plan</h2>
+<p><strong>Future workflow.</strong> The workspace has no Git repository or configured remote. Once implementation is authorised, confirm the destination and visibility before publishing the spoiler-heavy material. Default proposal is a private GitHub repository. Record the approved planning baseline separately from the first game commit. No current step needs a remote, branch, issue, push or deployment.</p>
+<ol>
+<li><strong>One issue and one short-lived branch per feature.</strong> Use <a href="https://docs.github.com/en/get-started/using-github/github-flow">GitHub flow</a>. For example, F06 uses the branch feat/f06-stamp and the PR title “Stamp a verdict exactly once”. Branch from current main. Reference the case IDs, expected experience, testing and scope exclusions in the issue.</li>
+<li><strong>Commit as the feature is built.</strong> Keep coherent steps together, including tests. For F06, the steps are “Freeze the projected receipt”, “Connect stamp and keyboard controls” and “Cover rapid taps and repeated key events”. Push to the feature branch during development. Keep unrelated refactors and dependency upgrades separate.</li>
+<li><strong>Review a working change.</strong> Include what changed for players, a deterministic fixture, acceptance results, a phone screenshot or short recording if visual, compressed-size change and any save-format impact. For a solo developer use the same checklist without requiring an unavailable second reviewer.</li>
+<li><strong>One reversible main commit per feature.</strong> Use <a href="https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/configuring-pull-request-merges/configuring-commit-squashing-for-pull-requests">squash merging</a> with a descriptive PR title and issue link. Use <a href="https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches">required checks on main</a> where the account plan allows. Otherwise apply the same gates manually. Revert a faulty feature through a focused PR. Keep compatible save readers during rollback. Never rewrite shared history.</li>
+<li><strong>Automate verification.</strong> <a href="https://docs.github.com/en/actions/tutorials/build-and-test-code/nodejs">GitHub Actions</a> should run a clean locked install in game/, format and lint checks, Svelte and TypeScript checks, schema checks, unit tests, production build, size report and Chromium smoke tests on every game PR. Exercise all three browser engines and 10,000 seeded weeks on release candidates and changes to timing, persistence or dealing. Use bounded fixtures until the campaign exists. Run the planning-board checks separately when its inputs change. No hosting credentials are needed for CI.</li>
+</ol>
+<h2>Ordered feature backlog</h2>
+<p>Each row is a proposed PR and main commit unless a range is shown. The displayed order is a safe dependency order. Every row carries its own tests. Do not defer recovery, keyboard support or phone layout to the end.</p>
+<h3>Milestone 0 · Read the room</h3>
+<p>Before the first game PR, read the Monday script with five target players and use the existing verdict lab. Ask them who pays, when the riot begins and which order they would show a friend. Aim for four of five to understand target and risk. Test a visible Fit label against a hidden hint. Record confusion and revisions. Use these observations to revise the opening. Measure repeat play separately.</p>
+<h3>Milestone 1 · First playable court</h3>
+<div tabindex="0" class="scroll"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Feature commit</th>
+<th>Acceptance test</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>F01</td>
+<td>Establish the Svelte game package and CI</td>
+<td>Fresh checkout produces a standalone build. The planning board remains separate.</td>
+</tr>
+<tr>
+<td>F02</td>
+<td>Introduce case schema and writer preview</td>
+<td>A11 loads at phone width. A missing exhibit, bad target or invalid fit fails with a named file and field.</td>
+</tr>
+<tr>
+<td>F03</td>
+<td>Build a responsive witness stand</td>
+<td>Navigate the opening and settings at 320 px and 200% text size. Skip, return focus and disable motion before the opening.</td>
+</tr>
+<tr>
+<td>F04</td>
+<td>Hear the sandwich theft</td>
+<td>Exhibit, Press and all three pranks work. Skip and miss are distinct. A reply can happen only once.</td>
+</tr>
+<tr>
+<td>F05</td>
+<td>Preview all ten orders</td>
+<td>Show the exact payer, stage instruction, projected TP, heat and riot for each of the 30 finding/order pairs.</td>
+</tr>
+<tr>
+<td>F06</td>
+<td>Stamp a verdict exactly once</td>
+<td>One input sequence gives one immutable receipt regardless of double taps. The A11 example reaches 115 TP and 50 heat.</td>
+</tr>
+<tr>
+<td>F07</td>
+<td>Resume or export a saved hearing</td>
+<td>Refresh after prank and stamp, stale tab, blocked storage and invalid imports cannot duplicate points or destroy the previous slot.</td>
+</tr>
+<tr>
+<td>F08</td>
+<td>Perform the first verdict</td>
+<td>A paper puppet, a signature sound and a still alternative play from the same receipt. Skip never changes score.</td>
+</tr>
+<tr>
+<td>F09</td>
+<td>Finish the soup and bell hearings</td>
+<td>Monday reaches 380 TP and 80 heat or 345 TP and a riot at 100. Flipping the receipt reveals the mandatory clue.</td>
+</tr>
+<tr>
+<td>F10</td>
+<td>Fight the gallery</td>
+<td>All ten beats, combo, last hand, assist, skip and reload work. Test early, exact and late presses. Reset heat once.</td>
+</tr>
+<tr>
+<td>F11</td>
+<td>Make a law come back on Tuesday</td>
+<td>Either C1 law changes B21. Invocation expires once. For this slice only, jump to B21 from a labelled test fixture, preserving the final game&#39;s A21 slot.</td>
+</tr>
+<tr>
+<td>F12</td>
+<td>Bring a confiscated prop back to court</td>
+<td>The first order changes a later sight gag and one witness line. The transcript and reduced-motion version deliver the same joke.</td>
+</tr>
+</tbody></table></div>
+<p><strong>Exit gate</strong> • Use five new players. Four should stamp unaided within a minute, three should voluntarily try a different ruling and at least three should recognise what came back from Monday. Collect confusion, device timings and actual authoring hours. If they optimise without laughing, change the gag or the prompts before producing more content. Tag a passing build v0.1.0.</p>
+<h3>Milestone 2 · A complete week</h3>
+<div tabindex="0" class="scroll"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Feature commit</th>
+<th>Acceptance test</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>F13</td>
+<td>Deal cases and preserve weekly progress</td>
+<td>Independent deterministic dealing and riot streams. No repeat before exhaustion. Restore the same offers after reload.</td>
+</tr>
+<tr>
+<td>F14</td>
+<td>Reveal Quill’s private afternoons</td>
+<td>Complete Tuesday and Wednesday, including crew wages and the watermark. Both clues survive a skipped prank.</td>
+</tr>
+<tr>
+<td>F15</td>
+<td>Expose the carbon copies</td>
+<td>Thursday and Friday reveal Nell’s limited promise and five used carbons. Her finding changes Sunday’s breakfast tin.</td>
+</tr>
+<tr>
+<td>F16</td>
+<td>Repossess the judge’s chair</td>
+<td>Saturday’s auction, the remaining law options and first Sunday petitions run through the ordinary hearing flow.</td>
+</tr>
+<tr>
+<td>F17</td>
+<td>Put the player on trial</td>
+<td>Play back the first order, select the hottest law with oldest tie-break, respect all three targets and resume mid-finale.</td>
+</tr>
+<tr>
+<td>F18</td>
+<td>Resolve noon and open the register</td>
+<td>All four endings and postcards, riot tags, records and replay work. Each ending is reachable without a score threshold.</td>
+</tr>
+</tbody></table></div>
+<p><strong>Exit gate</strong> • Play all 21 hearings with one A and one B per day plus seven anchors. Ask players who stole noon, how the clock paid the crew and which decision they would change. Verify a keyboard-only week and one on a real phone. Re-estimate remaining writing and art. Tag v0.2.0.</p>
+<h3>Milestone 3 · Variety, polish and release</h3>
+<div tabindex="0" class="scroll"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Feature commit</th>
+<th>Acceptance test</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>F19–F25</td>
+<td>Seven separate day packs, Monday through Sunday</td>
+<td>Add three thefts and three complaints per PR, with law coverage where applicable and writer sign-off. Four completed weeks discover all 63.</td>
+</tr>
+<tr>
+<td>F26</td>
+<td>Make the gallery remember your rulings</td>
+<td>Run the recurring prop, riot skin and headline checks across all ten order families. No clue or button is obscured.</td>
+</tr>
+<tr>
+<td>F27</td>
+<td>Add the appeal replay and optional local challenge</td>
+<td>Compare one changed ruling and optionally export its newspaper card without touching the main save or best score. Cut this PR first if the timebox slips.</td>
+</tr>
+<tr>
+<td>F28</td>
+<td>Finalise accessible performance and audio</td>
+<td>Verify VoiceOver, TalkBack, low-motion scenes, sound opt-in and recovery. Pass frame, transfer and slow-network checks.</td>
+</tr>
+<tr>
+<td>F29</td>
+<td>Qualify the release candidate</td>
+<td>Validate 1,890 combinations and 48 law pairings, preserve old saves in both directions, check attribution and close release-blocking bugs.</td>
+</tr>
+<tr>
+<td>F30</td>
+<td>Prepare Vercel release settings and runbook</td>
+<td>Only at the hosting milestone. Prove the correct root, preview isolation, stable production origin, smoke test, archive recovery and rollback on a candidate.</td>
+</tr>
+</tbody></table></div>
+<p><strong>Schedule estimate</strong> • One experienced web developer with part-time writing and art support. Allow 2–3 days for the table read, 12–18 developer days for the slice, 10–15 for the rest of the week and 15–25 for the extra cases, polish and release preparation. Total engineering estimate is 37–58 developer days, plus the table read, final asset production and feedback delays. The larger slice allowance covers framework setup, writer tooling, accessibility, persistence and the returning prop. Reforecast after F12. Cut the optional replay mode, extra costumes and share-image export before cutting save integrity, readable reactions or the finale.</p>
+<p><strong>Writing estimate</strong> • Track the time for at least 189 prank responses, 189 finding responses, 189 gold previews, 63 gold instructions, 36 law reactions, ten first-order callbacks and seven story anchors. Count reusable lines separately from bespoke art. Use measured ordinary-case and anchor rates from the slice to schedule the remaining content. Review all 42 variants only after the first week proves replay is interesting.</p>
+<h2>Hosting later on Vercel</h2>
+<ul>
+<li><strong>Before hosting</strong> • Build and test locally and on GitHub. The board at the repository root contains the mystery solution. Do not connect the repo root as the site.</li>
+<li><strong>When ready</strong> • Set project root to game/, <a href="https://vercel.com/docs/frameworks/frontend/vite">framework preset Vite</a>, Node 24.x, clean install with npm ci, build command npm run build, output <a href="https://vite.dev/guide/static-deploy.html">dist</a>. Use a single page and optional hash navigation, with no path-based deep links initially. Check the output for developer fixtures, Storybook, raw source files and planning documents.</li>
+<li><strong>Release control</strong> • On first connection use an approved release candidate. Choose a dedicated production branch named release for <a href="https://vercel.com/docs/git/vercel-for-github">Vercel’s GitHub integration</a>. Keep feature PRs and main on previews. Move only a tested candidate to release through a release PR. Treat that merge as publication. Record the Git SHA, Vercel deployment ID, domain and data versions. Smoke-test the actual production build. <a href="https://vercel.com/docs/deployments/promoting-a-deployment">Preview promotion can rebuild</a>, so source equivalence alone is insufficient.</li>
+<li><strong>Saves and updates</strong> • Pick one stable production hostname before inviting players. <a href="https://developer.mozilla.org/en-US/docs/Web/API/IndexedDB_API">IndexedDB is origin-scoped</a>. A save on a preview URL will not follow the player to another host. Keep export and import available. Include all seven days of versioned text and logic with the game shell if budget permits, lazy-load optional scene art and sound, and save before each boundary. For a stale asset request use a captioned fallback or safe reload to a compatible version. Never drop progress to clear a cache.</li>
+<li><strong>Rollback rehearsal</strong> • Before v1.0.0, test a midweek save from both directions across two candidates. If a release fails, use <a href="https://vercel.com/docs/instant-rollback">Instant Rollback</a> to the prior eligible deployment, check domain assignment and restore the known-good Git history with a revert PR. A deployment rollback does not undo player storage. Preserve and export newer records if an older client cannot read them. Verify automatic domain assignment before the next planned release.</li>
+</ul>
+</article>
+<article class="sheet" id="review" hidden><h1>Four independent reviews · Decision log</h1>
+<p>Four AI reviewers read the entire first draft. Each reviewed narrative and engineering from a different specialist perspective. The lead reconciled the recommendations below. These are design reviews. Human playtests and device measurements remain production work.</p>
+<h2>1 · Narrative director and domain architect</h2>
+<p><strong>Story.</strong> The missing hour originally paid the ferry and got sold at the same time. The sandwich was both stolen and returned on camera. Sunday ignored the target of an acquittal. The revision accounts for every resident-hour, puts the exchange rate on Tuesday&#39;s stub, separates the still from the replay and gives C7 three different puppet targets. The law prop or its scraps helps set the Pottses’ table.</p>
+<p><strong>Engineering.</strong> Random choice depended on changing archive counts. A receipt tried to store a law that had yet to be chosen. Freeze the week-start counts and offers, record the invocation at stamping, and link the later enactment separately. Test three version dimensions on upgrade and rollback. Reload after stamp, riot and statute selection must yield the same next hearing.</p>
+<h2>2 · Comedy head writer and content pipeline lead</h2>
+<p><strong>Story.</strong> Kit claimed to be helping the family, but had no visible plan. Friday now reveals his place cards. He steals seats for the Pottses on Sunday. Replaced impossible pitch promises with selectable powers. Ten reusable first-order jokes bring the player&#39;s own choices to the witness box, including the delayed call from hold.</p>
+<p><strong>Engineering.</strong> A free combination of actor and target can produce nonsense. Write gold previews by finding. Validate the complete 1,890 outcomes and 48 eligible law pairings. Add a writer preview before mass production. Time ordinary and story cases separately. Seven days of content should earn a second run before we commission every variant.</p>
+<h2>3 · Systems designer and reliability engineer</h2>
+<p><strong>Story and play.</strong> The reviewer found two extreme punishments scored almost as much as an optimised run. Different gold jokes were penalised as repeats. Gold now keys on case ID. Each exhibit suggests a fitting order and reused generic orders lose points. Thursday&#39;s finding changes the tin on Sunday. For the last unseen folder, choose the single-file offer over an encore so completing four weeks guarantees discovery.</p>
+<p><strong>Engineering.</strong> Heat moves in fives, so the last safe value is 95. Record prank choices and invocations before payoff. Use one resolution per riot beat, half-open timing windows and an explicit resume. Exercise replay and duplicate inputs at each boundary. Refresh must never grant additional points.</p>
+<h2>4 · Mobile UX, accessibility and production lead</h2>
+<p><strong>Story.</strong> Put the family&#39;s Sunday plan on the egg before the first joke and cross it out for breakfast in one ending. Simplify the first hearing into staged decisions. Keep every extreme order available behind one tap. Show the cost of skipping a prank, visible targets and a recap with clues on resume.</p>
+<p><strong>Engineering.</strong> Keep real buttons and stable lane labels. Support persistent cues, screen readers, mid-riot mode changes and zoom. Require manual assistive technology tests. Guarantee play for the loaded day only, save before day changes and retry failed downloads. Add a Tuesday hearing to the slice to prove a law actually comes back.</p>
+<h2>Follow-up balance check</h2>
+<p>The paper model ran on A and B option 1 plus C every day, all guilty, every prank successful, every eligible law invoked. This compares scoring strategies on identical evidence. It does not estimate popularity or the optimal score.</p>
+<div tabindex="0" class="scroll"><table>
+<thead>
+<tr>
+<th>Strategy</th>
+<th align="right">Weekly TP</th>
+<th align="right">Riots</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Alternate Hold and Moon, starting with Hold</td>
+<td align="right">1,921</td>
+<td align="right">7</td>
+</tr>
+<tr>
+<td>Always use that case&#39;s Gold</td>
+<td align="right">2,350</td>
+<td align="right">3</td>
+</tr>
+<tr>
+<td>Always use the suggested order</td>
+<td align="right">2,565</td>
+<td align="right">4</td>
+</tr>
+<tr>
+<td>Use suggestions but switch to Gold for repeats or exhausted bonuses</td>
+<td align="right">2,630</td>
+<td align="right">4</td>
+</tr>
+</tbody></table></div>
+<p>The last strategy earns 709 more points than alternating extremes. Remaining risk is that blindly following highlighted suggestions feels automatic. In the slice compare a visible suggestion with a clue-only label that reveals the bonus on preview. Ask players to explain a decision they found funny. If the number dictated every choice, test a smaller fit bonus. Do not add another meter.</p>
+<h2>Follow-up planning revision</h2>
+<p>The four reviews above cover the first design. A subsequent framework comparison and package compatibility check informed the current Engineering plan. It selects Svelte and Vite, a reusable writer preview, one GitHub change per feature and Vercel at release time. The later evidence locker, newspaper reactions and two-player appeal are proposals for playtesting. The reviewers did not evaluate a running game or the newly selected dependencies.</p>
+<h2>What is final</h2>
+<p>The proposal fixes the campaign, case mix, rules, review decisions, technical direction and milestone gates. The numbers remain hypotheses. Monday has a table read. Other cases have premises, evidence, reversals and gold orders. Full branching scripts, original art, sound, implementation and real player validation come during development. The working title has not been cleared for public release.</p>
+</article>
+</main>
+<footer><a href="#cover">Your Dishonor!</a><button id="print">Print full plan</button></footer>
+<script>const cards=[{"id":"A11","title":"Nell v. Kit Lift · stole a sandwich","proof":"12:07 footage shows him putting it back, one bite missing","gold":"Make Kit a sandwich witness. Bread on both sides, subpoena in the middle.","fit":"Hold"},{"id":"A12","title":"Porters v. Sal Slide · stole a revolving door","proof":"Security footage shows she walked out once. The building kept turning.","gold":"Give the town hall a seat belt.","fit":"Gold"},{"id":"A13","title":"Cobbler v. Lou Lace · stole 40 left shoes","proof":"His shop sells only rights. An invoice calls these free samples.","gold":"Open a lost and left department.","fit":"Repair"},{"id":"A14","title":"Council v. Dot Peel · stole the zebra crossing","proof":"Wet stripes lead to a retirement home with a busy road outside.","gold":"Order the road to look both ways.","fit":"Gold"},{"id":"B11","title":"Mrs Pike v. Deli Dave · soup too loud","proof":"The bowl plays a commercial every time she lifts the spoon.","gold":"Give the soup subtitles.","fit":"Gold"},{"id":"B12","title":"Pat v. upstairs tenant · tap dancing all night","proof":"A loose tap has been auditioning for a plumber.","gold":"Book the sink for a matinee.","fit":"Mayor"},{"id":"B13","title":"Bride v. florist · bouquet caught the wrong person","proof":"Tiny magnets match the best man's new dental work.","gold":"Marry the flowers to the fridge.","fit":"Repair"},{"id":"B14","title":"Driver v. bus stop · never in the same spot","proof":"Little wheels. The bus stop is trying to catch the bus.","gold":"Issue it a season ticket.","fit":"Monday"},{"id":"C1","title":"City v. Lunch Bell · failure to ring","proof":"Receipt 01 lodged in the clapper. Someone collected noon.","gold":"Make the bell ring whenever a public official eats.","fit":"Gold"},{"id":"A21","title":"Harbour v. Peg Legge · stole a pier","proof":"A tide chart shows the pier kept its position. Peg moved the sign marked LAND.","gold":"Require land to hold still for roll call.","fit":"Repair"},{"id":"A22","title":"Captain v. Stan Ding · stole the front of the queue","proof":"The ticket dispenser gives 1 to everyone. He stole a velvet rope.","gold":"Tie both ends together. Let Stan go first.","fit":"Gold"},{"id":"A23","title":"Choir v. Ed Echo · stole the foghorn","proof":"The horn has a signed contract as a bass.","gold":"Grant the harbour one solo per fog.","fit":"Mayor"},{"id":"A24","title":"Fishmonger v. Gill Finn · pocketed the catch","proof":"A tank in his coat has tiny ferry seats. The fish bought passage.","gold":"Collect fares in scales.","fit":"Gold"},{"id":"B21","title":"Commuters v. Captain Ro · boat always late","proof":"A punched ticket says departure yesterday, arrival tomorrow.","gold":"Make the timetable swim ahead.","fit":"Monday"},{"id":"B22","title":"Sailor v. gull · sandwich intimidation","proof":"A photo shows the sailor dressed as a chip to bait the gull.","gold":"Require both to attend a picnic in plain clothes.","fit":"Warning"},{"id":"B23","title":"Mayor v. tugboat · sarcastic honking","proof":"Its signal book translates the noise to NICE YACHT.","gold":"Require written sarcasm in triplicate.","fit":"Apologies"},{"id":"B24","title":"Cyclist v. ferryman · bicycle paid double","proof":"The ticket says two tired passengers.","gold":"Give each wheel a window seat.","fit":"Gold"},{"id":"C2","title":"Ferry v. passengers · unpaid ghost crossing","proof":"Ticket fits receipt 01. Wages paid but no passengers remember boarding.","gold":"Make the boat commute to the passengers.","fit":"Mayor"},{"id":"A31","title":"Hotel v. Val Ette · stole 12 umbrellas","proof":"All carry identical initials. The hotel owns one umbrella and 12 mirrors.","gold":"Charge every reflection for a room.","fit":"Moon"},{"id":"A32","title":"Broker v. Dew Drop · stole private rain","proof":"Bottle label says bottled at source. The source is a leak in his own yacht.","gold":"Put a meter on the hole.","fit":"Gold"},{"id":"A33","title":"Golfers v. Moe Lawn · pinched the eighteenth hole","proof":"The groundskeeper's boot contains a receipt for 17 holes.","gold":"Award a trophy for best unfinished business.","fit":"Warning"},{"id":"A34","title":"Banker v. Penny Nib · stole the decimal point","proof":"A tipped waiter now owns the bank. He still hasn't got the tip.","gold":"Move the point back one place per apology.","fit":"Repair"},{"id":"B31","title":"Tailor v. millionaire · suit worn by a double","proof":"The double is a coat hanger filling in for a cancelled appearance.","gold":"Let the hanger give the speech.","fit":"Mayor"},{"id":"B32","title":"Guest v. spa · silence package includes thoughts","proof":"Fine print lists the thoughts as complimentary.","gold":"Provide a louder cucumber.","fit":"Gold"},{"id":"B33","title":"Neighbour v. mansion · sunset blocked by hedge","proof":"The gardener trimmed it into a picture of the sunset.","gold":"Sentence the hedge to autumn.","fit":"Monday"},{"id":"B34","title":"Pianist v. yacht club · paid in exposure","proof":"A photograph proves the stage was outside in a thunderstorm.","gold":"Pay the pianist in dry notes with interest.","fit":"Repair"},{"id":"C3","title":"Broker v. City · public rain in a private noon","proof":"Watermark on wet ticket names Quill's fractional hours.","gold":"Give every puddle a share of the yacht.","fit":"Gold"},{"id":"A41","title":"Library v. Paige Turn · stole every ending","proof":"The pages are in the returns slot. She can't part with the middle.","gold":"Place her on the last page of the waiting list.","fit":"Hold"},{"id":"A42","title":"Aunt v. Finn Fork · stole the good silver","proof":"An inventory shows twelve spoons labelled FOR GUESTS. Finn is visiting.","gold":"Declare him a guest until he washes up.","fit":"Gold"},{"id":"A43","title":"Bakery v. Dora Crumb · stole a family recipe","proof":"A flour bag carries the same recipe and a better family photo.","gold":"Grant the bag visiting rights.","fit":"Mayor"},{"id":"A44","title":"Theatre v. Alf Light · stole the spotlight","proof":"He aimed it at his mother in row six. She wrote the show.","gold":"Give row six a curtain call.","fit":"Gold"},{"id":"B41","title":"Dad v. twins · identical birthday cards","proof":"Two receipts. Dad has been telling the same joke since 1986.","gold":"Order a new punchline by Father's Day.","fit":"Apologies"},{"id":"B42","title":"Sisters v. heirloom clock · plays favourites","proof":"It chimes only when someone opens the biscuit drawer.","gold":"Split the biscuits by time zone.","fit":"Gold"},{"id":"B43","title":"Couple v. photographer · family portrait missing Dad","proof":"Dad took the picture to save money. He also invoiced himself.","gold":"Hang a mirror beside the frame.","fit":"Repair"},{"id":"B44","title":"Nana v. cousins · group chat too quiet","proof":"She muted them on the day they taught her how.","gold":"Read all 846 messages into a pillow.","fit":"Hold"},{"id":"C4","title":"City v. Nell Potts · breaking a promise","proof":"Reverse of flood tape limits her gift to one crossing.","gold":"Sentence the city to listen to the end of a sentence.","fit":"Gold"},{"id":"A51","title":"Printer v. Cal Copy · stole the original","proof":"The original says SAMPLE across its face. Cal's copy lacks the warning.","gold":"Order the two sheets to swap alibis.","fit":"Gold"},{"id":"A52","title":"Lawyer v. Mark Ditto · stole his signature","proof":"Mark turns out to be the pen. His owner is in the jury.","gold":"Summon the hand as an accomplice.","fit":"Jury"},{"id":"A53","title":"Museum v. Art Faux · stole a fake","proof":"The insurance appraisal values the forgery above the original.","gold":"Make the original study harder.","fit":"Repair"},{"id":"A54","title":"Barber v. Bea Hive · stole a haircut","proof":"A customer escaped wearing half a haircut. The barber kept half her hat.","gold":"Hold a reunion down the middle.","fit":"Gold"},{"id":"B51","title":"Clone v. original · birthday priority","proof":"Birth records show both were printed on the same sheet.","gold":"Assign alternate candles.","fit":"Monday"},{"id":"B52","title":"Singer v. parrot · unauthorised encore","proof":"Backstage tape shows the parrot taught the singer.","gold":"Give the bird top billing and one cracker rider.","fit":"Mayor"},{"id":"B53","title":"Clerk v. copier · gossip at work","proof":"It prints everyone's secrets. The clerk forgot to empty the tray.","gold":"Transfer it to the weather department.","fit":"Apologies"},{"id":"B54","title":"Actor v. understudy · stole applause","proof":"The applause track has an understudy too.","gold":"Make the audience audition.","fit":"Gold"},{"id":"C5","title":"Min v. Quill · serial signatures","proof":"Seven carbon sheets inside his glove and a copy of your own order.","gold":"Make Quill sign for every copy of himself.","fit":"Hold"},{"id":"A61","title":"Auctioneer v. Lotta Bid · stole the last word","proof":"A recording ends with SOLD. Lotta took the D and sold the SOL to a choir.","gold":"Award the choir custody of the high note.","fit":"Gold"},{"id":"A62","title":"Valuer v. Cam O. Flage · stole invisible art","proof":"A bare hook has a fresh dust outline of an even smaller hook.","gold":"Order a public viewing of the evidence bag.","fit":"Warning"},{"id":"A63","title":"Hotel v. Rob Bell · stole wake-up calls","proof":"A sack of phones rings at noon. Nobody wanted the calls until noon vanished.","gold":"Appoint Rob official rooster on weekends.","fit":"Mayor"},{"id":"A64","title":"Yacht club v. Nick Knot · stole naming rights","proof":"The registration now says FOR SALE and five people have offered to buy it.","gold":"Rename the yacht ALREADY SOLD.","fit":"Gold"},{"id":"B61","title":"Bidder v. paddle · hand went up on its own","proof":"The paddle still has a string attached to the auctioneer.","gold":"Put the auctioneer on strings for community theatre.","fit":"Jury"},{"id":"B62","title":"Investor v. fortune teller · forecast second-hand","proof":"It is yesterday's newspaper with tomorrow pencilled on it.","gold":"Give a refund last week.","fit":"Monday"},{"id":"B63","title":"Collector v. auctioneer · box marked priceless","proof":"The box contains the missing price tags.","gold":"Sell them separately, starting at zero.","fit":"Repair"},{"id":"B64","title":"Janitor v. VIP rope · won't admit him","proof":"The rope is attached to his own belt loop.","gold":"Appoint the janitor head of admissions.","fit":"Mayor"},{"id":"C6","title":"Auction v. highest bidder · refused to pay","proof":"Your stamp is bidding by string. Ledger shows a yacht fund big enough for a year's wages.","gold":"Impound the yacht in a public bathtub.","fit":"Moon"},{"id":"A71","title":"Court v. Sid Seat · stole the jury box","proof":"A shipping label says RETURN TO SENDER. Twelve jurors are still in it.","gold":"Deliver the jury by registered post.","fit":"Jury"},{"id":"A72","title":"Bea v. May Hem · stole the judge's robe","proof":"The lining holds 14 stolen spoons and a note from the previous judge.","gold":"Call the pockets as separate witnesses.","fit":"Gold"},{"id":"A73","title":"Min v. Don Key · stole the key to the city","proof":"It opens only the executive biscuit tin. Quill has changed the locks.","gold":"Give the biscuits the right to remain crunchy.","fit":"Gold"},{"id":"A74","title":"Press v. Tess Type · stole tomorrow's headline","proof":"The headline already reads JUDGE ACQUITTED. The reverse says JUDGE CONVICTED.","gold":"Make the paper print both on a Möbius strip.","fit":"Repair"},{"id":"B71","title":"Juror v. court · chair squeaks guilty","proof":"Oil it and it squeaks INNOCENT. The chairs share a vent with Quill.","gold":"Let the chair cross-examine its cushion.","fit":"Gold"},{"id":"B72","title":"Clerk v. public · everyone objects","proof":"The gallery thought OBJECTION was the Wi-Fi password.","gold":"Change it to I REST MY CASE.","fit":"Vowel"},{"id":"B73","title":"Bea v. gavel · unlicensed percussion","proof":"Her sheet music has exactly as many beats as your riot count.","gold":"Give the gavel a tiny drum kit.","fit":"Mayor"},{"id":"B74","title":"Quill v. judge · conflict of interest","proof":"The interest is listed on his own bank statement.","gold":"Pay it to the queue outside.","fit":"Moon"},{"id":"C7","title":"Botherby v. You · reckless use of office","proof":"Your own rule, your first receipt and a clean sheet of carbon paper.","gold":"Sentence yourself to enforce every metaphor you have ever used.","fit":"Gold"}], orders=[{"key":"Warning","name":"Walk / warning","tp":0,"heat":-20,"gag":"A door labelled CONSEQUENCES misses the puppet."},{"key":"Repair","name":"Make it right","tp":10,"heat":-10,"gag":"A tiny repair crew invoices the liable party."},{"key":"Gold","name":"Gold case order","tp":45,"heat":20,"gag":"Unique line from the docket, shared paper cutout rig."},{"key":"Apologies","name":"One million apologies","tp":30,"heat":15,"gag":"Printer unrolls a carpet of sorry."},{"key":"Jury","name":"Forty years of jury duty","tp":40,"heat":25,"gag":"A wig grows its own wig."},{"key":"Hold","name":"999 years on hold","tp":60,"heat":45,"gag":"At year 998 a voice asks for the account number."},{"key":"Monday","name":"Banish to next Monday","tp":50,"heat":35,"gag":"A calendar spits them back out on Sunday night."},{"key":"Moon","name":"Fine one moon","tp":55,"heat":40,"gag":"A tiny tide floods the front row."},{"key":"Mayor","name":"Promote to mayor of the problem","tp":35,"heat":20,"gag":"A sash drops. So does the inbox."},{"key":"Vowel","name":"Outlaw their favourite vowel","tp":40,"heat":25,"gag":"A speech balloon limps away on crutches."}];
+// Paper model only. The board and its strategy comparison use the same functions.
+const keys = ['Warning','Repair','Gold','Apologies','Jury','Hold','Monday','Moon','Mayor','Vowel']
+function start() {
+  return { heat:15, tp:0, streak:0, counts:{}, riots:0 }
+}
+function score(s, card, order, finding, prank, invoke=false) {
+  const key = order.key === 'Gold' ? card.id : order.key
+  const uses = s.counts[key] || 0
+  const hit = prank === 'Hit'
+  const streak = hit ? s.streak + 1 : 0
+  const law = invoke && /^B[2-7]/.test(card.id)
+  const heat = Math.max(0,Math.min(100,s.heat + order.heat + (finding === 'Blame' ? 10 : 0) +
+    (hit ? -10 : prank === 'Miss' ? 10 : 0) + (law ? 10 : 0)))
+  const terms = {
+    order: key === s.last ? 0 : uses >= 2 ? Math.floor(order.tp / 2) : order.tp,
+    fit: card.fit === order.key && uses < 2 && key !== s.last ? 25 : 0,
+    prank: hit ? 30 : 0, law:law ? 20 : 0, brink:heat >= 75 && heat < 100 ? 25 : 0, streak:streak === 3 ? 40 : 0
+  }
+  return { heat:heat === 100 ? 25 : heat, stamped:heat, riots:s.riots + Number(heat === 100),
+    tp: s.tp + Object.values(terms).reduce((a,b)=>a+b), streak:streak % 3, terms,
+    last:key, counts:{...s.counts,[key]:uses + 1} }
+}
+
+const $=selector=>document.querySelector(selector)
+const all=selector=>[...document.querySelectorAll(selector)]
+function route(){
+ const hash=location.hash.slice(1)
+ const active=all('.sheet').find(s=>s.id===hash)||$('#cover')
+ all('.sheet').forEach(s=>s.hidden=s!==active)
+ all('nav a').forEach(a=>a.hash==='#'+active.id?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'))
+ if(hash) $('main').focus({preventScroll:true})
+ window.scrollTo(0,0)
+}
+window.addEventListener('hashchange',route)
+const days=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday']
+days.forEach((d,i)=>$('#day').add(new Option(d,i+1)))
+const orderFor=key=>orders.find(o=>o.key===key)
+const esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
+const desk={A:'Theft',B:'Complaint',C:'Story'}
+for(const c of cards){
+ const row=document.createElement('details')
+ row.innerHTML='<summary><span>'+c.id+' · '+desk[c.id[0]]+'</span> '+esc(c.title)+'</summary>'+
+ '<p><b>'+days[c.id[1]-1]+' exhibit</b> · '+esc(c.proof)+'</p><p><b>Gold order</b> · '+esc(c.gold)+'</p><p><b>Suggested</b> · '+orderFor(c.fit).name+'</p>'
+ $('#files').append(row)
+}
+function filter(){
+ let count=0
+ const q=$('#search').value.trim().toLowerCase()
+ all('details').forEach((row,i)=>{
+   const id=cards[i].id
+   row.hidden=!row.textContent.toLowerCase().includes(q)||!id.startsWith($('#desk').value)||!id[1].includes($('#day').value)
+   if(!row.hidden)count++
+ })
+ $('#total').textContent=count?count+' of 63 hearings. Open a file to see evidence and the gold order.':'No matches. Try another word or clear a filter.'
+}
+all('.filters>* > *').forEach(n=>n.addEventListener('input',filter))
+const trio=[cards[0],cards[4],cards[8]]
+function select(label,values){
+ return '<label>'+label+'<select>'+values.map(([k,v])=>'<option value="'+k+'">'+v+'</option>').join('')+'</select></label>'
+}
+for(const card of trio) {
+ const div=document.createElement('div')
+ div.className='hearing'
+ div.innerHTML='<h2>'+card.id+' · '+card.title+'</h2><p>'+card.proof+'</p><div class="controls">'+
+ select('Order',orders.map(o=>[o.key,o.name+(o.key===card.fit?' ★ Fit':'')]))+
+ select('Finding',[['Guilty','Guilty'],['Blame','Blame filer'],['Acquit','Acquit']])+
+ select('Prank',[['Hit','Landed'],['Skip','Skipped'],['Miss','Missed']])+'</div><p class="gag"></p><div class="bill"></div>'
+ $('#choices').append(div)
+}
+function calculate() {
+ let state=start()
+ all('.hearing').forEach((div,i)=>{
+   const [k,f,p]=[...div.querySelectorAll('select')].map(n=>n.value)
+   const order=orderFor(k), c=trio[i]
+   const [filer,accused]=c.title.split(' · ')[0].split(' v. ')
+   const target={Guilty:accused,Blame:filer,Acquit:'Court'}[f]
+   const before=state
+   state=score(state,c,order,f,p)
+   div.querySelector('.gag').textContent=target+' carries out the order. '+(k==='Gold'?c.gold:order.gag)
+   const out=div.querySelector('.bill')
+   out.classList.toggle('hot',state.stamped===100)
+   const terms=Object.entries(state.terms).filter(([,v])=>v).map(([key,val])=>val+' '+key).join(' + ')||'No points'
+   out.innerHTML='<b>+'+(state.tp-before.tp)+' TP · Heat '+before.heat+' → '+state.stamped+
+    (state.stamped===100?' · Riot! Reset to 25':'')+'</b><span>'+terms+'</span>'
+ })
+ $('#result').textContent=state.tp+' TP · '+state.heat+' heat · '+state.riots+(state.riots===1?' riot':' riots')
+}
+function example(riot=false) {
+ const v=['Hold','Guilty','Hit','Gold','Blame','Hit',riot?'Hold':'Gold','Guilty','Hit']
+ all('.controls select').forEach((n,i)=>n.value=v[i])
+ calculate()
+}
+$('#choices').addEventListener('input',calculate)
+$('#reset').onclick=()=>example()
+$('#riot').onclick=()=>example(true)
+$('#print').onclick=()=>window.print()
+let prior
+window.addEventListener('beforeprint',()=>{
+ prior=all('details').map(n=>[n.hidden,n.open])
+ all('details').forEach(n=>{n.hidden=false;n.open=true})
+})
+window.addEventListener('afterprint',()=>all('details').forEach((n,i)=>[n.hidden,n.open]=prior[i]))
+filter()
+example()
+route()
+</script>
+</body></html>

@@ -1,0 +1,6 @@
+{
+  "name":"your-dishonor-design-board",
+  "private":true,
+  "scripts":{"build":"node build.mjs","test":"node build.mjs && node test.mjs"},
+  "devDependencies":{"marked":"18.4.5","playwright":"1.66.1"}
+}

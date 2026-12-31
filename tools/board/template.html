@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Your Dishonor! · Game design file</title>
+<style>/*STYLE*/</style>
+</head><body>
+<header><strong>Botherby Municipal Court</strong><span>Game design file &nbsp; / &nbsp; v1.0</span></header>
+<nav aria-label="Planning sections">
+<a href="#cover">Pitch</a><a href="#story">Story</a><a href="#docket">63 cases</a><a href="#bench">Verdict lab</a><a href="#play">Rules &amp; script</a><a href="#tech">Engineering</a><a href="#review">Four reviews</a>
+</nav>
+<main tabindex="-1">
+<section id="cover" class="sheet">
+<div class="hero"><div>
+<h1>Your Dishonor!</h1>
+<h2>The People v. Lunch</h2>
+<p>Someone stole the city's lunch hour. You have seven court days to get it back. On Sunday, the city puts <em>you</em> on trial.</p>
+<div class="actions"><a class="button" href="#bench">Try Monday’s verdicts</a><a href="#story">Read the story</a></div>
+</div><!--ILLUSTRATION--></div>
+<div class="pitch"><h2>“Ask the sandwich. It saw both sides.”</h2>
+<p>Kit Lift has mustard on his hands and a curious alibi. The camera caught him returning the sandwich at 12:07, a time that no longer exists. Call the sandwich to testify. Sentence Kit to 999 years on hold. Then wait for the phone to ring at your own trial.</p>
+<p>Every day brings a theft, a complaint and a clue. Pick a prank, stamp your ruling and turn a ridiculous idea into law. At 100 heat, grab the spring-loaded gavel and fend off a gallery on wheels.</p>
+<p><b>One week</b> takes about half an hour. Across four runs, discover 28 thefts, 28 complaints and seven story cases. Decide who pays for the ferry in four endings.</p>
+<p class="quiet">A single-player web game plan for phones and desktops. The verdict lab is a paper prototype for comparing choices.</p></div>
+</section>
+<section class="sheet" id="docket" hidden>
+<h1>The docket</h1>
+<div class="filters"><label>Search the files<input id="search" type="search" placeholder="Try yacht or Kit"></label>
+<label>Day<select id="day"><option value="">All week</option></select></label>
+<label>Desk<select id="desk"><option value="">All hearings</option><option value="A">Thefts</option><option value="B">Complaints</option><option value="C">Story cases</option></select></label></div>
+<p id="total" role="status"></p><div id="files"></div>
+</section>
+<section class="sheet" id="bench" hidden>
+<h1>Monday’s verdict lab</h1>
+<p>Change any ruling to recalculate the rest of the day. Start at 15 heat. Each riot resets heat to 25. Use this paper model to compare trolling points (TP) and gallery reactions.</p>
+<div id="choices"></div>
+<div id="result" role="status"></div>
+<div class="actions"><button id="reset">Restore example</button><button id="riot">Try a riot</button><a href="#play">See rules and dialogue</a></div>
+</section>
+<!--DOCS-->
+</main>
+<footer><a href="#cover">Your Dishonor!</a><button id="print">Print full plan</button></footer>
+<script>/*SCRIPT*/</script>
+</body></html>
