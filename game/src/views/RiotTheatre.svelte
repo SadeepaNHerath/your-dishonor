@@ -1,7 +1,9 @@
 <script lang="ts">
  import type {Riot} from '../domain/riot'
+ import {bosses} from '../domain/bosses'
  let {riot,ready,reduced=false,lastOrder='the last order'}:{riot:Riot;ready:boolean;reduced?:boolean;lastOrder?:string}=$props()
  let lane=$derived(riot.lanes[Math.min(9,riot.beat)])
+ let cover=$derived(riot.boss===undefined?undefined:bosses[riot.boss]?.cover)
  let kind=$derived(riot.beat===9?'hand':riot.beat<3?'tin':riot.beat<6?'bench':riot.beat===7?'bench':'tin')
 </script>
 <div class={['theatre',{ready,still:reduced}]} aria-hidden="true">
@@ -52,6 +54,31 @@
     <path d="M0 0h22v84L0 94Zm360 0h-22v84l22 10Z" fill="#925573"/>
     <path d="m4 67 15-8m322 0 15 8" stroke="#e5bb62"/>
    </g>
+   {#if riot.boss!==undefined}
+    <g class="cover-prop" transform="translate(180 47)" stroke="#29203e" stroke-width="3" stroke-linejoin="round">
+     {#if riot.boss===0}
+      <rect x="-43" y="-25" width="86" height="50" rx="4" fill="#f2d49e"/>
+      <path d="M-43 0h86M0-25v50M-21-25v25M21 0v25" stroke="#925573" stroke-width="5"/>
+      <path d="m-8-8 8-8 8 8-8 8Z" fill="#668e89"/>
+     {:else if riot.boss===1}
+      <path d="M-43-25h86v50h-86Z" fill="#9aa8ad"/>
+      <path d="M-39-8h78v13h-78Zm-3 19h84" fill="#d9e0d9"/>
+      <rect x="-6" y="-5" width="12" height="6" rx="2" fill="#7967aa"/>
+     {:else if riot.boss===2}
+      <path d="M-30-28h55l10 10v46h-65Z" fill="#fff2cf"/>
+      <path d="M25-28v11h10M-20-13h30m-30 9h36m-36 9h23" fill="none" stroke-width="2"/>
+      <path d="m-18 15 8 5 8-5" fill="none" stroke="#a25353" stroke-width="4"/>
+     {:else if riot.boss===3}
+      <path d="M-44-27h88v54h-88Z" fill="#f1d687"/>
+      <path d="M-29-13q29-17 58 0l-4 8h-50Zm-25 10h54v10h-54Zm-17 13h88q-3 13-44 13t-44-13Z" transform="translate(0 0)" fill="#a45e41"/>
+     {:else}
+      <path d="M-35-27q12-14 35-14t35 14l19 52h-108Z" fill="#5b4a66"/>
+      <path d="m-15-29 15 18 15-18-9-9H-6Z" fill="#fff0cd"/>
+      <path d="M0-10v34" stroke="#d7b35b" stroke-width="4"/>
+     {/if}
+     <text x="0" y="39" text-anchor="middle" fill="#fff2d2" stroke="#513951" stroke-width="3" paint-order="stroke" font-size="10" font-weight="bold">{cover}</text>
+    </g>
+   {/if}
   {/if}
  </svg>
 </div>

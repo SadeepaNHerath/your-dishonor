@@ -55,7 +55,7 @@
  function scenery(){
   const next=drawCurtain(riot)
   if(next===riot)return
-  riot=next;combatMessage='The courtroom curtain covers two missed attacks. The curtain may require repairs.'
+  riot=next;combatMessage=boss?.coverLine??'The courtroom curtain catches two attacks. It may require repairs.'
  }
  function bossMove(){
   const next=useBossAbility(riot)
