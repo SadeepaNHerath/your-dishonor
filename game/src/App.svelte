@@ -6,6 +6,7 @@
  import {emptyArchive,fileEnding,type EndingId,type Archive} from './domain/endings'
  import Trial from './views/Trial.svelte'
  import Locker from './views/Locker.svelte'
+ import Newspaper from './views/Newspaper.svelte'
  import RiotPanel from './views/RiotPanel.svelte'
  import {newRiot,type Riot} from './domain/riot'
  import CourtStage from './views/CourtStage.svelte'
@@ -122,7 +123,7 @@
  <main>
   <div class="court-frame"><CourtStage title={screen==='title'}/><div class="case-tab">The People v. Lunch</div></div>
   <section class="desk">
-  {#if screen==='hearing' && campaign.day>1 && record.receipts.length && !record.receipts.some(r=>r.id===receiptId)}<div class="locker-wrap"><Locker first={record.receipts[0]} trial={campaign.day===7}/></div>{/if}
+  {#if screen==='hearing' && campaign.day>1 && record.receipts.length && !record.receipts.some(r=>r.id===receiptId)}<div class="locker-wrap"><Locker first={record.receipts[0]} trial={campaign.day===7}/><Newspaper verdict={record.receipts[record.receipts.length-1]}/></div>{/if}
   {#if screen==='title'}
    <div class="title-copy"><p class="case-number">Case no. 001 · One missing lunch hour</p><h1 bind:this={heading} tabindex="-1">Your Dishonor!</h1><p>Someone stole noon. You have seven days, a stamp, and absolutely no qualifications.</p></div>
    <div class="start"><button class="primary" onclick={()=>{line=0;change('opening')}}>Take the bench <span>↗</span></button><p>“How hard can justice be?”<br/><small>— the previous judge</small></p></div>
@@ -143,6 +144,7 @@
   {:else if screen==='folders'}
    <div><p class="case-number">Day {campaign.day} · Choose a folder</p><h1 class="dialogue">Which complaint comes first?</h1><div class="folder-list">{#each offers as c}<button class="primary" onclick={()=>choose(c.id)}>{c.title}</button>{/each}</div></div>
   {:else if screen==='ending' && ending!==undefined}
+   {#if record.receipts.length}<Newspaper verdict={record.receipts[record.receipts.length-1]}/>{/if}
    <Postcard id={ending} {archive} tp={record.score.tp} riots={record.receipts.filter(r=>r.riot).length} onreplay={replay}/>
   {:else}
    <div class="testimony"><span class="speaker">Min Potts · Court clerk</span><h1 class="dialogue" bind:this={heading} tabindex="-1">First on the docket. A sandwich with an alibi.</h1><p>Please keep the accused away from the exhibit.</p></div>
