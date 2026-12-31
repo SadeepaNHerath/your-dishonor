@@ -1,14 +1,16 @@
 <script lang="ts">
  import {settlement,type TrialAnswer} from '../domain/settlement'
  import type {CourtRecord} from '../domain/record'
+ import {auditEndings} from '../domain/sequel'
  import {endings,type EndingId,type Archive} from '../domain/endings'
  let {id,archive,tp,riots,onreplay,record,answer}:{record:CourtRecord;answer?:TrialAnswer;id:EndingId;archive:Archive;tp:number;riots:number;onreplay:()=>void}=$props()
+ let card=$derived((record.civic?auditEndings:endings)[id])
  let outcome=$derived(settlement(record,id,answer))
 </script>
 <div class="postcard">
  <p class="case-number">Botherby Evening Spoon</p>
- <h1 class="dialogue">{endings[id].name}</h1>
- <p class="shot">{endings[id].shot}</p>
+ <h1 class="dialogue">{card.name}</h1>
+ <p class="shot">{card.shot}</p>
  <section class="aftermath" aria-label="Your lasting consequences"><h2>{outcome.title}</h2><p>{outcome.terms}</p><p>{outcome.law}</p><b>{outcome.office}</b></section>
  <p class="badge">{riots===0?'Clean robe':riots<3?'Light stains':'Jelly is now a public utility'}</p>
  <p><b>{tp} trolling points</b> · {archive.weeks} weeks filed</p>

@@ -10,9 +10,10 @@
 </script>
 <div class="trial">
  <p class="case-number">Sunday · The statute hearing</p>
- <h1 class="dialogue">The law comes back.</h1>
+ <h1 class="dialogue">{record.civic?"The audit comes back.":"The law comes back."}</h1>
  {#if record.receipts[0]}<Locker first={record.receipts[0]} trial/>{/if}
- {#if nell}<p class="breakfast">{nell==='Acquit'?'Nell brings a packed breakfast.':nell==='Guilty'?'Nell brings breakfast sealed as EVIDENCE.':'The mayor receives a bill for 200 breakfasts.'} She angles the tin towards Min.</p>{/if}
+ {#if nell && record.civic}<p class="breakfast">{nell==='Acquit'?'Nell brings the crew’s meal receipts.':nell==='Guilty'?'Nell hands over the disputed meal invoice.':'The city’s accountant brings the plates.'} Min checks the names.</p>
+ {:else if nell}<p class="breakfast">{nell==='Acquit'?'Nell brings a packed breakfast.':nell==='Guilty'?'Nell brings breakfast sealed as EVIDENCE.':'The mayor receives a bill for 200 breakfasts.'} She angles the tin towards Min.</p>{/if}
  {#if record.petitions?.length}
   <section aria-label="Testimony about your decisions">
    <h2>The town takes the stand</h2>

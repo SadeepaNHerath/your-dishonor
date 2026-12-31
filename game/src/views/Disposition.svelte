@@ -1,17 +1,19 @@
 <script lang="ts">
  import {settlement,type TrialAnswer} from '../domain/settlement'
  import type {CourtRecord} from '../domain/record'
+ import {auditEndings} from '../domain/sequel'
  import {endings,type EndingId} from '../domain/endings'
  let {onfile,record,answer}:{record:CourtRecord;answer?:TrialAnswer;onfile:(id:EndingId)=>void}=$props()
  let selected=$state<EndingId>(0)
+ let choices=$derived(record.civic?auditEndings:endings)
  let outcome=$derived(settlement(record,selected,answer))
 </script>
 <div class="disposition">
  <p class="case-number">Sunday · Final public order</p>
- <h1 class="dialogue">Who pays for noon?</h1>
+ <h1 class="dialogue">{record.civic?"Who pays after the audit?":"Who pays for noon?"}</h1>
  <p>The clock waits at 11:59. Your decision takes effect at noon.</p>
  <fieldset><legend>Choose who pays from Monday</legend>
- {#each endings as e,i}<button class={{selected:selected===i}} aria-pressed={selected===i} onclick={()=>selected=i as EndingId}><b>{e.name}</b><small>{e.price}</small></button>{/each}
+ {#each choices as e,i}<button class={{selected:selected===i}} aria-pressed={selected===i} onclick={()=>selected=i as EndingId}><b>{e.name}</b><small>{e.price}</small></button>{/each}
  </fieldset>
  <section class="settlement" aria-live="polite">
   <h2>{outcome.title}</h2>
