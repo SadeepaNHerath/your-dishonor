@@ -1,5 +1,6 @@
 <script lang="ts">
  import {scenes} from '../content/story'
+ import EvidenceMap from './EvidenceMap.svelte'
  import {tick} from 'svelte'
  let {id,ondone}:{id:string;ondone:()=>void}=$props()
  let index=$state(0)
@@ -13,6 +14,7 @@
   <span class="speaker">{lines[index].speaker}</span>
   <h1 class="dialogue" tabindex="-1" bind:this={focus}>{lines[index].line}</h1>
   <p class="beat">{lines[index].beat}</p>
+  <EvidenceMap {id}/>
   <button class="primary" onclick={next}>Continue scene <span>→</span></button>
   <button class="quiet" onclick={()=>{index=lines.length;ondone()}}>Skip scene</button>
  </div>
