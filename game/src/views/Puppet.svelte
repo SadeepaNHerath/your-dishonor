@@ -1,14 +1,15 @@
 <script lang="ts">
- let {kind='kit',expression='nervous'}:{kind?:'kit'|'min'|'nell'|'quill'|'bea';expression?:'nervous'|'happy'|'shocked'}=$props()
- let coat=$derived({kit:'#6a938c',min:'#7865a1',nell:'#e5a34c',quill:'#944e65',bea:'#425875'}[kind])
+ import type {Character} from '../domain/cast'
+ let {kind='kit',expression='nervous'}:{kind?:Character;expression?:'nervous'|'happy'|'shocked'}=$props()
+ let coat=$derived({kit:'#6a938c',min:'#7865a1',nell:'#e5a34c',quill:'#944e65',bea:'#425875',guest:'#b27759'}[kind])
 </script>
-<svg viewBox="0 0 240 310" role="img" aria-label={kind==='kit'?'Kit Lift, a nervous thief with a mustard-stained hand':kind==='min'?'Min, the clerk with a mountain of papers':kind==='nell'?'Nell, the ferry cook':kind==='quill'?'Quill, the deputy mayor': 'Bea, the bailiff'}>
+<svg viewBox="0 0 240 310" role="img" aria-label={kind==='kit'?'Kit Lift, a nervous thief with a mustard-stained hand':kind==='min'?'Min, the clerk with a mountain of papers':kind==='nell'?'Nell, the ferry cook':kind==='quill'?'Quill, the deputy mayor':kind==='guest'?'Court witness': 'Bea, the bailiff'}>
  <g stroke="#29203e" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
   <path d="M56 304v-83q4-38 64-38t64 38v83" fill={coat}/>
   <path d="m90 190 30 57 30-57-30 8Z" fill="#fff4cc"/>
   <path d="M115 236v65m-15-45h35" fill="none"/>
   <path d="M87 159v40q33 28 66 0v-40" fill="#e6a17e"/>
-  <g class="head">
+  <g class={["head",expression]}>
    <ellipse cx="65" cy="119" rx="14" ry="20" fill="#f5be94"/><ellipse cx="173" cy="119" rx="14" ry="20" fill="#f5be94"/>
    <path d="M64 78q0-50 57-50t57 50v64q-7 45-57 45t-57-45Z" fill="#f5be94"/>
    {#if kind==='kit'}
@@ -19,6 +20,8 @@
     <circle cx="170" cy="32" r="23" fill="#473649"/>
    {:else if kind==='nell'}
     <path d="M65 74V40q-28-27 3-40 22-19 40 3 19-34 43-11 39-13 40 22 14 31-14 33v27Z" fill="#fff7df"/>
+   {:else if kind==='guest'}
+    <path d="M62 83q-8-51 31-55 29-16 53 2 36 2 34 45l-19-22-18 13-26-15-40 32" fill="#775346"/>
    {:else}
     <path d="M65 79q-4-55 53-51 58-5 59 49l-34-25-70 27" fill="#dcd4df"/>
    {/if}
@@ -41,6 +44,10 @@
 <style>
  svg{width:100%;height:100%;overflow:visible}.head{transform-origin:120px 175px}
  .head{animation:ponder 7s ease-in-out infinite}
+ .head.shocked{animation:surprise .6s ease-out both}
+ .head.happy{animation:nod .7s ease-in-out both}
+ @keyframes surprise{0%{transform:none}40%{transform:translateY(-10px) rotate(-5deg)}100%{transform:rotate(3deg)}}
+ @keyframes nod{0%,100%{transform:none}35%,70%{transform:rotate(5deg)}}
  @keyframes ponder{0%,75%,100%{transform:rotate(0)}82%{transform:rotate(-3deg)}89%{transform:rotate(2deg)}}
  :global(.reduced) .head{animation:none}
  @media(prefers-reduced-motion:reduce){.head{animation:none}}

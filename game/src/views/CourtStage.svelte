@@ -1,9 +1,10 @@
 <script lang="ts">
  import Puppet from './Puppet.svelte'
  import ExhibitArt from './ExhibitArt.svelte'
- let {title=false,prop='sandwich',heat=15,riot=false}:{title?:boolean;prop?:'sandwich'|'soup'|'bell'|'person';heat?:number;riot?:boolean}=$props()
+ import {characterFor} from '../domain/cast'
+ let {title=false,prop='sandwich',heat=15,riot=false,witness='Kit Lift',shot='wide',mood='nervous'}:{title?:boolean;prop?:'sandwich'|'soup'|'bell'|'person';heat?:number;riot?:boolean;witness?:string;shot?:string;mood?:'nervous'|'happy'|'shocked'}=$props()
 </script>
-<div class={["court",{restless:heat>=70,riot}]} aria-label="The Botherby courtroom">
+<div class={["court",{restless:heat>=70,riot,close:shot==='verdict'}]} aria-label="The Botherby courtroom">
  <div class="motto">Justice served<br/><b>Lunch pending</b></div>
  <div class="clock" aria-label="The clock skips the lunch hour"><span>11</span><i></i><b>1</b></div>
  <div class="window"><span></span></div>
@@ -16,15 +17,20 @@
       <path d="M-16 86V65q0-17 16-17t16 17v21" fill={['#846a91','#9b765c','#688b85','#aa745f','#7773a2'][i]}/>
       <ellipse cx="0" cy="37" rx="13" ry="17" fill={['#efbd95','#bd886d','#e5a37e','#c99579','#f1c49a'][i]}/>
       <path d="M-13 34q-2-18 13-18 15 0 13 17l-10-8Z" fill="#554353"/>
-      <path d="M-5 38h1m8 0h1m-9 8q4 3 8 0" fill="none" stroke-width="2"/>
+      <path d="M-5 38h1m8 0h1" fill="none" stroke-width="2"/>
+      {#if heat>=70}<ellipse cx="0" cy="46" rx="4" ry="5" fill="#704253" stroke-width="2"/>
+       {#if i===1||i===3}<path d="M0 55v-8m-12-12v-12h24v12Z" fill="#ffd65d"/><path d="M-7 29h14" stroke-width="2"/>{/if}
+      {:else}<path d="M-4 46q4 3 8 0" fill="none" stroke-width="2"/>{/if}
      </g>
     {/each}
    </g>
   </svg>
  </div>
  <div class="clerk"><Puppet kind="min"/></div>
- <div class={["witness",{title}]}><Puppet kind="kit"/></div>
- <div class="stand"><div class="plate">Witness • mostly</div></div>
+ {#key shot+':'+witness}
+  <div class={["witness",{title,cut:shot!=='wide'}]}><Puppet kind={characterFor(witness)} expression={mood}/></div>
+ {/key}
+ <div class="stand"><div class="plate">{title?'Witness • mostly':witness}</div></div>
  <div class="clerk-desk">Min Potts <small>Clerk of the court</small></div>
  <div class="floor"></div>
  <div class="exhibit"><span>Exhibit A</span><div class="art"><ExhibitArt {prop}/></div><small>Do not eat the evidence.</small></div>
@@ -43,6 +49,11 @@
  .curtain{position:absolute;top:0;width:38px;height:270px;background:#82566e;border:4px solid #513951;border-radius:0 0 70% 10%}.left{left:-5px}.right{right:-5px;transform:scaleX(-1)}
  .witness{position:absolute;left:42%;bottom:45px;height:253px;width:196px;z-index:3;transform:rotate(-3deg)}
  .clerk{position:absolute;left:8%;bottom:47px;height:170px;width:140px;z-index:2}
+ .witness.cut{animation:cut-in .28s ease-out both}
+ .close .witness{scale:1.06}
+ @keyframes cut-in{from{opacity:.5;translate:12px 0;scale:.96}to{opacity:1;translate:0 0;scale:1}}
+ :global(.reduced) .witness.cut{animation:none}
+ @media(prefers-reduced-motion:reduce){.witness.cut{animation:none}}
  .stand{position:absolute;z-index:4;left:36%;bottom:28px;width:36%;height:94px;background:repeating-linear-gradient(90deg,#b9714d 0 40px,#a26043 40px 46px);border:4px solid #29203e;box-shadow:0 -10px #e4a05e,0 -14px #29203e}
  .plate{margin:17px auto;text-align:center;width:155px;max-width:90%;padding:8px;background:#f3cf6e;border:2px solid #29203e;font:700 14px Georgia}
  .clerk-desk{position:absolute;bottom:31px;left:5%;width:29%;height:62px;z-index:4;background:#99654c;border:3px solid #29203e;text-align:center;color:#fff0cb;padding-top:14px;font-weight:800}
