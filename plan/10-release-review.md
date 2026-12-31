@@ -25,3 +25,18 @@ Three cold Chromium runs with 150 ms latency and 200 KB/s download measured LCP 
 - Test screen-reader navigation and audio delivery with people who use those features.
 - Track community submissions and moderation workload before introducing shared rankings.
 - Compare repeat-week engagement and joke fatigue with consent-based research.
+
+## Follow-up review
+
+The civic council, campaign simulator, feedback form and audit week address several items above. A full second-week browser playthrough now reaches a distinct audit ending. Testing also found and fixed a story scene resetting when the hearing changed.
+
+My provisional editorial estimate is **9.2 / 10**. This is a subjective review, not a measured player rating. The target of 9.9 still needs independent evidence.
+
+| Area | Remaining work |
+| --- | --- |
+| Comedy | Observe which lines earn a laugh across three weeks, then rewrite the least effective lines. |
+| Story | Test whether players understand how the council and audit follow their settlement. |
+| Balance | Compare real players’ order choices with the simulated policies in the balance review. |
+| Accessibility | Observe keyboard and screen-reader users on real devices, including saved-game recovery. |
+
+The opt-in feedback form and playtest protocol support collecting this evidence. Automated browser sessions cover interactions and layout, but cannot measure enjoyment or voluntary replay.
