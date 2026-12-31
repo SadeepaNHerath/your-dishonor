@@ -11,9 +11,11 @@
     "test:smoke": "node scripts/check-build.mjs",
     "test": "vitest run",
     "storybook": "storybook dev -p 6006",
-    "build-storybook": "storybook build"
+    "build-storybook": "storybook build",
+    "test:browser": "playwright test"
   },
   "devDependencies": {
+    "@playwright/test": "^1.66.1",
     "@storybook/addon-a11y": "^11.1.2",
     "@storybook/svelte-vite": "^11.1.2",
     "@sveltejs/vite-plugin-svelte": "^7.3.3",

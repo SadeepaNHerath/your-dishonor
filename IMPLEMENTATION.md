@@ -21,3 +21,5 @@ Next steps
 3. Follow the approved feature backlog through all 63 case briefs and four endings.
 
 F01 merged after local checks and GitHub CI passed. F02 adds the strict case contract, ten order definitions, Monday's three complete scripts and a Storybook writer preview. Six tests cover 90 verdict combinations, invalid evidence, targets and suggested orders, missing story clues and duplicate IDs. Svelte check, game build and Storybook build passed. A Chromium check at 390 px confirmed A11 and its gold target render in the preview. Storybook's large development bundles remain outside game/dist.
+
+F02 merged after GitHub CI passed. F03 replaces the placeholder with an original SVG courtroom, reusable characters, the scripted six-line opening, skip/replay and an accessible native settings dialog. Four production-browser tests cover 320, 390 and 1280 px, keyboard focus, dialog Escape, large text, reduced motion and opening navigation. Svelte reports zero warnings. Visual inspection confirmed the desktop composition. Settings are in-memory until F07. Gameplay after the opening remains the next feature.

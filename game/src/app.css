@@ -1,4 +1,22 @@
-:root{font-family:Georgia,serif;color:#29203e;background:#c6b5fc;font-synthesis:none}
-body{margin:0}
-main{max-width:70ch;margin:10vh auto;padding:32px;background:#fffae9;border:3px solid;border-radius:16px}
-h1{font-size:clamp(2.5rem,7vw,5rem);line-height:1}
+:root{font-family:"Avenir Next",Avenir,Arial,sans-serif;color:#29203e;background:#776b9a;font-synthesis:none;font-size:16px}
+*{box-sizing:border-box}body{margin:0}button,a,input{-webkit-tap-highlight-color:transparent}button{font:inherit;color:inherit;cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible{outline:4px solid #167182;outline-offset:5px}h1:focus{outline:none}
+.game{max-width:1120px;margin:auto;padding:20px 34px 28px}.game.large{font-size:1.25em}
+header,footer{display:flex;align-items:center;justify-content:space-between;gap:20px}header{padding:0 0 18px;color:#fff4d5}header a{color:inherit;text-decoration:none;font:bold 17px Georgia}header span{display:block;font:11px Arial;margin-top:4px;opacity:.8}
+.utility{border:1px solid #b9acce;background:#655780;color:#fff4d5;border-radius:7px;padding:12px 16px;min-height:48px;font-size:13px}
+main{border:4px solid #29203e;box-shadow:8px 9px #493b62;border-radius:14px;overflow:hidden;background:#fff4d5}
+.court-frame{position:relative}.case-tab{position:absolute;bottom:-15px;left:22px;z-index:6;background:#ffd65d;padding:8px 20px;border:2px solid #29203e;transform:rotate(-2deg);font:bold 13px Georgia;box-shadow:2px 2px #29203e}
+.desk{padding:43px 36px 30px;display:flex;align-items:center;justify-content:space-between;gap:35px;min-height:250px;background:#fff4d5}
+.title-copy{max-width:580px}.case-number{font-size:12px;font-weight:700;letter-spacing:.04em;margin:0 0 8px;color:#795566}
+h1{font-family:"Avenir Next",Arial,sans-serif;font-weight:950;font-size:clamp(42px,5.7vw,70px);line-height:1.02;letter-spacing:-.065em;margin:0 0 14px;transform:rotate(-2deg);transform-origin:left}
+.title-copy>p:last-child{max-width:42ch;font:18px/1.5 Georgia;margin:0}
+.primary{background:#ffd65d;border:3px solid #29203e;border-radius:9px;box-shadow:4px 5px #29203e;min-height:56px;padding:14px 22px;font-weight:850;white-space:nowrap;transition:transform .12s,box-shadow .12s}.primary:hover{background:#ffe78f;transform:translateY(-2px)}.primary:active{transform:translate(3px,4px);box-shadow:1px 1px #29203e}.primary span{margin-left:22px;font-size:22px}
+.start{min-width:225px}.start p{text-align:center;font:italic 14px/1.6 Georgia;margin-top:20px}.start small{font-size:12px}
+footer{color:#f0dfef;font:12px Georgia;padding:22px 0}
+.speaker{display:inline-block;color:#705479;font-weight:850;font-size:14px;margin-bottom:15px}.dialogue{font:700 26px/1.35 Georgia;letter-spacing:-.025em;transform:none;max-width:45ch}
+.testimony{flex:1}.testimony p{font:17px/1.5 Georgia}.controls{display:flex;flex-direction:column;gap:18px}
+.quiet{border:0;background:transparent;text-decoration:underline;text-underline-offset:4px;min-height:48px;padding:12px;font-weight:700}
+dialog{max-width:460px;width:calc(100% - 32px);max-height:90vh;overflow:auto;border:3px solid #29203e;border-radius:14px;background:#fff4d5;color:#29203e;padding:28px;box-shadow:8px 8px #29203e}dialog::backdrop{background:#29203ebd}
+dialog h2{font:900 26px/1.15 Arial;margin:0 0 16px}dialog p{font:16px/1.5 Georgia}dialog label{display:flex;align-items:center;gap:12px;min-height:52px;font-weight:700}dialog input{width:22px;height:22px;accent-color:#655079}.setting-note{color:#675274}
+.reduced *{animation:none!important;transition:none!important}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(max-width:700px){.game{padding:14px 12px}.desk{padding:35px 22px 22px;flex-direction:column;align-items:stretch;gap:22px}.start{min-width:0;display:flex;gap:18px;align-items:center;flex-wrap:wrap}.start p{margin:0}.primary{font-size:16px}.title-copy>p:last-child{font-size:17px}footer span:last-child{display:none}header a{font-size:14px}.controls{align-items:start}.dialogue{font-size:23px}h1{font-size:clamp(34px,9vw,55px)}}
