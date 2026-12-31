@@ -1,4 +1,5 @@
 <script lang="ts">
+ import {onDestroy} from 'svelte'
  import type {Verdict} from '../domain/verdict'
  import {shareText} from '../domain/share'
  import {canExportClip,makeVerdictClip} from '../platform/clip'
@@ -7,6 +8,9 @@
  let spoilers=$state(false)
  let message=$state('')
  let recording=$state(false)
+ let clipUrl=$state('')
+ let clipExtension=$state('webm')
+ onDestroy(()=>{if(clipUrl)URL.revokeObjectURL(clipUrl)})
  let clipAvailable=$state(false)
  $effect(()=>{clipAvailable=canExportClip()})
  let content=$derived(shareText(verdicts[index],spoilers))
@@ -40,9 +44,8 @@
   recording=true;message='Recording a short silent clip…'
   try{
    const {blob,extension}=await makeVerdictClip(verdicts[index],spoilers)
-   const url=URL.createObjectURL(blob)
-   const a=document.createElement('a');a.href=url;a.download='your-dishonor-verdict.'+extension;a.click()
-   setTimeout(()=>URL.revokeObjectURL(url),1000);message='Clip prepared.'
+   if(clipUrl)URL.revokeObjectURL(clipUrl)
+   clipUrl=URL.createObjectURL(blob);clipExtension=extension;message='Clip prepared. Use the download link to save it.'
   }catch{message='Clip export failed. You can still save a card or text.'}
   finally{recording=false}
  }
@@ -59,11 +62,13 @@
  <button class="secondary" onclick={download}>Save PNG</button>
  <button class="quiet" onclick={textDownload}>Save text</button>
  {#if clipAvailable}<button class="secondary" disabled={recording} onclick={clipDownload}>{recording?'Recording…':'Save silent clip'}</button>{/if}
+ {#if clipUrl}<a class="clip-link" href={clipUrl} download={'your-dishonor-verdict.'+clipExtension}>Download prepared clip</a>{/if}
  <p role="status">{message}</p>
 </details>
 <style>
  .share{width:100%;padding:12px 16px;border:2px solid #ad8b60;background:#fff5dd;margin:18px 0}
  summary{cursor:pointer;min-height:44px;font-weight:800}label{display:block;margin:10px 0}select{font:inherit;min-height:44px}
+ .clip-link{display:inline-block;padding:10px;color:#513b80;font-weight:700}
  pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#fffaf0;padding:12px;font:16px/1.5 Georgia}
  .secondary{background:#e4dcfa;border:2px solid #29203e;border-radius:6px;padding:10px 16px;min-height:44px;font-weight:700}
 </style>
