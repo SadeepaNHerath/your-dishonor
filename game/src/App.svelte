@@ -4,6 +4,8 @@
  import {laws,newLawBook,enact,eligible} from './domain/laws'
  import Disposition from './views/Disposition.svelte'
  import Postcard from './views/Postcard.svelte'
+ import JudgeCabinet from './views/JudgeCabinet.svelte'
+ import {equipped} from './domain/progression'
  import {emptyArchive,fileEnding,type EndingId,type Archive} from './domain/endings'
  import Trial from './views/Trial.svelte'
  import Locker from './views/Locker.svelte'
@@ -144,10 +146,11 @@
 <div class={["game",{reduced,large}]}>
  <header><a href="#court" onclick={(e)=>{e.preventDefault();change('title')}}>Botherby Municipal Court <span>Est. by accident</span></a><button class="utility" bind:this={settingsButton} onclick={showSettings}>Settings</button></header>
  <main>
-  <div class="court-frame"><CourtStage title={screen==='title'} prop={screen==='title'||screen==='opening'||screen==='court'?'sandwich':current.prop} heat={record.score.heat} riot={screen==='riot'} witness={screen==='hearing'&&hearing.phase==='claim'?current.filer:current.accused} shot={screen==='hearing'?hearing.phase:'wide'} take={stageTake} active={screen==='hearing' && hearing.phase!=='verdict' && !record.receipts.some(r=>r.id===receiptId)} mood={record.receipts.some(r=>r.id===receiptId)?(record.receipts.find(r=>r.id===receiptId)?.finding==='Acquit'?'happy':'shocked'):'nervous'}/><div class="case-tab">The People v. Lunch</div></div>
+  <div class="court-frame"><CourtStage decoration={equipped(archive)} title={screen==='title'} prop={screen==='title'||screen==='opening'||screen==='court'?'sandwich':current.prop} heat={record.score.heat} riot={screen==='riot'} witness={screen==='hearing'&&hearing.phase==='claim'?current.filer:current.accused} shot={screen==='hearing'?hearing.phase:'wide'} take={stageTake} active={screen==='hearing' && hearing.phase!=='verdict' && !record.receipts.some(r=>r.id===receiptId)} mood={record.receipts.some(r=>r.id===receiptId)?(record.receipts.find(r=>r.id===receiptId)?.finding==='Acquit'?'happy':'shocked'):'nervous'}/><div class="case-tab">The People v. Lunch</div></div>
   {#if screen==='hearing' && hearing.phase!=='verdict' && !record.receipts.some(r=>r.id===receiptId)}
    <StageControls prop={current.prop} phase={hearing.phase} take={stageTake} onplay={()=>stageTake++}/>
   {/if}
+  {#if screen==='folders'}<JudgeCabinet bind:archive/>{/if}
   {#if screen!=='title'}<TownRecord {record}/>{/if}
   <section class="desk">
   {#if screen==='hearing' && campaign.day>1 && record.receipts.length && !record.receipts.some(r=>r.id===receiptId)}<div class="locker-wrap">{#if wig}<p class="wig-tag">{wig==='clean'?'Bea saved the wig.':'Your replacement wig is made of jelly.'}</p>{/if}<Locker first={record.receipts[0]} trial={campaign.day===7}/>{#if yesterday}<Newspaper verdict={yesterday}/>{/if}</div>{/if}
@@ -176,6 +179,7 @@
    <GalleryReel receipts={record.receipts} day={7} selectable {reduced}/>
    <Postcard {record} {answer} id={ending} {archive} tp={record.score.tp} riots={record.receipts.filter(r=>r.riot).length} onreplay={replay}/>
    {#if record.receipts.length}<Appeals {record}/><ShareCard verdicts={record.receipts}/>{/if}
+   <JudgeCabinet bind:archive/>
    <CaseRegister {archive}/>
   {:else}
    <div class="testimony"><span class="speaker">Min Potts · Court clerk</span><h1 class="dialogue" bind:this={heading} tabindex="-1">First on the docket. A sandwich with an alibi.</h1><p>Please keep the accused away from the exhibit.</p></div>

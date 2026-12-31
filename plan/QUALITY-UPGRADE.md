@@ -53,3 +53,5 @@ Cross examination now lets players compare two accounts against the exhibit in f
 This is a single investigation mechanic. Double trials, bribes, impostors and reverse trials remain outstanding.
 
 Six complaint cases now include an authored counterclaim. Players can independently clear or hold the filer responsible, or dismiss the counterclaim. The decision changes heat and awards ten points once for deciding it. The verdict and saved receipt retain the second decision. Unit and browser tests cover independent findings and reload. Other hearing formats remain open.
+
+Judge progression now includes five ranks, five pieces of cosmetic regalia, five achievements and a secret cat hearing unlocked after six case discoveries. Players can equip earned decorations on the courtroom stage. The cabinet persists its choices across weeks and saves. Unit tests cover unlocks and a browser test covers equipping, the secret decision and reload. Equipment currently changes appearance only.
