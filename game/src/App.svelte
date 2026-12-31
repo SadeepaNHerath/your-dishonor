@@ -5,6 +5,8 @@
  import Disposition from './views/Disposition.svelte'
  import Postcard from './views/Postcard.svelte'
  import ReopenedDocket from './views/ReopenedDocket.svelte'
+ import CommunityCourt from './views/CommunityCourt.svelte'
+ let communityOpen=$state(false)
  import {recordChallenges} from './domain/challenges'
  import JudgeCabinet from './views/JudgeCabinet.svelte'
  import {equipped} from './domain/progression'
@@ -151,7 +153,7 @@
 </script>
 <svelte:head><title>Your Dishonor! · The People v. Lunch</title><meta name="description" content="A courtroom comedy where your most ridiculous verdict comes back to judge you." /></svelte:head>
 <div class={["game",{reduced,large}]}>
- <header><a href="#court" onclick={(e)=>{e.preventDefault();change('title')}}>Botherby Municipal Court <span>Est. by accident</span></a><button class="utility" bind:this={settingsButton} onclick={showSettings}>Settings</button></header>
+ <header><a href="#court" onclick={(e)=>{e.preventDefault();change('title')}}>Botherby Municipal Court <span>Est. by accident</span></a><button class="utility" onclick={()=>communityOpen=true}>Community court</button><button class="utility" bind:this={settingsButton} onclick={showSettings}>Settings</button></header>
  <main>
   <div class="court-frame"><CourtStage caseId={screen==='title'||screen==='opening'||screen==='court'?undefined:current.id} decoration={equipped(archive)} title={screen==='title'} prop={screen==='title'||screen==='opening'||screen==='court'?'sandwich':current.prop} heat={record.score.heat} riot={screen==='riot'} witness={screen==='hearing'&&hearing.phase==='claim'?current.filer:current.accused} shot={screen==='hearing'?hearing.phase:'wide'} take={stageTake} active={screen==='hearing' && hearing.phase!=='verdict' && !record.receipts.some(r=>r.id===receiptId)} mood={record.receipts.some(r=>r.id===receiptId)?(record.receipts.find(r=>r.id===receiptId)?.finding==='Acquit'?'happy':'shocked'):'nervous'}/><div class="case-tab">{screen==='title'||screen==='opening'||screen==='court'?'The People v. Lunch':'The People v. '+current.accused}</div></div>
   {#if screen==='hearing' && hearing.phase!=='verdict' && !record.receipts.some(r=>r.id===receiptId)}
@@ -198,6 +200,7 @@
  </main>
  <div class="save-tools"><span role="status">{status}</span><button class="quiet" onclick={download}>Export record</button></div>
  <footer><span>A very serious court. A deeply unserious judge.</span><span>Keep your receipt.</span></footer>
+ {#if communityOpen}<CommunityCourt onclose={()=>communityOpen=false}/>{/if}
  {#if settings}
   <dialog bind:this={dialog} oncancel={(e)=>{e.preventDefault();closeSettings()}}>
    <h2>Make yourself comfortable</h2><p>The court accommodates everyone. Except the soup.</p>
