@@ -1,7 +1,8 @@
 import {responsible,type CourtCase,type Finding} from './content'
 import type {Civic} from './civic'
+import {reckoning,reckoningIntro} from './reckoning'
 
-type AuditCase={
+export type AuditCase={
  title:string;claim:string;defence:string;exhibit:string;alt:string;press:string;order:string;clue:string;
  replies:[string,string,string];reactions:Record<Finding,string>;
  scenes:{speaker:string;line:string;beat:string}[]
@@ -77,18 +78,18 @@ const intros=[
  '“The lease survived. So did the passengers’ complaints.”',
  '“The judge pays the debt. We still need receipts.”'
 ]
-export function auditIntro(civic:Civic){return intros[civic.ending]}
+export function auditIntro(civic:Civic){return (civic.term??1)>=2?reckoningIntro(civic):intros[civic.ending]}
 export function auditScenes(id:string,civic:Civic){
- const scene=audit[id]?.scenes
+ const scene=((civic.term??1)>=2?reckoning:audit)[id]?.scenes
  if(!scene)return []
  return id==='C1'?[{speaker:'Bea',line:auditIntro(civic),beat:'The council opens a fresh audit register.'},...scene]:scene
 }
 export function caseForWeek(base:CourtCase,civic?:Civic):CourtCase{
- const a=civic&&audit[base.id]
+ const a=civic&&((civic.term??1)>=2?reckoning:audit)[base.id]
  if(!a)return base
  const goldPreviews=Object.fromEntries((['Guilty','Acquit','Blame'] as const).map(f=>[f,responsible(base,f)+' must '+a.order.toLowerCase()+'.'])) as Record<Finding,string>
  return {...base,title:a.title,charge:a.title,claim:a.claim,defence:a.defence,exhibit:a.exhibit,exhibitAlt:a.alt,
-  press:a.press,clue:a.clue,gold:a.order+'.',goldPreviews,prankReplies:a.replies,reactions:a.reactions}
+  press:a.press,clue:a.clue,bestPrank:(civic?.term??1)>=2?(['Call an object','Call an object','Fine print','Call an object','Fine print','Demonstrate','Call an object'] as const)[Number(base.id.slice(1))-1]:base.bestPrank,gold:a.order+'.',goldPreviews,prankReplies:a.replies,reactions:a.reactions}
 }
 
 export const auditEndings=[
