@@ -1,4 +1,5 @@
 import {responsible,type CourtCase,type Finding,type OrderId} from './content'
+import {extremeCallback} from './extreme-callbacks'
 
 // Each sentence answers the actual order. Acquittal assigns its cost to the court.
 const responses:Record<Exclude<OrderId,'Gold'>,Record<Finding,string>>={
@@ -64,7 +65,8 @@ export function verdictReply(c:CourtCase,finding:Finding,order:OrderId,edition=0
  // This original performance was specifically written for Kit's telephone sentence.
  if(c.id==='A11'&&finding==='Guilty'&&order==='Hold')return c.reactions.Guilty
  const speaker=finding==='Acquit'?c.accused:responsible(c,finding)
- return speaker+' '+responses[order][finding]
+ const callback=extremeCallback(c.id,order)
+ return speaker+' '+responses[order][finding]+(callback?' '+callback:'')
 }
 export function reactionRecording(c:CourtCase,finding:Finding,order:OrderId,edition=0):string|undefined{
  return verdictReply(c,finding,order,edition)===c.reactions[finding]?c.id+'_reaction'+finding:undefined
