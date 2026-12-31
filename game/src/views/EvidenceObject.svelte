@@ -60,13 +60,17 @@
  spoonnote:'M16 15h68v55H16Zm21 13q-14 12 0 24l-3 12m17-36q14 12 0 24l3 12',
  carbon:'M16 15h51v51H16Zm8 8h51v51H24Zm8 8h51v43H32Z',
  ledger:'M13 14h74v58H13Zm37 0v58m-29-44h21m16 0h21m-58 10h21m16 0h21',
+ sandwich:'M10 48 47 13 90 45 47 72Z',
+ moon:'M63 10a33 33 0 1 0 25 48A31 31 0 0 1 63 10Z',
  egg:'M50 9q-22 0-33 37-7 29 33 29t33-29Q72 9 50 9Z'
  }
 </script>
 <svg viewBox="0 0 100 85" role="img" aria-label={label}>
 <g stroke="#29203e" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round" fill={['rope','bike','wifi','hanger','spoon'].includes(object)?'none':['flowers','tap','umbrella','robe','rope'].includes(object)?'#b79ad5':['bus','bike','bottle','ferry','tank'].includes(object)?'#86b6bb':['shoes','stamp','flag','sale','chip'].includes(object)?'#d98d70':'#e5b969'}>
  <path d={shapes[object]??shapes.paper}/>
- {#if object==='camera'}
+ {#if object==='sandwich'}
+  <path d="M12 49l34-19 41 17-40 18Z" fill="#78a55f"/><path d="m10 43 37-30 43 32-43 16Z" fill="#f5d17f"/>
+ {:else if object==='camera'}
   <circle cx="51" cy="43" r="13" fill="#83b6bd"/><circle cx="51" cy="43" r="6" fill="#514666"/>
  {:else if object==='bus'||object==='ferry'||object==='tank'}
   <path d="M36 31h28m-28 8h28" fill="none" stroke="#517d8a"/>

@@ -69,3 +69,5 @@ The five riot bosses now offer different one-use actions in the final round. Pla
 Share cards can now export a short silent video with an animated court stamp. Video is generated locally, with the same opt-in spoiler setting as the PNG and text exports. Browsers without supported canvas recording keep the existing export options. A Chromium browser test verifies a nonempty video download. Clips use a card animation and do not capture the full stage performance.
 
 Repealing the trial statute now opens the citizen review desk for sentences that invoked it. Each review shows the panel's terms and records a countersigned decision. Rejected choices can be retried, and completed reviews survive reload. If no sentence invoked the law, the desk reports that the register is clear. Unit and browser tests cover the flow.
+
+All 50 named orders now have a distinct written payoff and illustrated prop. Selected variants appear on the stage with motion that respects reduced-motion settings, and the filed receipt shows the payoff text. The family-level theatre and scoring remain shared. Unit checks cover all names and a browser test verifies a variant through reload.

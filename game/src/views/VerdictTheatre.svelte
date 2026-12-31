@@ -1,5 +1,8 @@
 <script lang="ts">
  import Puppet from './Puppet.svelte'
+ import EvidenceObject from './EvidenceObject.svelte'
+ import {editionPayoff} from '../domain/edition-payoffs'
+ import {editionName} from '../domain/catalog'
  import OrderArt from './OrderArt.svelte'
  import {characterFor} from '../domain/cast'
  import {week} from '../content/week'
@@ -47,6 +50,11 @@
    <div class="prop"><OrderArt order={receipt.orderId}/></div>
    {#if receipt.sentence?.additional && receipt.sentence.additional!==receipt.orderId}
     <div class="second-prop" aria-hidden="true"><OrderArt order={receipt.sentence.additional}/></div>
+   {/if}
+   {#if receipt.sentence?.edition}
+    <div class={['edition-stage','edition-'+receipt.sentence.edition]} aria-hidden="true">
+     <EvidenceObject object={editionPayoff(receipt.orderId,receipt.sentence.edition).prop} label={editionName(receipt.orderId,receipt.sentence.edition)}/>
+    </div>
    {/if}
    <div class="impact" aria-hidden="true">✦</div>
    {#if receipt.orderId==='Jury'}
@@ -105,6 +113,14 @@
  .letters{left:49%;top:30%;animation:vowel 3.2s both}
  .cord{position:absolute;left:54%;top:45%;width:27%;height:39%;pointer-events:none}
  .spotlight{position:absolute;inset:-50% -30%;background:radial-gradient(ellipse at 50% 45%,#fff3aeaa,transparent 46%);animation:lights 3.2s ease-in-out both}
+ .edition-stage{position:absolute;left:8%;top:18%;width:20%;height:35%;z-index:3;pointer-events:none;animation:edition-enter 3.2s both}
+ .edition-2{animation-name:edition-spin}.edition-3{animation-name:edition-bounce}.edition-4{animation-name:edition-slide}
+ @keyframes edition-enter{0%,15%{opacity:0;transform:scale(.3)}30%{opacity:1;transform:scale(1.12)}45%,100%{opacity:1;transform:scale(1)}}
+ @keyframes edition-spin{0%,15%{opacity:0;transform:rotate(-180deg) scale(.4)}40%,100%{opacity:1;transform:rotate(0) scale(1)}}
+ @keyframes edition-bounce{0%,15%{opacity:0;transform:translateY(-80%)}30%{opacity:1;transform:translateY(15%)}45%,100%{opacity:1;transform:translateY(0)}}
+ @keyframes edition-slide{0%,15%{opacity:0;transform:translateX(-70%)}35%,100%{opacity:1;transform:translateX(0)}}
+ .still .edition-stage{animation:none}
+ @media(prefers-reduced-motion:reduce){.edition-stage{animation:none}}
  .second-prop{position:absolute;right:3%;top:5%;width:16%;height:30%;z-index:3;transform:rotate(9deg)}
  .actor{position:absolute;left:34%;bottom:17px;width:34%;height:94%;transform-origin:50% 100%;animation:react 3.2s ease-in-out both}
  .prop{position:absolute;left:67%;top:20%;width:24%;height:48%;transform-origin:center;animation:enter 3.2s ease-in-out both}
