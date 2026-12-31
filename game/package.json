@@ -11,13 +11,17 @@
     "test:smoke": "node scripts/check-build.mjs",
     "test": "vitest run",
     "storybook": "storybook dev -p 6006",
-    "build-storybook": "storybook build"
+    "build-storybook": "storybook build",
+    "test:browser": "playwright test"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.66.1",
     "@storybook/addon-a11y": "^11.1.2",
     "@storybook/svelte-vite": "^11.1.2",
     "@sveltejs/vite-plugin-svelte": "^7.3.3",
     "@tsconfig/svelte": "^5.0.9",
+    "@types/howler": "^2.2.13",
     "@types/node": "^26.6.12",
     "storybook": "^11.1.2",
     "svelte": "^5.62.0",
@@ -30,6 +34,9 @@
     "node": ">=24"
   },
   "dependencies": {
+    "howler": "^2.2.4",
+    "idb": "^8.0.4",
+    "motion": "^15.0.4",
     "zod": "^4.6.7"
   }
 }

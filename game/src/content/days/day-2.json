@@ -1,0 +1,90 @@
+{
+  "A21": {
+    "claim": "She stole a pier. It was here yesterday.",
+    "defence": "I only moved the sign marked LAND.",
+    "press": "The tide chart puts the pier in the same place.",
+    "bestPrank": "Demonstrate",
+    "prankReplies": [
+      "Bea moves the sign. The sea takes the chair.",
+      "The sign says land is sold separately.",
+      "The pier stands on its position."
+    ]
+  },
+  "A22": {
+    "claim": "He stole the front of the queue.",
+    "defence": "I took the rope. Everyone followed me.",
+    "press": "The dispenser gives everyone number one.",
+    "bestPrank": "Fine print",
+    "prankReplies": [
+      "Bea ties the rope in a knot.",
+      "Number one is valid for the whole queue.",
+      "The rope insists on going first."
+    ]
+  },
+  "A23": {
+    "claim": "He stole our foghorn.",
+    "defence": "It signed a contract to sing bass.",
+    "press": "The signature is a very long B flat.",
+    "bestPrank": "Call an object",
+    "prankReplies": [
+      "Bea sings. The harbour answers.",
+      "The contract includes one solo per fog.",
+      "The foghorn clears its throat for the oath."
+    ]
+  },
+  "A24": {
+    "claim": "He pocketed the catch.",
+    "defence": "The fish bought passage.",
+    "press": "There are tiny seats inside his coat.",
+    "bestPrank": "Demonstrate",
+    "prankReplies": [
+      "Bea opens the coat. A fish asks for the window.",
+      "The fare is payable in scales.",
+      "The fish requests a return ticket."
+    ]
+  },
+  "B21": {
+    "claim": "The boat is always late.",
+    "defence": "We arrived tomorrow. That’s early for tomorrow.",
+    "press": "Departure yesterday, arrival tomorrow.",
+    "bestPrank": "Call an object",
+    "prankReplies": [
+      "Bea rocks the boat. Everyone files a complaint.",
+      "The ticket charges for three days.",
+      "The cyclist’s bell rings twice. “Two stops late,” Min translates."
+    ]
+  },
+  "B22": {
+    "claim": "That gull threatened my sandwich.",
+    "defence": "He dressed as a chip.",
+    "press": "The sailor is wearing a paper cone.",
+    "bestPrank": "Demonstrate",
+    "prankReplies": [
+      "Bea holds up a chip. The gull salutes.",
+      "The picnic requires plain clothes.",
+      "The gull requests a side of vinegar."
+    ]
+  },
+  "B23": {
+    "claim": "The tugboat honks sarcastically.",
+    "defence": "I said NICE YACHT in semaphore.",
+    "press": "The signal book confirms it.",
+    "bestPrank": "Fine print",
+    "prankReplies": [
+      "Bea honks. The yacht honks back.",
+      "Sarcasm must be submitted in triplicate.",
+      "The tugboat declines to comment. Loudly."
+    ]
+  },
+  "B24": {
+    "claim": "My bicycle paid twice.",
+    "defence": "Two wheels, two tired passengers.",
+    "press": "The ticket lists both wheels by name.",
+    "bestPrank": "Call an object",
+    "prankReplies": [
+      "Bea spins a wheel. It gets dizzy.",
+      "Each wheel has a window seat.",
+      "The back wheel says it was following orders."
+    ]
+  }
+}

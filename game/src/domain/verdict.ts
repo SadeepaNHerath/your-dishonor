@@ -1,0 +1,26 @@
+import {orders,responsible,type CourtCase,type Finding,type OrderId} from './content'
+import type {Hearing} from './hearing'
+export type ScoreState={heat:number;tp:number;streak:number;previous:string|null;counts:Record<string,number>}
+export const initialScore=():ScoreState=>({heat:15,tp:0,streak:0,previous:null,counts:{}})
+export function preview(s:ScoreState,c:CourtCase,finding:Finding,orderId:OrderId,prank:Hearing['prank'],invoke=false){
+ const order=orders.find(o=>o.id===orderId)!
+ const key=orderId==='Gold'?c.id:orderId
+ const count=s.counts[key]??0
+ const repeated=s.previous===key
+ const streak=prank==='Hit'?s.streak+1:0
+ const invoked=invoke&&/^B[2-7]/.test(c.id)
+ const heat=Math.max(0,Math.min(100,s.heat+order.heat+(finding==='Blame'?10:0)+(prank==='Hit'?-10:prank==='Miss'?10:0)+(invoked?10:0)))
+ const terms={
+  order:repeated?0:count>=2?Math.floor(order.tp/2):order.tp,
+  fit:c.fit===orderId&&count<2&&!repeated?25:0,
+  prank:prank==='Hit'?30:0,
+  law:invoked?20:0,
+  brink:heat>=75&&heat<100?25:0,
+  streak:streak===3?40:0
+ }
+ const gain=Object.values(terms).reduce((a,b)=>a+b,0)
+ return {caseId:c.id,finding,orderId,key,target:responsible(c,finding),instruction:orderId==='Gold'?c.goldPreviews[finding]:orderId==='Warning'?finding==='Acquit'?'Release the accused.':'Issue a warning.':responsible(c,finding)+' receives '+order.name.toLowerCase()+'.',
+  gag:orderId==='Gold'?c.gold:order.gag,reply:c.reactions[finding],heat,riot:heat===100,gain,terms,
+  next:{heat,tp:s.tp+gain,streak:streak%3,previous:key,counts:{...s.counts,[key]:count+1}} satisfies ScoreState}
+}
+export type Verdict=ReturnType<typeof preview>

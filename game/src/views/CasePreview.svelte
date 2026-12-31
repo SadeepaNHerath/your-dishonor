@@ -1,8 +1,8 @@
 <script lang="ts">
- import { monday } from '../content/monday'
+ import { week } from '../content/week'
  import { orders,responsible,type Finding,type OrderId } from '../domain/content'
  let {caseId='A11',finding='Guilty',order='Gold'}:{caseId?:string;finding?:Finding;order?:OrderId}=$props()
- let c=$derived(monday.find(c=>c.id===caseId)??monday[0])
+ let c=$derived(week.find(c=>c.id===caseId)??week[0])
  let o=$derived(orders.find(o=>o.id===order)!)
 </script>
 <article>
