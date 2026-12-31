@@ -53,12 +53,15 @@ test('the audit week reaches its own ending through all seven story hearings',as
  for(let day=1;day<=7;day++){
   for(let slot=0;slot<3;slot++){
    if(await page.getByRole('heading',{name:'Which complaint comes first?'}).count())await page.locator('.folder-list button').first().click()
-   if(await page.getByRole('button',{name:'Skip scene'}).count()){
+   const skipScene=page.getByRole('button',{name:'Skip scene'})
+   const question=page.getByRole('button',{name:'Question the witness'})
+   await expect.poll(async()=>await skipScene.count()+await question.count()).toBeGreaterThan(0)
+   if(await skipScene.count()){
     await expect(page.locator('.hearing-top')).toContainText('Story desk')
-    await page.getByRole('button',{name:'Skip scene'}).click()
+    await skipScene.click()
     if(titles[day-1])await expect(page.locator('.exhibit-sheet h1')).toHaveText(titles[day-1])
    }
-   await page.getByRole('button',{name:'Question the witness'}).click()
+   await question.click()
    await page.getByRole('button',{name:'Move on without a prank'}).click()
    await page.getByRole('button',{name:'Walk / warning'}).click()
    await page.getByRole('button',{name:'STAMP VERDICT'}).click()
@@ -118,11 +121,14 @@ test('the third week recalls the council and opens the ballot docket',async({pag
  for(let day=2;day<=7;day++){
   for(let slot=0;slot<3;slot++){
    if(await page.getByRole('heading',{name:'Which complaint comes first?'}).count())await page.locator('.folder-list button').first().click()
-   if(await page.getByRole('button',{name:'Skip scene'}).count()){
-    await page.getByRole('button',{name:'Skip scene'}).click()
+   const skipScene=page.getByRole('button',{name:'Skip scene'})
+   const question=page.getByRole('button',{name:'Question the witness'})
+   await expect.poll(async()=>await skipScene.count()+await question.count()).toBeGreaterThan(0)
+   if(await skipScene.count()){
+    await skipScene.click()
     await expect(page.locator('.exhibit-sheet h1')).toHaveText(titles[day-2])
    }
-   await page.getByRole('button',{name:'Question the witness'}).click()
+   await question.click()
    await page.getByRole('button',{name:'Move on without a prank'}).click()
    await page.getByRole('button',{name:'Walk / warning'}).click()
    await page.getByRole('button',{name:'STAMP VERDICT'}).click()

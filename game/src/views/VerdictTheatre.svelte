@@ -5,12 +5,11 @@
  import {editionName} from '../domain/catalog'
  import OrderArt from './OrderArt.svelte'
  import {characterFor} from '../domain/cast'
- import {week} from '../content/week'
  import ExhibitArt from './ExhibitArt.svelte'
  import StageEffects from './StageEffects.svelte'
  import type {Verdict} from '../domain/verdict'
- import type {OrderId} from '../domain/content'
- let {receipt,reduced=false}:{receipt:Verdict;reduced?:boolean}=$props()
+ import type {CourtCase,OrderId} from '../domain/content'
+ let {receipt,reduced=false,prop='person'}:{receipt:Verdict;reduced?:boolean;prop?:CourtCase['prop']}=$props()
  let take=$state(0)
  let expression=$state<'nervous'|'happy'|'shocked'>('nervous')
  $effect(()=>{
@@ -37,7 +36,7 @@
   Vowel:['The vowel leaves the sentence','The sentence limps back','The alphabet files an objection']
  }
  let lines=$derived(captions[receipt.orderId])
- let exhibit=$derived(week.find(c=>c.id===receipt.caseId)?.prop??'person')
+ let exhibit=$derived(prop)
  let kind=$derived(characterFor(receipt.target))
 </script>
 <div class={['theatre',receipt.orderId,{still:reduced}]} aria-label={'Cartoon performance for '+receipt.target+(receipt.sentence?.costume && receipt.sentence.costume!=='Court clothes'?' wearing a '+receipt.sentence.costume.toLowerCase(): '')}>

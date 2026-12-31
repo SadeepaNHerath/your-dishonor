@@ -11,11 +11,10 @@
  import PropWorkshop from './PropWorkshop.svelte'
  import type {CourtCase} from '../domain/content'
  import type {Verdict} from '../domain/verdict'
- import {week} from '../content/week'
  import {reactionRecording,verdictReply} from '../domain/reactions'
  let {receipt,reduced=false,courtCase,sequel=false}:{receipt:Verdict;reduced?:boolean;courtCase?:CourtCase;sequel?:boolean}=$props()
  let payoff=$derived(editionPayoff(receipt.orderId,receipt.sentence?.edition))
- let filedCase=$derived(courtCase??week.find(c=>c.id===receipt.caseId))
+ let filedCase=$derived(courtCase)
  let reply=$derived(filedCase?verdictReply(filedCase,receipt.finding,receipt.orderId,receipt.sentence?.edition):receipt.reply)
  let recording=$derived(!sequel&&filedCase?reactionRecording(filedCase,receipt.finding,receipt.orderId,receipt.sentence?.edition):undefined)
  let reveal:HTMLElement
@@ -42,7 +41,7 @@
 </script>
 <div class="performance" bind:this={reveal} tabindex="-1" role="region" aria-label={receipt.instruction}>
  <div class="seal" bind:this={seal}>Filed!</div>
- <VerdictTheatre {receipt} {reduced}/>
+ <VerdictTheatre {receipt} {reduced} prop={courtCase?.prop??'person'}/>
  <span class="speaker">Public record • {receipt.caseId}</span>
  <h1 class="dialogue" tabindex="-1" bind:this={heading}>{receipt.instruction}</h1>
  <p>{receipt.gag}</p>

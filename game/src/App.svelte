@@ -52,8 +52,8 @@
  function loadHearingDesk(){
   if((HearingPanel&&StageControls)||hearingLoading)return
   hearingLoading=true;hearingLoadError=false
-  void Promise.all([import('./views/HearingPanel.svelte'),import('./views/StageControls.svelte'),loadGameData()])
-   .then(([hearing,controls])=>{HearingPanel=hearing.default;StageControls=controls.default})
+  void Promise.all([import('./views/HearingPanel.svelte'),import('./views/StageControls.svelte')])
+   .then(([hearing,controls])=>{HearingPanel=hearing.default;StageControls=controls.default;void loadGameData().catch(()=>{})})
    .catch(()=>hearingLoadError=true)
    .finally(()=>hearingLoading=false)
  }
@@ -103,6 +103,7 @@
  let riot=$state<Riot|undefined>()
  let wig=$state<'clean'|'jelly'|undefined>()
  let finished=$state(false)
+ let docketError=$state(false)
  async function choose(id:string){const data=await loadGameData(),c=data.week.find(c=>c.id===id);if(!c)return;hearing=newHearing(c);screen='hearing'}
  function nextCase(){
   const receipt=record.receipts.find(r=>r.id===receiptId)
@@ -116,7 +117,10 @@
  function invokeLaw(v:boolean){lawBook={...lawBook,invoked:v}}
  async function advanceCase(){
   playSound('paper')
-  const data=await loadGameData(),next=data.campaign.advance(campaign,hearing.caseId)
+  let data:GameModules
+  try{data=await loadGameData();docketError=false}
+  catch{docketError=true;return}
+  const next=data.campaign.advance(campaign,hearing.caseId)
   if(!next){finished=true;screen='ending';return}
   campaign=next
   hearing=newHearing(data.week.find(c=>c.id===next.offers[0])!)
@@ -237,7 +241,8 @@
    <div class="testimony" aria-live="polite"><span class="speaker">{opening[line][0]}</span><h1 class="dialogue" bind:this={heading} tabindex="-1">{opening[line][1]}</h1></div>
    <div class="controls"><button class="primary" onclick={next}>{line===opening.length-1?'Take your seat':'Continue'} <span>→</span></button><button class="quiet" onclick={()=>change('court')}>Skip opening</button></div>
   {:else if screen==='hearing'}
-   {#if HearingPanel && StageControls}
+   {#if docketError}<div role="alert"><p>The next docket could not load. Your filed ruling is saved.</p><button class="quiet" onclick={()=>{docketError=false;void advanceCase()}}>Retry the next docket</button></div>
+   {:else if HearingPanel && StageControls}
     {#if hearing.phase!=='verdict' && !record.receipts.some(r=>r.id===receiptId)}<StageControls prop={current.prop} phase={hearing.phase} take={stageTake} onplay={()=>stageTake++}/>{/if}
     {#key receiptId}<HearingPanel {fast} guide={guide && campaign.run===1 && campaign.day===1 && campaign.slot===0} onguideclose={()=>guide=false} courtCase={current} bind:hearing bind:record {reduced} {receiptId} day={campaign.day} law={lawIndex===undefined?undefined:laws[lawIndex][0]} onlaw={invokeLaw} oncontinue={nextCase}/>{/key}
    {:else if hearingLoadError}<div role="alert"><p>The hearing desk could not open. Your court record is saved.</p><button class="quiet" onclick={loadHearingDesk}>Try again</button></div>

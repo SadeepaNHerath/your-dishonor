@@ -31,14 +31,24 @@ try{
   await page.goto(host,{waitUntil:'load'})
   await page.getByRole('button',{name:'Straight to the sandwich'}).waitFor()
   await page.waitForTimeout(300)
-  runs.push(await page.evaluate(()=>({
+  const opening=await page.evaluate(()=>({
    lcp:Math.round(window.__mobileLcp??0),
    initialEncodedBytes:Math.round(performance.getEntriesByType('resource').filter(resource=>resource.name.includes('/assets/')&&/\.(js|css)(\?|$)/.test(resource.name)).reduce((total,resource)=>total+resource.encodedBodySize,0))
-  })))
+  }))
+  const start=Date.now()
+  await page.getByRole('button',{name:'Straight to the sandwich'}).click()
+  await page.getByRole('button',{name:'Question the witness'}).waitFor()
+  const startedHearingMs=Date.now()-start
+  const hearingEncodedBytes=await page.evaluate(()=>Math.round(performance.getEntriesByType('resource').filter(resource=>resource.name.includes('/assets/')&&/\.(js|css)(\?|$)/.test(resource.name)).reduce((total,resource)=>total+resource.encodedBodySize,0)))
+  await page.waitForFunction(()=>performance.getEntriesByType('resource').some(resource=>/week-[^/]*\.js/.test(resource.name)))
+  const readyEncodedBytes=await page.evaluate(()=>Math.round(performance.getEntriesByType('resource').filter(resource=>resource.name.includes('/assets/')&&/\.(js|css)(\?|$)/.test(resource.name)).reduce((total,resource)=>total+resource.encodedBodySize,0)))
+  runs.push({...opening,startedHearingMs,hearingEncodedBytes:hearingEncodedBytes-opening.initialEncodedBytes,gameDataEncodedBytes:readyEncodedBytes-hearingEncodedBytes,totalAfterStartEncodedBytes:readyEncodedBytes-opening.initialEncodedBytes})
   await context.close()
  }
  const sorted=runs.map(run=>run.lcp).sort((a,b)=>a-b)
- console.log(JSON.stringify({viewport:'390x844',latencyMs:150,downloadKbps:200,runs,medianLcpMs:sorted[1],medianInitialEncodedBytes:runs.map(run=>run.initialEncodedBytes).sort((a,b)=>a-b)[1]},null,2))
+ const startTimes=runs.map(run=>run.startedHearingMs).sort((a,b)=>a-b)
+ const hearingSizes=runs.map(run=>run.hearingEncodedBytes).sort((a,b)=>a-b)
+ console.log(JSON.stringify({viewport:'390x844',latencyMs:150,downloadKbps:200,runs,medianLcpMs:sorted[1],medianInitialEncodedBytes:runs.map(run=>run.initialEncodedBytes).sort((a,b)=>a-b)[1],medianStartedHearingMs:startTimes[1],medianHearingTransferBytes:hearingSizes[1],medianGameDataTransferBytes:runs.map(run=>run.gameDataEncodedBytes).sort((a,b)=>a-b)[1]},null,2))
 }finally{
  await browser?.close()
  server?.kill('SIGTERM')
