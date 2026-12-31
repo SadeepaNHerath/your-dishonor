@@ -2,7 +2,7 @@
 
 ## Editorial score
 
-**9.0 / 10**, provisional. This is a design judgment from automated player-style sessions and code review. It is not a survey result. A 9.9 score has no independent evidence yet.
+**9.4 / 10**, provisional editorial rating. This reflects the authored three-week campaign, 50 order variants, responsive first hearing, and the latest production play check. It is not an independent player rating. A 9.9 score has no independent evidence yet.
 
 ## Four review lenses
 
@@ -30,7 +30,7 @@ Three cold Chromium runs with 150 ms latency and 200 KB/s download measured LCP 
 
 The civic council, campaign simulator, feedback form and audit week address several items above. A full second-week browser playthrough now reaches a distinct audit ending. Testing also found and fixed a story scene resetting when the hearing changed.
 
-My provisional editorial estimate is **9.2 / 10**. This is a subjective review, not a measured player rating. The target of 9.9 still needs independent evidence.
+The current provisional editorial estimate is **9.4 / 10**. The first hearing now reaches its first question faster on the same emulated mobile profile (2.4 s median, down from 3.4 s), and axe checks cover the title, settings, guided hearing, extreme verdict preview and filed performance. The target of 9.9 still needs independent play feedback and assistive-technology sessions.
 
 | Area | Remaining work |
 | --- | --- |

@@ -35,3 +35,17 @@ test('first hearing guide and verdict support keyboard focus and accessibility c
  await page.getByRole('button',{name:'Back to court'}).click()
  await expect(page.getByRole('complementary',{name:'First hearing guide'})).toContainText('Step 3 of 3')
 })
+
+test('extreme verdict preview and filed performance meet automated accessibility checks',async({page})=>{
+ await page.goto('/')
+ await page.getByRole('button',{name:'Straight to the sandwich'}).click()
+ await page.getByRole('button',{name:'Question the witness'}).click()
+ await page.getByRole('button',{name:'Move on without a prank'}).click()
+ await page.getByRole('button',{name:'All 10 orders'}).click()
+ await page.getByRole('button',{name:/999 years on hold/}).click()
+ const scan=async()=>new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']).analyze()
+ expect((await scan()).violations.map(v=>({id:v.id,targets:v.nodes.map(n=>n.target)}))).toEqual([])
+ await page.getByRole('button',{name:'STAMP VERDICT'}).click()
+ await expect(page.getByRole('heading',{name:/receives 999 years on hold/})).toBeVisible()
+ expect((await scan()).violations.map(v=>({id:v.id,targets:v.nodes.map(n=>n.target)}))).toEqual([])
+})
