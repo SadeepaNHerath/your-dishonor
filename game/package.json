@@ -12,6 +12,7 @@
     "check:voices": "node scripts/export-voices.mjs --check",
     "test:smoke": "node scripts/check-build.mjs",
     "test": "vitest run",
+    "simulate": "node scripts/simulate-campaigns.mjs",
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build",
     "test:browser": "playwright test"

@@ -12,7 +12,7 @@ test('Monday golden path matches the approved balance model',()=>{
  const riot=preview(b.next,monday[2],'Guilty','Hold','Hit')
  expect([riot.next.tp,riot.heat,riot.riot]).toEqual([345,100,true])
 })
-test('repeated orders lose base and fit, third use halves base',()=>{
+test('repeated orders lose base and cannot earn the same case fit twice',()=>{
  const a=preview(initialScore(),monday[0],'Guilty','Hold','Hit')
  const b=preview(a.next,monday[1],'Guilty','Hold','Skip')
  expect(b.terms.order).toBe(0);expect(b.terms.fit).toBe(0)
@@ -28,4 +28,13 @@ test('all 30 finding-order previews have bounded heat and a target without mutat
   expect(v.instruction).toBeTruthy();expect(v.target).toBeTruthy()
  }
  expect(s).toEqual(initialScore())
+})
+
+test('a fitting order earns its case bonus even when the order was used elsewhere',()=>{
+ const c=monday[0]
+ const prior={...initialScore(),previous:c.fit,counts:{[c.fit]:3}}
+ const v=preview(prior,c,'Guilty',c.fit,'Skip')
+ expect(v.terms.order).toBe(0)
+ expect(v.terms.fit).toBe(25)
+ expect(preview(v.next,c,'Guilty',c.fit,'Skip').terms.fit).toBe(0)
 })
