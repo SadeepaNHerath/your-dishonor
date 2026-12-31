@@ -1,5 +1,6 @@
 <script lang="ts">
  import {tick,untrack} from 'svelte'
+ import VerdictTray from './VerdictTray.svelte'
  import {pranks,type CourtCase} from '../domain/content'
  import {hear,newHearing,type HearingAction} from '../domain/hearing'
  let {courtCase}:{courtCase:CourtCase}=$props()
@@ -27,7 +28,7 @@
   <p class="prank-result">{hearing.prank==='Hit'?'Prank landed · +30 TP at sentencing':'Prank missed · +10 gallery heat at sentencing'}</p>
   <button class="primary" onclick={()=>act({type:'next'})}>Prepare a verdict <span>→</span></button>
  {:else}
-  <h1 class="dialogue" tabindex="-1" bind:this={focus}>The court has heard enough.</h1><p>The verdict tray is being prepared.</p>
+  <VerdictTray {courtCase} prank={hearing.prank}/>
  {/if}
 </div>
 <style>
