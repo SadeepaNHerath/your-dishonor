@@ -15,9 +15,10 @@
  let reply=$derived(courtCase?verdictReply(courtCase,receipt.finding,receipt.orderId):receipt.reply)
  let recording=$derived(courtCase?reactionRecording(courtCase,receipt.finding,receipt.orderId):undefined)
  let reveal:HTMLElement
+ let heading:HTMLElement
  let seal:HTMLElement
  onMount(()=>{
-  reveal.focus({preventScroll:true})
+  heading.focus({preventScroll:true})
   reveal.scrollIntoView({block:'start',behavior:'instant'})
   playSound('stamp')
   const voice=setTimeout(()=>{if(recording)speakLine(recording)},800)
@@ -32,7 +33,7 @@
  <div class="seal" bind:this={seal}>Filed!</div>
  <VerdictTheatre {receipt} {reduced}/>
  <span class="speaker">Public record • {receipt.caseId}</span>
- <h1 class="dialogue">{receipt.instruction}</h1>
+ <h1 class="dialogue" tabindex="-1" bind:this={heading}>{receipt.instruction}</h1>
  <p>{receipt.gag}</p>
  <blockquote>{reply}</blockquote>
  {#if sentenceTerms(receipt.sentence).reply}<blockquote>{sentenceTerms(receipt.sentence).reply}</blockquote>{/if}
