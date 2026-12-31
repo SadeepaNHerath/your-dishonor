@@ -10,3 +10,8 @@ test('each side hearing has a distinct authored exchange',()=>{
   expect(c.press.length).toBeGreaterThan(8)
  }
 })
+test('every case has three distinct authored finding reactions',()=>{
+ const reactions=week.flatMap(c=>Object.values(c.reactions))
+ expect(reactions).toHaveLength(189)
+ expect(new Set(reactions).size).toBe(189)
+})

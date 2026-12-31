@@ -1,0 +1,422 @@
+{
+  "A12": {
+    "reactions": {
+      "Guilty": "The door makes one final, triumphant revolution.",
+      "Acquit": "The building asks for a forwarding address.",
+      "Blame": "The porters get a lesson in revolving shifts."
+    }
+  },
+  "A13": {
+    "reactions": {
+      "Guilty": "A right shoe bows to its missing partner.",
+      "Acquit": "The cobbler checks the court’s left pocket.",
+      "Blame": "The shop sign spins to LEFT DEPARTMENT."
+    }
+  },
+  "A14": {
+    "reactions": {
+      "Guilty": "A zebra crossing requests a longer sentence.",
+      "Acquit": "The road quietly returns to its original position.",
+      "Blame": "The council paints a line under its complaint."
+    }
+  },
+  "B12": {
+    "reactions": {
+      "Guilty": "The tap performs an encore in slippers.",
+      "Acquit": "The ceiling issues a written apology.",
+      "Blame": "The neighbour hears a knock from downstairs."
+    }
+  },
+  "B13": {
+    "reactions": {
+      "Guilty": "The bouquet throws itself back into the gallery.",
+      "Acquit": "The best man catches a single legal rose.",
+      "Blame": "The florist sends a bill for emotional gardening."
+    }
+  },
+  "B14": {
+    "reactions": {
+      "Guilty": "The bus stop parks beside the witness stand.",
+      "Acquit": "The bus arrives. Nobody is at the stop.",
+      "Blame": "The passenger receives a map of the bus stop’s feelings."
+    }
+  },
+  "A21": {
+    "reactions": {
+      "Guilty": "The pier puts down its suitcase.",
+      "Acquit": "The sea files a change of address.",
+      "Blame": "The harbour master has to explain LAND again."
+    }
+  },
+  "A22": {
+    "reactions": {
+      "Guilty": "The rope lets everyone arrive first.",
+      "Acquit": "The queue takes a number for the court.",
+      "Blame": "The dispenser gives the queue a new back."
+    }
+  },
+  "A23": {
+    "reactions": {
+      "Guilty": "The foghorn sings the verdict in B flat.",
+      "Acquit": "The harbour requests a quieter key.",
+      "Blame": "The harbour master gets a very low note."
+    }
+  },
+  "A24": {
+    "reactions": {
+      "Guilty": "The fish asks to see the menu.",
+      "Acquit": "A little fish offers the court a window seat.",
+      "Blame": "The fish send the inspector a fare in scales."
+    }
+  },
+  "B21": {
+    "reactions": {
+      "Guilty": "The conductor punches a ticket for yesterday.",
+      "Acquit": "The boat arrives on time for an entirely different day.",
+      "Blame": "The ticket office charges the calendar for overtime."
+    }
+  },
+  "B22": {
+    "reactions": {
+      "Guilty": "The gull folds its paper cone into a lawyer’s hat.",
+      "Acquit": "The gull salutes the sandwich with a chip.",
+      "Blame": "The sailor receives a lifetime supply of plain chips."
+    }
+  },
+  "B23": {
+    "reactions": {
+      "Guilty": "The tugboat honks a very sincere compliment.",
+      "Acquit": "The yacht blushes all the way to its waterline.",
+      "Blame": "The signal book asks the filer to spell NICE again."
+    }
+  },
+  "B24": {
+    "reactions": {
+      "Guilty": "The bicycle rings both bells for one passenger.",
+      "Acquit": "Both wheels insist on a window seat.",
+      "Blame": "The ticket machine presents a bill for its third wheel."
+    }
+  },
+  "A31": {
+    "reactions": {
+      "Guilty": "The umbrellas open in the judge’s direction.",
+      "Acquit": "The mirrors close for a very small holiday.",
+      "Blame": "The hotel gets twelve invoices for one umbrella."
+    }
+  },
+  "A32": {
+    "reactions": {
+      "Guilty": "The rain requests a private audience.",
+      "Acquit": "The yacht leaks a perfectly public puddle.",
+      "Blame": "The yacht club buys a larger bucket."
+    }
+  },
+  "A33": {
+    "reactions": {
+      "Guilty": "The hole sends the ball a postcard.",
+      "Acquit": "The seventeenth hole offers the court a seat.",
+      "Blame": "The club’s scorecard now reads eighteen complaints."
+    }
+  },
+  "A34": {
+    "reactions": {
+      "Guilty": "The decimal point returns with a very large tip.",
+      "Acquit": "The bank puts the court’s money after the dot.",
+      "Blame": "The waiter receives a bill for moving the furniture."
+    }
+  },
+  "B31": {
+    "reactions": {
+      "Guilty": "The suit takes a bow without its owner.",
+      "Acquit": "The hanger accepts the speech prize.",
+      "Blame": "The tailor asks the filer to collect the empty applause."
+    }
+  },
+  "B32": {
+    "reactions": {
+      "Guilty": "The silence whispers its cancellation policy.",
+      "Acquit": "A complimentary thought asks for a receipt.",
+      "Blame": "The package desk sends the filer a noisy envelope."
+    }
+  },
+  "B33": {
+    "reactions": {
+      "Guilty": "The hedge shades its own sunset.",
+      "Acquit": "The sun requests an unobstructed view of the court.",
+      "Blame": "The gardener receives a bill for the entire horizon."
+    }
+  },
+  "B34": {
+    "reactions": {
+      "Guilty": "The piano plays one wet invoice.",
+      "Acquit": "The storm asks for a writing credit.",
+      "Blame": "The club pays the filer in a photograph of money."
+    }
+  },
+  "A41": {
+    "reactions": {
+      "Guilty": "The last page reads THE END of the trial.",
+      "Acquit": "A middle chapter volunteers to be continued.",
+      "Blame": "The librarian files the complaint under unfinished business."
+    }
+  },
+  "A42": {
+    "reactions": {
+      "Guilty": "The silver spoons request matching place cards.",
+      "Acquit": "A guest spoon points at the court’s empty plate.",
+      "Blame": "The host gets a bill for fourteen tiny forks."
+    }
+  },
+  "A43": {
+    "reactions": {
+      "Guilty": "The flour bag signs the ruling in pastry.",
+      "Acquit": "The recipe asks for a fresh sheet of paper.",
+      "Blame": "The family receives an invoice for one pinch of evidence."
+    }
+  },
+  "A44": {
+    "reactions": {
+      "Guilty": "The spotlight moves to the back row for a bow.",
+      "Acquit": "The court’s shadow gets the starring role.",
+      "Blame": "The audience asks the writer for a second act."
+    }
+  },
+  "B41": {
+    "reactions": {
+      "Guilty": "The cards agree to disagree in identical handwriting.",
+      "Acquit": "Both envelopes wish the court a happy birthday.",
+      "Blame": "Dad’s joke gets another birthday of its own."
+    }
+  },
+  "B42": {
+    "reactions": {
+      "Guilty": "The clock awards the court one biscuit minute.",
+      "Acquit": "The biscuit drawer opens for the judge.",
+      "Blame": "The sister receives a bill for extra drawer hinges."
+    }
+  },
+  "B43": {
+    "reactions": {
+      "Guilty": "The portrait adds a very small frame for Dad.",
+      "Acquit": "An empty chair poses for the court.",
+      "Blame": "The photographer invoices the filer for a second childhood."
+    }
+  },
+  "B44": {
+    "reactions": {
+      "Guilty": "The chat sends the court thirty typing bubbles.",
+      "Acquit": "The mute button sends a quiet thumbs-up.",
+      "Blame": "The family gets a notification about the notification."
+    }
+  },
+  "A51": {
+    "reactions": {
+      "Guilty": "The original copy demands to see the original.",
+      "Acquit": "The sample stamp politely duplicates itself.",
+      "Blame": "The archivist gets a rent cheque from the copy."
+    }
+  },
+  "A52": {
+    "reactions": {
+      "Guilty": "The pen signs a very legible objection.",
+      "Acquit": "The signature appoints the court its witness.",
+      "Blame": "The filer’s pen declines to work without its owner."
+    }
+  },
+  "A53": {
+    "reactions": {
+      "Guilty": "The fake frame requests an authentic apology.",
+      "Acquit": "The museum hangs a portrait of the empty hook.",
+      "Blame": "The museum shop charges extra for a genuine complaint."
+    }
+  },
+  "A54": {
+    "reactions": {
+      "Guilty": "The haircut asks for custody of the other half.",
+      "Acquit": "A comb offers the court a centre parting.",
+      "Blame": "The barber gets an invoice for half a haircut."
+    }
+  },
+  "B51": {
+    "reactions": {
+      "Guilty": "The clones demand two candles and one cake.",
+      "Acquit": "The cake appoints the court birthday monitor.",
+      "Blame": "The printer delivers a duplicate birthday bill."
+    }
+  },
+  "B52": {
+    "reactions": {
+      "Guilty": "The parrot announces the verdict in the singer’s voice.",
+      "Acquit": "The encore asks for one more encore.",
+      "Blame": "The teacher gets a very accurate imitation of the invoice."
+    }
+  },
+  "B53": {
+    "reactions": {
+      "Guilty": "The copier prints a black bar over the ruling.",
+      "Acquit": "A secret asks the court to turn the page.",
+      "Blame": "The filer receives a copy of this complaint."
+    }
+  },
+  "B54": {
+    "reactions": {
+      "Guilty": "The applause track requests a curtain call.",
+      "Acquit": "A lone clap echoes from the empty bench.",
+      "Blame": "The theatre sends the filer a standing invoice."
+    }
+  },
+  "A61": {
+    "reactions": {
+      "Guilty": "The missing letter asks for a solo.",
+      "Acquit": "The choir sings the verdict in solfege.",
+      "Blame": "The word dealer gets a bill with no last letter."
+    }
+  },
+  "A62": {
+    "reactions": {
+      "Guilty": "The invisible painting requests a better light.",
+      "Acquit": "The hook gets its own exhibition label.",
+      "Blame": "The gallery receives a very visible invoice."
+    }
+  },
+  "A63": {
+    "reactions": {
+      "Guilty": "The alarm rings at a legally approved hour.",
+      "Acquit": "The clock gives the court five more minutes.",
+      "Blame": "The town gets a wake-up call from its own complaint."
+    }
+  },
+  "A64": {
+    "reactions": {
+      "Guilty": "The yacht introduces itself to the court.",
+      "Acquit": "The nameplate asks for a smaller boat.",
+      "Blame": "The broker receives an offer for the word SOLD."
+    }
+  },
+  "B61": {
+    "reactions": {
+      "Guilty": "The paddle raises a tiny hand in objection.",
+      "Acquit": "The auctioneer’s hand asks the court for a receipt.",
+      "Blame": "The auction house gets charged for its own enthusiasm."
+    }
+  },
+  "B62": {
+    "reactions": {
+      "Guilty": "Yesterday’s news reports today’s verdict.",
+      "Acquit": "Tomorrow sends the court an overdue correction.",
+      "Blame": "The fortune teller predicts an enormous refund."
+    }
+  },
+  "B63": {
+    "reactions": {
+      "Guilty": "The price tags put a value on the verdict.",
+      "Acquit": "The empty box appoints the court its treasure.",
+      "Blame": "The seller receives a bill marked PRICELESS."
+    }
+  },
+  "B64": {
+    "reactions": {
+      "Guilty": "The rope gives the judge a very exclusive nod.",
+      "Acquit": "The court gets a velvet rope around its inbox.",
+      "Blame": "The filer’s belt receives a complimentary membership."
+    }
+  },
+  "A71": {
+    "reactions": {
+      "Guilty": "The jury box asks to be delivered to court.",
+      "Acquit": "The empty seats hold a very quiet vote.",
+      "Blame": "The sender receives twelve forwarding addresses."
+    }
+  },
+  "A72": {
+    "reactions": {
+      "Guilty": "The robe produces a spoon for the record.",
+      "Acquit": "The court’s pockets request a lunch break.",
+      "Blame": "The judge’s tailor gets fourteen spoon invoices."
+    }
+  },
+  "A73": {
+    "reactions": {
+      "Guilty": "The biscuit tin opens with a civic flourish.",
+      "Acquit": "The court receives the ceremonial crumbs.",
+      "Blame": "The city clerk gets a spare key to the complaint."
+    }
+  },
+  "A74": {
+    "reactions": {
+      "Guilty": "Tomorrow’s paper prints a correction before the story.",
+      "Acquit": "The headline gives the court an early edition.",
+      "Blame": "The editor receives a bill dated tomorrow."
+    }
+  },
+  "B71": {
+    "reactions": {
+      "Guilty": "The chair squeaks once in agreement.",
+      "Acquit": "The court’s bench makes a small innocent creak.",
+      "Blame": "The carpenter gets an invoice for guilty upholstery."
+    }
+  },
+  "B72": {
+    "reactions": {
+      "Guilty": "The gallery whispers the Wi-Fi password in unison.",
+      "Acquit": "The router grants the court a temporary connection.",
+      "Blame": "The filer gets a very long password reset form."
+    }
+  },
+  "B73": {
+    "reactions": {
+      "Guilty": "The gavel plays a perfectly legal rest.",
+      "Acquit": "Bea gives the court a clean downbeat.",
+      "Blame": "The music office receives a bill in three-four time."
+    }
+  },
+  "B74": {
+    "reactions": {
+      "Guilty": "The bank statement requests a hearing of its own.",
+      "Acquit": "The court’s savings earn one legal penny.",
+      "Blame": "The bank sends the filer a note about compound objections."
+    }
+  },
+  "C2": {
+    "reactions": {
+      "Guilty": "The conductor punches a ticket for the missing hour.",
+      "Acquit": "The commuters ask the ferry for a statement.",
+      "Blame": "Kit’s moustache demands crew wages."
+    }
+  },
+  "C3": {
+    "reactions": {
+      "Guilty": "Quill’s cuff drips into the court’s inkpot.",
+      "Acquit": "The broker asks for a private umbrella.",
+      "Blame": "The rain sends the yacht club an invoice."
+    }
+  },
+  "C4": {
+    "reactions": {
+      "Guilty": "Nell labels the breakfast tin EVIDENCE.",
+      "Acquit": "Nell sets the tin beside Min’s notebook.",
+      "Blame": "The city receives a bill for six wet breakfasts."
+    }
+  },
+  "C5": {
+    "reactions": {
+      "Guilty": "The carbon sheet makes one more copy.",
+      "Acquit": "Kit pockets a place card. “Still room for two.”",
+      "Blame": "Quill’s glove tries to sign the complaint."
+    }
+  },
+  "C6": {
+    "reactions": {
+      "Guilty": "The auction paddle drops without a bid.",
+      "Acquit": "Min lays the wage ledger on the empty chair.",
+      "Blame": "The auctioneer receives an invoice for the chair."
+    }
+  },
+  "C7": {
+    "reactions": {
+      "Guilty": "Your double steps into the model theatre. “I object to the likeness.”",
+      "Acquit": "The courthouse puts up a sign. “The building has left.”",
+      "Blame": "Kit unfolds a street map. “Keep your suburbs inside the ride.”"
+    }
+  }
+}

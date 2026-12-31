@@ -1,5 +1,6 @@
 import {validateCases} from '../domain/content'
 import {monday} from './monday'
+import reactions from './reactions.json'
 const drafts=validateCases([...monday,...[
  {
   "id": "A12",
@@ -1871,4 +1872,4 @@ const drafts=validateCases([...monday,...[
 
 const scripts=import.meta.glob<Record<string,Partial<import('../domain/content').CourtCase>>>('./days/*.json',{eager:true,import:'default'})
 const dialogue=Object.assign({},...Object.values(scripts))
-export const week=validateCases(drafts.map(c=>({...c,...dialogue[c.id]})))
+export const week=validateCases(drafts.map(c=>({...c,...dialogue[c.id],...reactions[c.id as keyof typeof reactions]})))
