@@ -1,10 +1,14 @@
 <script lang="ts">
  import type {Verdict} from '../domain/verdict'
  import {shareText} from '../domain/share'
+ import {canExportClip,makeVerdictClip} from '../platform/clip'
  let {verdicts}:{verdicts:readonly Verdict[]}=$props()
  let index=$state(0)
  let spoilers=$state(false)
  let message=$state('')
+ let recording=$state(false)
+ let clipAvailable=$state(false)
+ $effect(()=>{clipAvailable=canExportClip()})
  let content=$derived(shareText(verdicts[index],spoilers))
  function download(){
   const canvas=document.createElement('canvas');canvas.width=1200;canvas.height=630
@@ -31,6 +35,17 @@
    const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='your-dishonor-card.png';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);message='Card prepared.'
   },'image/png')
  }
+ async function clipDownload(){
+  if(recording)return
+  recording=true;message='Recording a short silent clip…'
+  try{
+   const {blob,extension}=await makeVerdictClip(verdicts[index],spoilers)
+   const url=URL.createObjectURL(blob)
+   const a=document.createElement('a');a.href=url;a.download='your-dishonor-verdict.'+extension;a.click()
+   setTimeout(()=>URL.revokeObjectURL(url),1000);message='Clip prepared.'
+  }catch{message='Clip export failed. You can still save a card or text.'}
+  finally{recording=false}
+ }
  function textDownload(){
   const url=URL.createObjectURL(new Blob([content],{type:'text/plain'}))
   const a=document.createElement('a');a.href=url;a.download='your-dishonor-card.txt';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)
@@ -43,6 +58,7 @@
  <pre>{content}</pre>
  <button class="secondary" onclick={download}>Save PNG</button>
  <button class="quiet" onclick={textDownload}>Save text</button>
+ {#if clipAvailable}<button class="secondary" disabled={recording} onclick={clipDownload}>{recording?'Recording…':'Save silent clip'}</button>{/if}
  <p role="status">{message}</p>
 </details>
 <style>
