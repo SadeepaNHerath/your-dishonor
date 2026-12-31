@@ -1,8 +1,8 @@
 <script lang="ts">
  import GalleryCrowd from './GalleryCrowd.svelte'
- import {galleryMood} from '../domain/gallery'
- import type {Finding} from '../domain/content'
- let {heat,finding,riot}:{heat:number;finding:Finding;riot:boolean}=$props()
+ import {galleryMood,galleryGesture} from '../domain/gallery'
+ import type {Finding,OrderId} from '../domain/content'
+ let {heat,finding,riot,order}:{heat:number;finding:Finding;riot:boolean;order:OrderId}=$props()
  let mood=$derived(galleryMood(heat,finding,riot))
  const captions={
   riot:'The whole row is ready to stand.',
@@ -12,7 +12,7 @@
  }
 </script>
 <div class="forecast">
- <div class="picture" aria-hidden="true">{#key mood}<GalleryCrowd {mood} beat={heat}/>{/key}</div>
+ <div class="picture" aria-hidden="true">{#key mood+order}<GalleryCrowd {mood} gesture={galleryGesture(order)} beat={heat}/>{/key}</div>
  <div class="reading">
   <b>Gallery forecast</b>
   <p>{captions[mood]}</p>

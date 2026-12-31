@@ -1,0 +1,32 @@
+import {test,expect} from '@playwright/test'
+
+test('the witness and exhibit perform repeatable gags during a hearing',async({page})=>{
+ await page.emulateMedia({reducedMotion:'reduce'})
+ await page.goto('/')
+ await page.getByRole('button',{name:'Straight to the sandwich'}).click()
+ const gag=page.locator('.stage-business p')
+ await expect(gag).toContainText('top slice slides off')
+ await page.getByRole('button',{name:'Nudge the sandwich'}).click()
+ await expect(gag).toContainText('pickle rolls')
+ await expect(page.locator('.court .business')).toBeVisible()
+ await expect(page.locator('.court .business .object')).toHaveCSS('animation-name','none')
+ await page.getByRole('button',{name:'Nudge the sandwich'}).click()
+ await expect(gag).toContainText('flips over')
+ await page.getByRole('button',{name:'Question the witness'}).click()
+ await expect(gag).toContainText('pickle rolls')
+ await page.getByRole('button',{name:'Move on without a prank'}).click()
+ await expect(page.locator('.stage-business')).toHaveCount(0)
+})
+
+test('gallery props follow the proposed order on a narrow screen',async({page})=>{
+ await page.setViewportSize({width:390,height:844})
+ await page.goto('/')
+ for(const name of ['Straight to the sandwich','Question the witness','Move on without a prank'])
+  await page.getByRole('button',{name,exact:false}).click()
+ const crowd=page.locator('.forecast .crowd')
+ await expect(crowd).toHaveAttribute('data-gesture','coupon')
+ await page.getByRole('button',{name:'999 years on hold'}).click()
+ await expect(crowd).toHaveAttribute('data-gesture','phone')
+ await page.getByRole('button',{name:'All 10 orders'}).click()
+ await expect(page.getByRole('button',{name:/next Monday/i})).toBeVisible()
+})

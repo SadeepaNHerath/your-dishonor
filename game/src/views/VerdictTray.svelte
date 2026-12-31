@@ -18,7 +18,7 @@
  <fieldset><legend>Choose the order</legend><div class="order-options">{#each available as o}<button class={{selected:order===o.id}} aria-pressed={order===o.id} onclick={()=>order=o.id}>{o.id==='Gold'?courtCase.gold:o.name}{#if o.id===courtCase.fit}<small>★ Fits the exhibit</small>{/if}</button>{/each}</div></fieldset>
  {#if !all}<button class="quiet" onclick={()=>all=true}>All 10 orders</button>{/if}
  {#if law}<button aria-pressed={invoke} onclick={oninvoke}>{invoke?'Law invoked':'Invoke law'} · {law}</button>{#if invoke}<p class="law-reply">{laws.find(l=>l[0]===law)?.[2]}</p>{/if}{/if}
- <div class="receipt" aria-live="polite"><span>Proposed ruling • Still editable</span><h2>{projection.instruction}</h2><p>{projection.gag}</p><div class="numbers"><b>+{projection.gain} trolling points</b><b>Heat {score.heat} → {projection.heat}</b></div><GalleryForecast heat={projection.heat} {finding} riot={projection.riot}/>
+ <div class="receipt" aria-live="polite"><span>Proposed ruling • Still editable</span><h2>{projection.instruction}</h2><p>{projection.gag}</p><div class="numbers"><b>+{projection.gain} trolling points</b><b>Heat {score.heat} → {projection.heat}</b></div><GalleryForecast heat={projection.heat} {finding} {order} riot={projection.riot}/>
  <p class="terms">{Object.entries(projection.terms).filter(([,n])=>n>0).map(([k,n])=>k+' +'+n).join(' · ')||'No points'}</p>
  {#if projection.riot}<p class="warning">The gallery will riot at 100 heat.</p>{:else if projection.heat>=70}<p>Bea is counting in. The gallery is getting restless.</p>{/if}
  </div>

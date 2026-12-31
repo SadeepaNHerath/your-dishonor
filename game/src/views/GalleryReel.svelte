@@ -50,7 +50,7 @@
    {/if}
    <div class="screen">
     <div class="marquee"><span>Gallery camera</span><div class="order-art"><OrderArt order={frame.order}/></div></div>
-    {#key selected+'/'+index+'/'+take}<GalleryCrowd mood={frame.mood} beat={index} still={reduced}/>{/key}
+    {#key selected+'/'+index+'/'+take}<GalleryCrowd mood={frame.mood} gesture={frame.gesture} beat={index} still={reduced}/>{/key}
     <div class="caption" aria-live={playing?'off':'polite'}>
      <small>{frame.caseId} · {frame.order} order</small>
      <p>{frame.first}</p><p>{frame.second}</p>

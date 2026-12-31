@@ -1,10 +1,11 @@
 <script lang="ts">
- import type {galleryBeat} from '../domain/gallery'
- let {mood,beat=0,still=false}:{mood:ReturnType<typeof galleryBeat>['mood'];beat?:number;still?:boolean}=$props()
+ import type {galleryBeat,GalleryGesture} from '../domain/gallery'
+ import GalleryToken from './GalleryToken.svelte'
+ let {mood,gesture='hat',beat=0,still=false}:{mood:ReturnType<typeof galleryBeat>['mood'];gesture?:GalleryGesture;beat?:number;still?:boolean}=$props()
  const coats=['#846ca2','#b47757','#668e89','#b28c4e']
  const skin=['#efb38b','#9f674c','#f1c19c','#cb8967']
 </script>
-<svg class={['crowd',mood,{still}]} viewBox="0 0 480 210" role="img" aria-label={'The gallery looks '+mood}>
+<svg data-gesture={gesture} class={['crowd',mood,{still}]} viewBox="0 0 480 210" role="img" aria-label={'The gallery looks '+mood}>
  <path d="M0 0h480v210H0Z" fill="#c7afd2"/>
  <path d="M0 28h480v8H0Zm0 43h480v5H0Z" fill="#a98bb6"/>
  <path d="M18 16h444v75H18Z" fill="none" stroke="#9677a5" stroke-width="3"/>
@@ -47,6 +48,9 @@
        <path d="M-37 139q-13-7-16-20l-4-12q-3-9 3-9 5 1 7 10l1-15q2-7 6-2l2 19 4 9" fill={skin[i]}/>
        <path d="M37 139q13-7 16-20l4-12q3-9-3-9-5 1-7 10l-1-15q-2-7-6-2l-2 19-4 9" fill={skin[i]}/>
       </g>
+      {#if i===0||i===2}
+       <g class="token" style={'--delay:'+i*75+'ms'}><GalleryToken {gesture} x={i===0?9:-48} y={113} size={43}/></g>
+      {/if}
      </g>
     </g>
    </g>
@@ -61,6 +65,10 @@
  .riot .spectator,.rowdy .spectator{animation-name:cheer}
  .relief .spectator{animation-name:relief}
  .face{transform-origin:0 105px;animation:look .8s ease both;animation-delay:var(--delay)}
+ .token{transform-origin:0 145px;animation:present .85s ease both;animation-delay:var(--delay)}
+ .riot .token,.rowdy .token{animation-name:waveToken}
+ @keyframes present{0%{transform:translateY(12px) rotate(-9deg)}45%{transform:translateY(-6px) rotate(5deg)}100%{transform:none}}
+ @keyframes waveToken{0%,100%{transform:none}25%,65%{transform:translateY(-8px) rotate(10deg)}45%,85%{transform:rotate(-8deg)}}
  .hands{transform-origin:0 140px;transform:translateY(75px)}
  .riot .hands,.rowdy .hands{transform:none}
  .riot .hands,.rowdy .hands{animation:wave .8s ease both;animation-delay:var(--delay)}

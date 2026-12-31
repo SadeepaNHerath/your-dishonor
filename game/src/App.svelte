@@ -16,6 +16,7 @@
  import RiotPanel from './views/RiotPanel.svelte'
  import {newRiot,type Riot} from './domain/riot'
  import CourtStage from './views/CourtStage.svelte'
+ import StageControls from './views/StageControls.svelte'
  import HearingPanel from './views/HearingPanel.svelte'
  import ReturningWitness from './views/ReturningWitness.svelte'
  import {monday} from './content/monday'
@@ -60,6 +61,8 @@
  import {newRecord,type CourtRecord} from './domain/record'
  import {loadSave,writeSave,exportSave,importSave,type Save} from './platform/save'
  let hearing=$state<Hearing>(newHearing(monday[0]))
+ let stageTake=$state(0)
+ $effect(()=>{hearing.caseId;hearing.phase;stageTake=0})
  let lawIndex=$derived(eligible(lawBook,campaign.day,hearing.caseId))
  let record=$state<CourtRecord>(newRecord())
  let yesterday=$derived(dailyEdition(record,campaign.day-1))
@@ -140,7 +143,10 @@
 <div class={["game",{reduced,large}]}>
  <header><a href="#court" onclick={(e)=>{e.preventDefault();change('title')}}>Botherby Municipal Court <span>Est. by accident</span></a><button class="utility" bind:this={settingsButton} onclick={showSettings}>Settings</button></header>
  <main>
-  <div class="court-frame"><CourtStage title={screen==='title'} prop={screen==='title'||screen==='opening'||screen==='court'?'sandwich':current.prop} heat={record.score.heat} riot={screen==='riot'} witness={screen==='hearing'&&hearing.phase==='claim'?current.filer:current.accused} shot={screen==='hearing'?hearing.phase:'wide'} mood={record.receipts.some(r=>r.id===receiptId)?(record.receipts.find(r=>r.id===receiptId)?.finding==='Acquit'?'happy':'shocked'):'nervous'}/><div class="case-tab">The People v. Lunch</div></div>
+  <div class="court-frame"><CourtStage title={screen==='title'} prop={screen==='title'||screen==='opening'||screen==='court'?'sandwich':current.prop} heat={record.score.heat} riot={screen==='riot'} witness={screen==='hearing'&&hearing.phase==='claim'?current.filer:current.accused} shot={screen==='hearing'?hearing.phase:'wide'} take={stageTake} active={screen==='hearing' && hearing.phase!=='verdict' && !record.receipts.some(r=>r.id===receiptId)} mood={record.receipts.some(r=>r.id===receiptId)?(record.receipts.find(r=>r.id===receiptId)?.finding==='Acquit'?'happy':'shocked'):'nervous'}/><div class="case-tab">The People v. Lunch</div></div>
+  {#if screen==='hearing' && hearing.phase!=='verdict' && !record.receipts.some(r=>r.id===receiptId)}
+   <StageControls prop={current.prop} phase={hearing.phase} take={stageTake} onplay={()=>stageTake++}/>
+  {/if}
   <section class="desk">
   {#if screen==='hearing' && campaign.day>1 && record.receipts.length && !record.receipts.some(r=>r.id===receiptId)}<div class="locker-wrap">{#if wig}<p class="wig-tag">{wig==='clean'?'Bea saved the wig.':'Your replacement wig is made of jelly.'}</p>{/if}<Locker first={record.receipts[0]} trial={campaign.day===7}/>{#if yesterday}<Newspaper verdict={yesterday}/>{/if}</div>{/if}
   {#if screen==='hearing' && campaign.day>1 && campaign.slot===0 && !record.receipts.some(r=>r.id===receiptId)}<ReturningWitness {record} day={campaign.day}/>{/if}
