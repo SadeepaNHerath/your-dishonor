@@ -1,4 +1,4 @@
-import type {OrderId} from './content'
+import {orders,type OrderId} from './content'
 import type {CourtRecord} from './record'
 const requests:Record<OrderId,string>={
  Warning:'The door you ordered has started following me. Can you give it a warning?',
@@ -13,7 +13,9 @@ const requests:Record<OrderId,string>={
  Vowel:'I borrowed the missing vowel for a sandwich. Can I keep it through lunch?'
 }
 export function returningRequest(record:CourtRecord,day:number){
- const prior=[...record.receipts].reverse().find(r=>Number(r.id.split('/')[1])===day-1)
+ const candidates=record.receipts.filter(r=>Number(r.id.split('/')[1])===day-1)
+ const severity=(id:OrderId)=>orders.find(o=>o.id===id)?.heat??0
+ const prior=candidates.reduce<typeof candidates[number]|undefined>((best,r)=>!best||severity(r.orderId)>=severity(best.orderId)?r:best,undefined)
  if(!prior||day<2)return undefined
  return {name:prior.target==='The court'?'Min Potts':prior.target,line:requests[prior.orderId],order:prior.orderId}
 }
