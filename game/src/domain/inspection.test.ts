@@ -20,6 +20,9 @@ describe('evidence inspection',()=>{
   const clock=week.find(c=>c.id==='C7')!
   expect(inspectionChoices(clock,week).some(n=>n.note.includes('11:09'))).toBe(false)
   expect(inspectionChoices(clock,week).some(n=>n.note.includes('12:09'))).toBe(true)
+  const flood=week.find(c=>c.id==='C4')!
+  expect(inspectionChoices(flood,week).some(n=>n.note.includes('give me back my fork'))).toBe(true)
+  expect(inspectionChoices(flood,week).some(n=>n.note.includes('give me front my spoon'))).toBe(false)
  })
  it('keeps a successful inspection through questioning',()=>{
   const c=week[0]
