@@ -15,8 +15,8 @@
  let {receipt,reduced=false}:{receipt:Verdict;reduced?:boolean}=$props()
  let payoff=$derived(editionPayoff(receipt.orderId,receipt.sentence?.edition))
  let courtCase=$derived(week.find(c=>c.id===receipt.caseId))
- let reply=$derived(courtCase?verdictReply(courtCase,receipt.finding,receipt.orderId):receipt.reply)
- let recording=$derived(courtCase?reactionRecording(courtCase,receipt.finding,receipt.orderId):undefined)
+ let reply=$derived(courtCase?verdictReply(courtCase,receipt.finding,receipt.orderId,receipt.sentence?.edition):receipt.reply)
+ let recording=$derived(courtCase?reactionRecording(courtCase,receipt.finding,receipt.orderId,receipt.sentence?.edition):undefined)
  let reveal:HTMLElement
  let heading:HTMLElement
  let seal:HTMLElement
