@@ -41,3 +41,5 @@ F10 adds a ten-beat gavel riot with timed and untimed play, keyboard lanes, paus
 F11 adds the twelve statutes, six choices and one-use invocation in the following complaint. The Tuesday browser test confirms the Monday bell law returns and adds 20 TP. Twenty unit tests and targeted browser tests passed.
 
 F12 adds an evidence locker and ten returning prop jokes keyed to the first order. Sunday opens the callback automatically. The player can inspect it on earlier days.
+
+F13 preserves the current screen with the campaign snapshot, including folder and statute selection. Seeded simulations cover 200 complete weeks. Twenty-two unit tests and a clean type check passed.

@@ -21,3 +21,15 @@ test('all cases have unique IDs and mandatory story clues',()=>{
  expect(new Set(week.map(c=>c.id)).size).toBe(63)
  expect(week.filter(c=>c.id.startsWith('C')).every(c=>c.clue)).toBe(true)
 })
+test('every seeded week has valid offers and reaches Sunday',()=>{
+ for(let seed=0;seed<200;seed++){
+  let s=newCampaign(2,{},seed)
+  for(let i=0;i<21;i++){
+   expect(s.offers.length).toBeGreaterThan(0)
+   expect(s.offers.every(id=>week.some(c=>c.id===id))).toBe(true)
+   const next=advance(s,s.offers[seed%s.offers.length])
+   if(i===20){expect(next).toBeNull();expect([s.day,s.slot]).toEqual([7,2])}
+   else {expect(next).not.toBeNull();s=next!}
+  }
+ }
+})
