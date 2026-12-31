@@ -163,7 +163,7 @@
   {:else if screen==='trial'}
    <Trial {record} book={lawBook} onanswer={(a)=>{answer=a;screen='disposition'}}/>
   {:else if screen==='disposition'}
-   <Disposition onfile={finish}/>
+   <Disposition {record} {answer} onfile={finish}/>
   {:else if screen==='statute'}
    <div><p class="case-number">New statute · Day {campaign.day}</p><h1 class="dialogue">Your law takes effect.</h1><p>Choose the rule the court will remember.</p>
    <div class="folder-list">{#each laws.slice((campaign.day-1)*2,campaign.day*2) as law,i}<button class="primary" onclick={()=>chooseLaw(i)}>{law[0]}<small>{law[1]}</small></button>{/each}</div></div>
@@ -174,7 +174,7 @@
   {:else if screen==='ending' && ending!==undefined}
    {#if finalEdition}<Newspaper verdict={finalEdition}/>{/if}
    <GalleryReel receipts={record.receipts} day={7} selectable {reduced}/>
-   <Postcard id={ending} {archive} tp={record.score.tp} riots={record.receipts.filter(r=>r.riot).length} onreplay={replay}/>
+   <Postcard {record} {answer} id={ending} {archive} tp={record.score.tp} riots={record.receipts.filter(r=>r.riot).length} onreplay={replay}/>
    {#if record.receipts.length}<Appeals {record}/><ShareCard verdicts={record.receipts}/>{/if}
    <CaseRegister {archive}/>
   {:else}
