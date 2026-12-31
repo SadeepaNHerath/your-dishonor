@@ -26,6 +26,8 @@
  import HearingPanel from './views/HearingPanel.svelte'
  import ReturningWitness from './views/ReturningWitness.svelte'
  import TownRecord from './views/TownRecord.svelte'
+ import CivicCouncil from './views/CivicCouncil.svelte'
+ import {startCivic} from './domain/civic'
  import {monday} from './content/monday'
  import {week} from './content/week'
  import {newCampaign,advance,type Campaign} from './domain/campaign'
@@ -36,7 +38,7 @@
  let archive=$state<Archive>(emptyArchive())
  let ending=$state<EndingId|undefined>()
  function finish(id:EndingId){ending=id;archive=fileEnding(archive,id,{...campaign.seen,[hearing.caseId]:(campaign.seen[hearing.caseId]??0)+1},record.score.tp,record.receipts.filter(r=>r.riot).length);screen='ending'}
- function replay(){campaign=newCampaign(campaign.run+1,archive.seen,campaign.seed);record=newRecord();fast=true;wig=undefined;lawBook=newLawBook();answer=undefined;ending=undefined;hearing=newHearing(week.find(c=>c.id===campaign.offers[0])!);screen=campaign.offers.length>1?'folders':'hearing'}
+ function replay(){const civic=ending===undefined?undefined:startCivic(record,ending,answer);campaign=newCampaign(campaign.run+1,archive.seen,campaign.seed);record={...newRecord(),civic};fast=true;wig=undefined;lawBook=newLawBook();answer=undefined;ending=undefined;hearing=newHearing(week.find(c=>c.id===campaign.offers[0])!);screen=campaign.offers.length>1?'folders':'hearing'}
  let answer=$state<'honour'|'tear'|undefined>()
  let lawBook=$state(newLawBook())
  let riot=$state<Riot|undefined>()
@@ -85,7 +87,7 @@
   if(!c)throw new Error('This hearing is unavailable.')
   campaign=s.campaign??newCampaign();wig=s.wig;riot=s.riot;lawBook=s.lawBook??newLawBook();answer=s.answer;archive=s.archive??emptyArchive();ending=s.ending
   hearing={caseId:c.id,phase:s.progress.phase==='filed'?'verdict':s.progress.phase,pressed:s.progress.pressed,cross:s.progress.cross,format:s.progress.format,inspected:s.progress.inspected,prank:s.progress.prank,reply:s.progress.reply}
-  record={score:s.progress.score,receipts:s.progress.receipts,petitions:s.progress.petitions,reviews:s.progress.reviews}
+  record={score:s.progress.score,receipts:s.progress.receipts,petitions:s.progress.petitions,reviews:s.progress.reviews,civic:s.progress.civic}
   reduced=s.settings.reduced;large=s.settings.large;untimed=s.settings.untimed;sound=s.settings.sound;musicOn=s.settings.music??false;voiceOn=s.settings.voice??false;musicPreference=musicOn;voicePreference=voiceOn;musicLevel=s.settings.musicLevel??.32;voiceLevel=s.settings.voiceLevel??.85;setVoiceLevel(voiceLevel);setMusic(musicOn);setVoice(voiceOn);setMusicLevel(musicLevel);volume=s.settings.volume??.45;fast=s.settings.fast??false;setVolume(volume);setSound(sound)
   screen=s.screen??(riot?'riot':c.id.startsWith('C')&&s.progress.phase==='filed'&&campaign.day<7&&lawBook.chosen.length===campaign.day-1?'statute':campaign.offers.length>1 && s.progress.phase==='claim' && !s.progress.pressed ? 'folders':'hearing');revision=s.revision
  }
@@ -93,7 +95,7 @@
   loadSave().then(s=>{if(s)restore(s)}).catch(()=>{status='Saved record could not be opened. Export or continue in temporary mode.'}).finally(()=>ready=true)
  })
  function snapshot():Save{
-  return {version:1,answer,archive,ending,wig,screen:screen==='title'||screen==='opening'||screen==='court'?'hearing':screen,campaign,riot,lawBook,revision:(revision??-1)+1,settings:{reduced,large,untimed,sound,volume,fast,music:musicOn,voice:voiceOn,musicLevel,voiceLevel},progress:{caseId:hearing.caseId,phase:record.receipts.some(r=>r.id===receiptId)?'filed':hearing.phase,pressed:hearing.pressed,cross:hearing.cross,format:hearing.format,inspected:hearing.inspected,prank:hearing.prank,reply:hearing.reply,score:record.score,receipts:record.receipts,petitions:record.petitions,reviews:record.reviews}}
+  return {version:1,answer,archive,ending,wig,screen:screen==='title'||screen==='opening'||screen==='court'?'hearing':screen,campaign,riot,lawBook,revision:(revision??-1)+1,settings:{reduced,large,untimed,sound,volume,fast,music:musicOn,voice:voiceOn,musicLevel,voiceLevel},progress:{caseId:hearing.caseId,phase:record.receipts.some(r=>r.id===receiptId)?'filed':hearing.phase,pressed:hearing.pressed,cross:hearing.cross,format:hearing.format,inspected:hearing.inspected,prank:hearing.prank,reply:hearing.reply,score:record.score,receipts:record.receipts,petitions:record.petitions,reviews:record.reviews,civic:record.civic}}
  }
  function persist(){
   const s=snapshot()
@@ -163,6 +165,9 @@
   {#if screen!=='title'}<TownRecord {record}/>{/if}
   <section class="desk">
   {#if screen==='hearing' && campaign.day>1 && record.receipts.length && !record.receipts.some(r=>r.id===receiptId)}<div class="locker-wrap">{#if wig}<p class="wig-tag">{wig==='clean'?'Bea saved the wig.':'Your replacement wig is made of jelly.'}</p>{/if}<Locker first={record.receipts[0]} trial={campaign.day===7}/>{#if yesterday}<Newspaper verdict={yesterday}/>{/if}</div>{/if}
+  {#if (screen==='folders'||(screen==='hearing' && !record.receipts.some(r=>r.id===receiptId))) && campaign.slot===0}
+   <CivicCouncil bind:record day={campaign.day}/>
+  {/if}
   {#if screen==='hearing' && campaign.day>1 && campaign.slot===0 && !record.receipts.some(r=>r.id===receiptId)}<ReturningWitness bind:record day={campaign.day}/>{/if}
   {#if screen==='title'}
    <div class="title-copy"><p class="case-number">Case no. 001 · One missing lunch hour</p><h1 bind:this={heading} tabindex="-1">Your Dishonor!</h1><p>Someone stole noon. You have seven days, a stamp, and absolutely no qualifications.</p></div>
