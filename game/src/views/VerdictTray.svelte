@@ -1,4 +1,5 @@
 <script lang="ts">
+ import {onMount} from 'svelte'
  import {counterclaim} from '../domain/double'
  import {editions} from '../domain/catalog'
  import {durations,costumes,conditions,plainSentence,type Sentence} from '../domain/sentence'
@@ -8,6 +9,8 @@
  import {initialScore,preview,type ScoreState} from '../domain/verdict'
  import type {Hearing} from '../domain/hearing'
  let {courtCase,prank,cross=false,format=false,score=initialScore(),law,invoke=false,oninvoke,onstamp}:{courtCase:CourtCase;prank:Hearing['prank'];cross?:boolean;format?:boolean;score?:ScoreState;law?:string;invoke?:boolean;oninvoke?:()=>void;onstamp?:(f:Finding,o:OrderId,sentence?:Sentence)=>void}=$props()
+ let heading=$state<HTMLElement>()
+ onMount(()=>heading?.focus())
  let finding=$state<Finding>('Guilty')
  let order=$state<OrderId>('Gold')
  let all=$state(false)
@@ -17,7 +20,7 @@
  let available=$derived(all?orders:orders.filter(o=>['Warning','Gold','Hold'].includes(o.id)))
 </script>
 <div class="verdict-tray">
- <h1 class="dialogue">The court has heard enough.</h1>
+ <h1 class="dialogue" tabindex="-1" bind:this={heading}>The court has heard enough.</h1>
  <fieldset><legend>Who pays?</legend><div class="choices">{#each findings as f}<button class={{selected:finding===f}} aria-pressed={finding===f} onclick={()=>finding=f}>{labels[f]}<small>{f==='Acquit'?'Court pays':f==='Blame'?courtCase.filer:courtCase.accused}</small></button>{/each}</div></fieldset>
  <fieldset><legend>Choose the order</legend><div class="order-options">{#each available as o}<button class={{selected:order===o.id}} aria-pressed={order===o.id} onclick={()=>{order=o.id;sentence.edition=0;if(sentence.additional===order)sentence.additional=undefined}}>{o.id==='Gold'?courtCase.gold:o.name}{#if o.id===courtCase.fit}<small>★ Fits the exhibit</small>{/if}</button>{/each}</div></fieldset>
  {#if counterclaim(courtCase.id)}

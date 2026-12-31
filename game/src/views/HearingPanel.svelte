@@ -9,11 +9,12 @@
  import EvidenceChallenge from './EvidenceChallenge.svelte'
  import EvidenceDesk from './EvidenceDesk.svelte'
  import StoryScene from './StoryScene.svelte'
+ import FirstHearingGuide from './FirstHearingGuide.svelte'
  import Performance from './Performance.svelte'
  import VerdictTray from './VerdictTray.svelte'
  import {pranks,type CourtCase} from '../domain/content'
  import {hear,type Hearing,type HearingAction} from '../domain/hearing'
- let {courtCase,hearing=$bindable(),record=$bindable(),reduced=false,fast=false,oncontinue,receiptId,day=1,law,onlaw}:{courtCase:CourtCase;hearing:Hearing;record:CourtRecord;reduced?:boolean;fast?:boolean;oncontinue?:()=>void;receiptId:string;day?:number;law?:string;onlaw?:(v:boolean)=>void}=$props()
+ let {courtCase,hearing=$bindable(),record=$bindable(),reduced=false,fast=false,guide=false,onguideclose,oncontinue,receiptId,day=1,law,onlaw}:{courtCase:CourtCase;hearing:Hearing;record:CourtRecord;reduced?:boolean;fast?:boolean;guide?:boolean;onguideclose?:()=>void;oncontinue?:()=>void;receiptId:string;day?:number;law?:string;onlaw?:(v:boolean)=>void}=$props()
  let sequel=$derived(!!record.civic && courtCase.id.startsWith('C'))
  let spokenLine=$derived.by(()=>{
   if(sequel)return undefined
@@ -29,18 +30,22 @@
  let invoke=$state(false)
  let receipt=$derived(record.receipts.find(r=>r.id===receiptId))
  let focus=$state<HTMLElement>()
+ let panel=$state<HTMLElement>()
+ async function closeGuide(){onguideclose?.();await tick();panel?.querySelector<HTMLElement>('h1')?.focus()}
  async function commit(f:Finding,o:OrderId,sentence?:Sentence){record=stamp(record,receiptId,courtCase,f,o,hearing,invoke,sentence);if(invoke)onlaw?.(true);invoke=false;await tick()}
+ async function finishScene(){storySeen=true;await tick();focus?.focus()}
  async function quickQuestion(){
   stopVoice()
   while(['claim','defence','exhibit'].includes(hearing.phase))hearing=hear(hearing,{type:'next'},courtCase)
   await tick();focus?.focus()
  }
- async function act(a:HearingAction){if(a.type==='next')stopVoice();hearing=hear(hearing,a,courtCase);await tick();focus?.focus()}
+ async function act(a:HearingAction){if(a.type==='next')stopVoice();hearing=hear(hearing,a,courtCase);await tick();if(hearing.phase!=='verdict')focus?.focus()}
 </script>
-<div class="hearing-panel">
+<div class="hearing-panel" bind:this={panel}>
  <div class="hearing-top"><span>{courtCase.id} · {courtCase.charge}</span><b>{['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'][day-1]} • {courtCase.id.startsWith('A')?'Theft':courtCase.id.startsWith('B')?'Complaint':'Story'} desk</b></div>
+ {#if guide && !receipt}<FirstHearingGuide phase={hearing.phase} ondismiss={closeGuide}/>{/if}
  {#if courtCase.id.startsWith('C') && !storySeen && !receipt}
-  <StoryScene id={courtCase.id} civic={record.civic} ondone={()=>storySeen=true}/>
+  <StoryScene id={courtCase.id} civic={record.civic} ondone={finishScene}/>
  {:else if receipt}
   <div><Performance {receipt} {reduced} {courtCase} {sequel}/><button class="primary" onclick={oncontinue}>Continue to next hearing <span>→</span></button></div>
  {:else if fast && hearing.phase==='claim'}
