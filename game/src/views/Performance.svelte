@@ -10,10 +10,11 @@
  onMount(()=>{
   heading.focus()
   playSound('stamp')
-  if(reduced||matchMedia('(prefers-reduced-motion: reduce)').matches)return
+  const cough=receipt.heat>=70?setTimeout(()=>playSound('cough'),750):undefined
+  if(reduced||matchMedia('(prefers-reduced-motion: reduce)').matches)return ()=>clearTimeout(cough)
   const a=animate(seal,{transform:['scale(2.2) rotate(-18deg)','scale(.95) rotate(-9deg)','scale(1) rotate(-9deg)'],opacity:[0,1,1]},{duration:.38})
   const b=animate(prop,{transform:['translateY(0) rotate(0deg)','translateY(-16px) rotate(9deg)','translateY(0) rotate(0deg)']},{duration:.55,delay:.15})
-  return ()=>{a.stop();b.stop()}
+  return ()=>{clearTimeout(cough);a.stop();b.stop()}
  })
  const icons:Record<string,string>={Warning:'🚪',Repair:'🔧',Gold:'📜',Apologies:'🧻',Jury:'🎩',Hold:'☎',Monday:'📅',Moon:'🌙',Mayor:'🎖',Vowel:'💬'}
 </script>

@@ -27,7 +27,7 @@
  function pause(){clear();riot={...riot,paused:true};ready=false}
  function resume(){riot={...riot,paused:false};cue()}
  function key(e:KeyboardEvent){if(e.repeat||document.querySelector('dialog[open]'))return;const n=Number(e.key);if(n>=1&&n<=3)swing(n-1)}
- onMount(()=>{mode=untimed;cue();return clear})
+ onMount(()=>{mode=untimed;playSound('sticks');cue();return clear})
 </script>
 <svelte:window onkeydown={key} onblur={pause}/>
 <svelte:document onvisibilitychange={()=>{if(document.hidden)pause()}}/>
