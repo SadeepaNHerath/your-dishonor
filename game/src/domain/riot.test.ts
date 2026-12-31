@@ -45,3 +45,14 @@ test('the curtain covers two misses and cannot be restored',()=>{
  expect(resolveBeat(second,null).hits).toBe(2)
  expect(drawCurtain(second)).toBe(second)
 })
+
+import {emergencyRecess,resumeRiot} from './riot'
+test('emergency recess holds the round and abilities and can only be used once',()=>{
+ const active=resolveBeat(callBea(newRiot(4)),1)
+ const recess=emergencyRecess(active)
+ expect(recess.paused).toBe(true)
+ expect(resolveBeat(recess,0)).toBe(recess)
+ const resumed=resumeRiot(recess)
+ expect(resumed).toMatchObject({beat:active.beat,hits:active.hits,shield:active.shield,paused:false,inRecess:false,recessUsed:true})
+ expect(emergencyRecess(resumed)).toBe(resumed)
+})

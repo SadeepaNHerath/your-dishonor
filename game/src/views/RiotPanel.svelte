@@ -1,7 +1,7 @@
 <script lang="ts">
  import {bosses} from '../domain/bosses'
  import {onMount} from 'svelte'
- import {resolveBeat,timedStrike,callBea,chargedSlam,drawCurtain,type Riot} from '../domain/riot'
+ import {resolveBeat,timedStrike,callBea,chargedSlam,drawCurtain,emergencyRecess,resumeRiot,type Riot} from '../domain/riot'
  import {playSound} from '../platform/audio'
  import RiotTheatre from './RiotTheatre.svelte'
  import GavelImpact from './GavelImpact.svelte'
@@ -56,8 +56,13 @@
   riot=next;combatMessage='The courtroom curtain covers two missed attacks. The curtain may require repairs.'
  }
  function pause(){clear();riot={...riot,paused:true};ready=false}
- function resume(){riot={...riot,paused:false};cue()}
- function key(e:KeyboardEvent){if(e.repeat||(document.querySelector('dialog[open]')!==arcade))return;if(e.key.toLowerCase()==='c'){e.preventDefault();scenery();return}if(e.key.toLowerCase()==='s'){e.preventDefault();slam();return}if(e.key.toLowerCase()==='b'){e.preventDefault();assist();return}const n=Number(e.key);if(n>=1&&n<=3){e.preventDefault();swing(n-1)}}
+ function recess(){
+  const next=emergencyRecess(riot)
+  if(next===riot)return
+  clear();riot=next;ready=false
+ }
+ function resume(){riot=resumeRiot(riot);cue()}
+ function key(e:KeyboardEvent){if(e.repeat||(document.querySelector('dialog[open]')!==arcade))return;if(e.key.toLowerCase()==='r'){e.preventDefault();recess();return}if(e.key.toLowerCase()==='c'){e.preventDefault();scenery();return}if(e.key.toLowerCase()==='s'){e.preventDefault();slam();return}if(e.key.toLowerCase()==='b'){e.preventDefault();assist();return}const n=Number(e.key);if(n>=1&&n<=3){e.preventDefault();swing(n-1)}}
  onMount(()=>{mode=untimed;arcade.showModal();playSound('sticks');cue();return ()=>{clear();clearTimeout(impactTimer);arcade.close()}})
 </script>
 <svelte:window onkeydown={key} onblur={pause}/>
@@ -71,7 +76,7 @@
   <p>{riot.hits} hits. {riot.hits>=7?'Bea saves your wig.':'Bea issues a replacement jelly wig.'}</p>
   <button class="primary" onclick={onfinish}>File the riot report</button>
  {:else if riot.paused}
-  <p>The gallery is waiting. Resume when ready.</p><button class="primary" onclick={resume}>Resume riot</button>
+  {#if riot.inRecess}<h2>Emergency recess</h2><p>Bea holds the next attack. Resume when ready for a fresh response window.</p>{:else}<p>The gallery is waiting. Resume when ready.</p>{/if}<button class="primary" onclick={resume}>Resume riot</button>
  {:else}
   {#if boss}<p class="boss"><b>{boss.name}</b> · {riot.beat<6?'Gallery entrance':'Final round'}<br/>“{boss.chant}”</p>{/if}
   <div class={["stage-wrap",{slam:slamFlash,shielded:riot.shield}]}>
@@ -84,6 +89,7 @@
   <div class="abilities">
    <button class="primary" disabled={(riot.charge??0)<3} onclick={slam}>Charged slam · {riot.charge??0}/3 <small>Key S · Clears the current attack in every lane</small></button>
    <button class="secondary" disabled={riot.sceneryUsed} onclick={scenery}>Draw curtain <small>Key C · Covers two misses per riot</small></button>
+   <button class="secondary" disabled={riot.recessUsed} onclick={recess}>Emergency recess <small>Key R · Pause the timer once per riot</small></button>
    <button class="secondary" disabled={(riot.assists??0)>=1} onclick={assist}>Summon Bea <small>Key B · Covers one miss per riot</small></button>
   </div>
   <p class="combat-message" role="status">{combatMessage}</p>

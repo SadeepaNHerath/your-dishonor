@@ -1,5 +1,5 @@
 import {bossFor,bossIndex} from './bosses'
-export type Riot={curtain?:number;sceneryUsed?:boolean;boss?:number;charge?:number;assists?:number;shield?:boolean;slams?:number;lanes:number[];beat:number;hits:number;combo:number;paused:boolean;done:boolean}
+export type Riot={recessUsed?:boolean;inRecess?:boolean;curtain?:number;sceneryUsed?:boolean;boss?:number;charge?:number;assists?:number;shield?:boolean;slams?:number;lanes:number[];beat:number;hits:number;combo:number;paused:boolean;done:boolean}
 export function newRiot(seed:number):Riot{
  const boss=bossIndex(seed)
  const pattern=bossFor(seed).pattern
@@ -37,4 +37,13 @@ export function chargedSlam(s:Riot):Riot{
 export function drawCurtain(s:Riot):Riot{
  if(s.done||s.paused||s.sceneryUsed)return s
  return {...s,sceneryUsed:true,curtain:2}
+}
+
+export function emergencyRecess(s:Riot):Riot{
+ if(s.done||s.paused||s.recessUsed)return s
+ return {...s,paused:true,inRecess:true,recessUsed:true}
+}
+export function resumeRiot(s:Riot):Riot{
+ if(s.done||!s.paused)return s
+ return {...s,paused:false,inRecess:false}
 }
