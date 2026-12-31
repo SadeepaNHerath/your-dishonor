@@ -7,6 +7,7 @@
  import Trial from './views/Trial.svelte'
  import Locker from './views/Locker.svelte'
  import Newspaper from './views/Newspaper.svelte'
+ import Appeals from './views/Appeals.svelte'
  import RiotPanel from './views/RiotPanel.svelte'
  import {newRiot,type Riot} from './domain/riot'
  import CourtStage from './views/CourtStage.svelte'
@@ -146,6 +147,7 @@
   {:else if screen==='ending' && ending!==undefined}
    {#if record.receipts.length}<Newspaper verdict={record.receipts[record.receipts.length-1]}/>{/if}
    <Postcard id={ending} {archive} tp={record.score.tp} riots={record.receipts.filter(r=>r.riot).length} onreplay={replay}/>
+   {#if record.receipts.length}<Appeals {record}/>{/if}
   {:else}
    <div class="testimony"><span class="speaker">Min Potts · Court clerk</span><h1 class="dialogue" bind:this={heading} tabindex="-1">First on the docket. A sandwich with an alibi.</h1><p>Please keep the accused away from the exhibit.</p></div>
    <div class="controls"><button class="primary" onclick={()=>change('hearing')}>Call the first case</button><button class="quiet" onclick={()=>{line=0;change('opening')}}>Replay opening</button></div>

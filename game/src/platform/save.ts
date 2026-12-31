@@ -3,7 +3,7 @@ import {openDB} from 'idb'
 import {findings,orderIds} from '../domain/content'
 const scoreSchema=z.object({heat:z.number().int().min(0).max(100),tp:z.number().int().nonnegative(),streak:z.number().int().min(0).max(2),previous:z.string().nullable(),counts:z.record(z.string(),z.number().int().nonnegative())})
 const receiptSchema=z.object({
- id:z.string(),caseId:z.string(),finding:z.enum(findings),orderId:z.enum(orderIds),key:z.string(),target:z.string(),
+ id:z.string(),prank:z.enum(['Hit','Miss','Skip']).nullable().optional(),caseId:z.string(),finding:z.enum(findings),orderId:z.enum(orderIds),key:z.string(),target:z.string(),
  instruction:z.string(),gag:z.string(),reply:z.string(),heat:z.number().int().min(0).max(100),riot:z.boolean(),gain:z.number().int().nonnegative(),
  terms:z.object({order:z.number(),fit:z.number(),prank:z.number(),law:z.number(),brink:z.number(),streak:z.number()}),next:scoreSchema.extend({previous:z.string()})
 })
