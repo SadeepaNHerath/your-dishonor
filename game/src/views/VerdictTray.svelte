@@ -1,4 +1,5 @@
 <script lang="ts">
+ import {editions} from '../domain/catalog'
  import {durations,costumes,conditions,plainSentence,type Sentence} from '../domain/sentence'
  import {orders,findings,type CourtCase,type Finding,type OrderId} from '../domain/content'
  import GalleryForecast from './GalleryForecast.svelte'
@@ -17,11 +18,13 @@
 <div class="verdict-tray">
  <h1 class="dialogue">The court has heard enough.</h1>
  <fieldset><legend>Who pays?</legend><div class="choices">{#each findings as f}<button class={{selected:finding===f}} aria-pressed={finding===f} onclick={()=>finding=f}>{labels[f]}<small>{f==='Acquit'?'Court pays':f==='Blame'?courtCase.filer:courtCase.accused}</small></button>{/each}</div></fieldset>
- <fieldset><legend>Choose the order</legend><div class="order-options">{#each available as o}<button class={{selected:order===o.id}} aria-pressed={order===o.id} onclick={()=>order=o.id}>{o.id==='Gold'?courtCase.gold:o.name}{#if o.id===courtCase.fit}<small>★ Fits the exhibit</small>{/if}</button>{/each}</div></fieldset>
+ <fieldset><legend>Choose the order</legend><div class="order-options">{#each available as o}<button class={{selected:order===o.id}} aria-pressed={order===o.id} onclick={()=>{order=o.id;sentence.edition=0;if(sentence.additional===order)sentence.additional=undefined}}>{o.id==='Gold'?courtCase.gold:o.name}{#if o.id===courtCase.fit}<small>★ Fits the exhibit</small>{/if}</button>{/each}</div></fieldset>
  {#if !all}<button class="quiet" onclick={()=>all=true}>All 10 orders</button>{/if}
  <details class="sentence-builder">
   <summary>Add conditions to the sentence</summary>
   <p>Each extra term adds 5 gallery heat. The base order keeps its original duration.</p>
+  <label>Order variant<select bind:value={sentence.edition}><option value={0}>Original order</option>{#each editions[order].slice(1) as name,i}<option value={i+1}>{name}</option>{/each}</select></label>
+  <label>Second order<select value={sentence.additional??''} onchange={e=>sentence.additional=(e.currentTarget.value||undefined) as OrderId|undefined}><option value="">None</option>{#each orders.filter(o=>o.id!==order) as o}<option value={o.id}>{o.name}</option>{/each}</select></label>
   <label>Additional duty schedule<select bind:value={sentence.duration}>{#each durations as value}<option>{value}</option>{/each}</select></label>
   <label>Courtroom costume<select bind:value={sentence.costume}>{#each costumes as value}<option>{value}</option>{/each}</select></label>
   <label>Extra condition<select bind:value={sentence.condition}>{#each conditions as value}<option>{value}</option>{/each}</select></label>
