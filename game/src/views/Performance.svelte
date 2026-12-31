@@ -1,4 +1,7 @@
 <script lang="ts">
+ import EvidenceObject from './EvidenceObject.svelte'
+ import {editionPayoff} from '../domain/edition-payoffs'
+ import {editionName} from '../domain/catalog'
  import {sentenceTerms} from '../domain/sentence'
  import {onMount} from 'svelte'
  import {playSound} from '../platform/audio'
@@ -10,6 +13,7 @@
  import {week} from '../content/week'
  import {reactionRecording,verdictReply} from '../domain/reactions'
  let {receipt,reduced=false}:{receipt:Verdict;reduced?:boolean}=$props()
+ let payoff=$derived(editionPayoff(receipt.orderId,receipt.sentence?.edition))
  let courtCase=$derived(week.find(c=>c.id===receipt.caseId))
  let reply=$derived(courtCase?verdictReply(courtCase,receipt.finding,receipt.orderId):receipt.reply)
  let recording=$derived(courtCase?reactionRecording(courtCase,receipt.finding,receipt.orderId):undefined)
@@ -41,6 +45,10 @@
  <span class="speaker">Public record • {receipt.caseId}</span>
  <h1 class="dialogue" tabindex="-1" bind:this={heading}>{receipt.instruction}</h1>
  <p>{receipt.gag}</p>
+ <div class="edition-payoff">
+  <div class="edition-art" aria-hidden="true"><EvidenceObject object={payoff.prop} label={editionName(receipt.orderId,receipt.sentence?.edition)}/></div>
+  <div><b>{editionName(receipt.orderId,receipt.sentence?.edition)}</b><p>{payoff.line}</p></div>
+ </div>
  <blockquote>{reply}</blockquote>
  {#if sentenceTerms(receipt.sentence).reply}<blockquote>{sentenceTerms(receipt.sentence).reply}</blockquote>{/if}
  <p><b>{receipt.next.tp} trolling points · {receipt.next.heat} heat</b></p>
@@ -49,6 +57,7 @@
  <ShareCard verdicts={[receipt]}/>
 </div>
 <style>
+ .edition-payoff{display:flex;align-items:center;gap:16px;background:#fff2d4;border:2px solid #b28a64;padding:12px;margin:16px 0}.edition-art{width:85px;flex:none}.edition-payoff p{margin:5px 0}
  .performance>.speaker{display:block;margin-top:12px}
  .performance{scroll-margin-top:12px;position:relative;padding-top:25px}.seal{display:block;width:120px;text-align:center;border:5px double #a4312c;color:#a4312c;font-weight:900;font-size:27px;transform:rotate(-9deg);margin-bottom:25px}
  blockquote{margin:18px 0;padding:18px;background:#e5dcf4;font:italic 21px/1.4 Georgia}
