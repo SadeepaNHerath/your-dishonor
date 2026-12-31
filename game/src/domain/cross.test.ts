@@ -19,3 +19,8 @@ test('every exhibit offers distinct accounts and cross examination awards a sing
   expect(v.terms.cross).toBe(10)
  }
 })
+test('near-miss evidence keeps time and wording plausible',()=>{
+ expect(nearbyNote('A clock reads 11:59.')).toBe('A clock reads 12:09.')
+ expect(nearbyNote('A clock reads 12:59.')).toBe('A clock reads 1:09.')
+ expect(nearbyNote("It prints everyone's secrets. The clerk forgot to empty the tray.")).toBe("It prints everyone's secrets. The clerk forgot to fill the tray.")
+})
