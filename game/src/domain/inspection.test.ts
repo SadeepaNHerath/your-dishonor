@@ -14,6 +14,13 @@ describe('evidence inspection',()=>{
    expect(inspectionChoices(c,week)).toEqual(choices)
   }
  })
+ it('keeps generated near-miss slips grammatical and fixes times across the hour',()=>{
+  const tray=week.find(c=>c.id==='B53')!
+  expect(inspectionChoices(tray,week).some(n=>n.note==="The evidence file reads: It prints everyone's secrets. The clerk forgot to fill the tray.")).toBe(true)
+  const clock=week.find(c=>c.id==='C7')!
+  expect(inspectionChoices(clock,week).some(n=>n.note.includes('11:09'))).toBe(false)
+  expect(inspectionChoices(clock,week).some(n=>n.note.includes('12:09'))).toBe(true)
+ })
  it('keeps a successful inspection through questioning',()=>{
   const c=week[0]
   let h=hear(newHearing(c),{type:'inspect'},c)
