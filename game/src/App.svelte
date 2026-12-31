@@ -1,7 +1,9 @@
 <script lang="ts">
  import { tick } from 'svelte'
  import CourtStage from './views/CourtStage.svelte'
- let screen=$state<'title'|'opening'|'court'>('title')
+ import HearingPanel from './views/HearingPanel.svelte'
+ import {monday} from './content/monday'
+ let screen=$state<'title'|'opening'|'court'|'hearing'>('title')
  let line=$state(0)
  let settings=$state(false)
  let reduced=$state(typeof matchMedia==='function' && matchMedia('(prefers-reduced-motion: reduce)').matches)
@@ -35,9 +37,11 @@
   {:else if screen==='opening'}
    <div class="testimony" aria-live="polite"><span class="speaker">{opening[line][0]}</span><h1 class="dialogue" bind:this={heading} tabindex="-1">{opening[line][1]}</h1></div>
    <div class="controls"><button class="primary" onclick={next}>{line===opening.length-1?'Take your seat':'Continue'} <span>→</span></button><button class="quiet" onclick={()=>change('court')}>Skip opening</button></div>
+  {:else if screen==='hearing'}
+   <HearingPanel courtCase={monday[0]}/>
   {:else}
-   <div class="testimony"><span class="speaker">Min Potts · Court clerk</span><h1 class="dialogue" bind:this={heading} tabindex="-1">First on the docket. A sandwich with an alibi.</h1><p>The hearing is being prepared. Please keep the accused away from the exhibit.</p></div>
-   <button class="quiet" onclick={()=>{line=0;change('opening')}}>Replay opening</button>
+   <div class="testimony"><span class="speaker">Min Potts · Court clerk</span><h1 class="dialogue" bind:this={heading} tabindex="-1">First on the docket. A sandwich with an alibi.</h1><p>Please keep the accused away from the exhibit.</p></div>
+   <div class="controls"><button class="primary" onclick={()=>change('hearing')}>Call the first case</button><button class="quiet" onclick={()=>{line=0;change('opening')}}>Replay opening</button></div>
   {/if}
   </section>
  </main>
