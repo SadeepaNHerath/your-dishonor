@@ -73,3 +73,7 @@ Repealing the trial statute now opens the citizen review desk for sentences that
 All 50 named orders now have a distinct written payoff and illustrated prop. Selected variants appear on the stage with motion that respects reduced-motion settings, and the filed receipt shows the payoff text. The family-level theatre and scoring remain shared. Unit checks cover all names and a browser test verifies a variant through reload.
 
 The next campaign week now opens a civic council based on the previous ending, public support and citizen reviews. Three optional meetings allocate a public fund, raise levies or defer work. Decisions change heat and funding, produce specific town outcomes and carry into later meetings. Half the remaining fund carries into the following week, subject to a cap. The council state is included in portable saves. Unit and browser tests cover the transition and reload.
+
+A later week now follows the previous settlement with seven authored audit hearings, an ending-specific opening and a distinct final decision. The scene reset found during browser testing was fixed by keeping each hearing panel scoped to its receipt. A complete second-week browser playthrough covers the transition and ending. The new audit scenes are text-only.
+
+Campaign simulations and an opt-in playtest feedback form support further balance and usability work. The simulator uses the game's scoring functions and reports modeled outcomes, while the feedback protocol describes collecting independent observations.
