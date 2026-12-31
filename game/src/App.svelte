@@ -19,6 +19,18 @@
   riotLoading=true;riotLoadError=false
   void import('./views/RiotPanel.svelte').then(module=>RiotPanel=module.default).catch(()=>riotLoadError=true).finally(()=>riotLoading=false)
  }
+ let HearingPanel=$state<typeof import('./views/HearingPanel.svelte').default>()
+ let StageControls=$state<typeof import('./views/StageControls.svelte').default>()
+ let hearingLoading=$state(false)
+ let hearingLoadError=$state(false)
+ function loadHearingDesk(){
+  if((HearingPanel&&StageControls)||hearingLoading)return
+  hearingLoading=true;hearingLoadError=false
+  void Promise.all([import('./views/HearingPanel.svelte'),import('./views/StageControls.svelte')])
+   .then(([hearing,controls])=>{HearingPanel=hearing.default;StageControls=controls.default})
+   .catch(()=>hearingLoadError=true)
+   .finally(()=>hearingLoading=false)
+ }
  let CommunityCourt=$state<typeof import('./views/CommunityCourt.svelte').default>()
  let communityOpen=$state(false)
  let communityLoading=$state(false)
@@ -42,8 +54,6 @@
  import {dailyEdition} from './domain/newspaper'
  import {newRiot,type Riot} from './domain/riot'
  import CourtStage from './views/CourtStage.svelte'
- import StageControls from './views/StageControls.svelte'
- import HearingPanel from './views/HearingPanel.svelte'
  import ReturningWitness from './views/ReturningWitness.svelte'
  import TownRecord from './views/TownRecord.svelte'
  import CivicCouncil from './views/CivicCouncil.svelte'
@@ -172,6 +182,7 @@
  })
  $effect(()=>{if(screen==='ending'&&ending!==undefined&&!EndingDesk&&!endingLoading&&!endingLoadError)loadEndingDesk()})
  $effect(()=>{if(screen==='riot'&&riot&&!RiotPanel&&!riotLoading&&!riotLoadError)loadRiotPanel()})
+ $effect(()=>{if(screen==='hearing'&&!(HearingPanel&&StageControls)&&!hearingLoading&&!hearingLoadError)loadHearingDesk()})
  $effect(()=>{if(ready && (screen==='hearing'||screen==='folders'||screen==='ending'||screen==='riot'||screen==='statute'||screen==='trial'||screen==='disposition')){JSON.stringify([campaign,riot,lawBook,answer,archive,ending,wig,hearing,record,guide,reduced,large,untimed,sound,volume,fast,musicOn,voiceOn,musicLevel,voiceLevel]);persist()}})
  async function closeSettings(){dialog?.close();settings=false;await tick();settingsButton.focus()}
  async function showSettings(){settings=true;await tick();dialog?.showModal()}
@@ -181,9 +192,6 @@
  <header><a href="#court" onclick={(e)=>{e.preventDefault();change('title')}}>Botherby Municipal Court <span>Est. by accident</span></a><button class="utility" onclick={openCommunity}>Community court</button><button class="utility" bind:this={settingsButton} onclick={showSettings}>Settings</button></header>
  <main>
   <div class="court-frame"><CourtStage caseId={screen==='title'||screen==='opening'||screen==='court'?undefined:current.id} decoration={equipped(archive)} title={screen==='title'} prop={screen==='title'||screen==='opening'||screen==='court'?'sandwich':current.prop} heat={record.score.heat} riot={screen==='riot'} witness={screen==='hearing'&&hearing.phase==='claim'?current.filer:current.accused} shot={screen==='hearing'?hearing.phase:'wide'} take={stageTake} active={screen==='hearing' && hearing.phase!=='verdict' && !record.receipts.some(r=>r.id===receiptId)} mood={record.receipts.some(r=>r.id===receiptId)?(record.receipts.find(r=>r.id===receiptId)?.finding==='Acquit'?'happy':'shocked'):'nervous'}/><div class="case-tab">{screen==='title'||screen==='opening'||screen==='court'?'The People v. Lunch':'The People v. '+current.accused}</div></div>
-  {#if screen==='hearing' && hearing.phase!=='verdict' && !record.receipts.some(r=>r.id===receiptId)}
-   <StageControls prop={current.prop} phase={hearing.phase} take={stageTake} onplay={()=>stageTake++}/>
-  {/if}
   {#if screen==='folders'}<JudgeCabinet bind:archive/>{/if}
   {#if screen!=='title'}<TownRecord {record}/>{/if}
   <section class="desk">
@@ -199,7 +207,11 @@
    <div class="testimony" aria-live="polite"><span class="speaker">{opening[line][0]}</span><h1 class="dialogue" bind:this={heading} tabindex="-1">{opening[line][1]}</h1></div>
    <div class="controls"><button class="primary" onclick={next}>{line===opening.length-1?'Take your seat':'Continue'} <span>→</span></button><button class="quiet" onclick={()=>change('court')}>Skip opening</button></div>
   {:else if screen==='hearing'}
-   {#key receiptId}<HearingPanel {fast} guide={guide && campaign.run===1 && campaign.day===1 && campaign.slot===0} onguideclose={()=>guide=false} courtCase={current} bind:hearing bind:record {reduced} {receiptId} day={campaign.day} law={lawIndex===undefined?undefined:laws[lawIndex][0]} onlaw={invokeLaw} oncontinue={nextCase}/>{/key}
+   {#if HearingPanel && StageControls}
+    {#if hearing.phase!=='verdict' && !record.receipts.some(r=>r.id===receiptId)}<StageControls prop={current.prop} phase={hearing.phase} take={stageTake} onplay={()=>stageTake++}/>{/if}
+    {#key receiptId}<HearingPanel {fast} guide={guide && campaign.run===1 && campaign.day===1 && campaign.slot===0} onguideclose={()=>guide=false} courtCase={current} bind:hearing bind:record {reduced} {receiptId} day={campaign.day} law={lawIndex===undefined?undefined:laws[lawIndex][0]} onlaw={invokeLaw} oncontinue={nextCase}/>{/key}
+   {:else if hearingLoadError}<div role="alert"><p>The hearing desk could not open. Your court record is saved.</p><button class="quiet" onclick={loadHearingDesk}>Try again</button></div>
+   {:else}<p role="status">Preparing the hearing desk…</p>{/if}
   {:else if screen==='trial'}
    <Trial {record} book={lawBook} onanswer={(a)=>{answer=a;screen='disposition'}}/>
   {:else if screen==='disposition'}

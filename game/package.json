@@ -11,6 +11,7 @@
     "cast": "node scripts/export-voices.mjs --cast",
     "check:voices": "node scripts/export-voices.mjs --check",
     "test:smoke": "node scripts/check-build.mjs",
+    "measure:mobile": "node scripts/measure-mobile-load.mjs",
     "test": "vitest run",
     "simulate": "node scripts/simulate-campaigns.mjs",
     "review:feedback": "node scripts/review-feedback.mjs",
