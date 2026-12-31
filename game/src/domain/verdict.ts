@@ -30,7 +30,7 @@ export function preview(s:ScoreState,c:CourtCase,finding:Finding,orderId:OrderId
   streak:streak===3?40:0
  }
  const gain=Object.values(terms).reduce((a,b)=>a+b,0)
- return {sentence:sentence?{...sentence}:undefined,caseId:c.id,finding,orderId,key,target:responsible(c,finding),instruction:(orderId==='Gold'?(special?responsible(c,finding)+' must '+special+'.':c.goldPreviews[finding]):orderId==='Warning'?finding==='Acquit'?'Release the accused.':'Issue a warning.':responsible(c,finding)+' receives '+order.name.toLowerCase()+'.')+(extra.text?' '+extra.text:'')+(counter?' Counterclaim: '+responsible(c,'Blame')+(counter==='Guilty'?' is responsible.':' is cleared.'):''),
+ return {sentence:sentence?{...sentence}:undefined,caseId:c.id,finding,orderId,key,target:responsible(c,finding),instruction:(orderId==='Gold'?(special?c.goldPreviews[finding]+' '+special:c.goldPreviews[finding]):orderId==='Warning'?finding==='Acquit'?'Release the accused.':'Issue a warning.':responsible(c,finding)+' receives '+order.name.toLowerCase()+'.')+(extra.text?' '+extra.text:'')+(counter?' Counterclaim: '+responsible(c,'Blame')+(counter==='Guilty'?' is responsible.':' is cleared.'):''),
   gag:(sentence?.edition?editionName(orderId,sentence.edition)+'. ':'')+(orderId==='Gold'?(special?'The gold stamp unfolds a second page.':c.gold):order.gag),reply:verdictReply(c,finding,orderId,sentence?.edition),heat,riot:heat===100,gain,terms,
   next:{heat,tp:s.tp+gain,streak:streak%3,previous:key,counts:{...s.counts,[key]:count+1,...(terms.fit?{['fit:'+c.id]:1}:{})}} satisfies ScoreState}
 }

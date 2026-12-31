@@ -18,10 +18,21 @@ test('every named order has a distinct payoff and a prop',()=>{
 import {preview,initialScore} from './verdict'
 import {week} from '../content/week'
 import {plainSentence} from './sentence'
-test('special variants replace the case-specific gold instruction',()=>{
+test('special variants retain the case-specific gold instruction',()=>{
  const c=week[0]
  const v=preview(initialScore(),c,'Acquit','Gold','Skip',false,{...plainSentence(),edition:2})
- expect(v.instruction).toContain('The court must arrange subtitles for the soup.')
- expect(v.instruction).not.toContain('sandwich costume')
+ expect(v.instruction).toContain(c.goldPreviews.Acquit)
+ expect(v.instruction).toContain('The soup must have subtitles for every slurp.')
+ expect(v.instruction).not.toContain('The court must arrange subtitles')
  expect(v.gag).not.toBe(c.gold)
+})
+test('every special order keeps the original case ruling for every responsible party',()=>{
+ for(const c of week)for(const finding of ['Guilty','Acquit','Blame'] as const){
+  for(let edition=1;edition<=4;edition++){
+   const result=preview(initialScore(),c,finding,'Gold','Skip',false,{...plainSentence(),edition})
+   expect(result.instruction).toContain(c.goldPreviews[finding])
+   expect(result.instruction).toContain('Order variant')
+   expect(result.heat).toBe(finding==='Blame'?50:40)
+  }
+ }
 })

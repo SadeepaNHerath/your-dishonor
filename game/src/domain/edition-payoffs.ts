@@ -63,12 +63,13 @@ const scenes:Record<OrderId,readonly {prop:string;line:string}[]>={
 }
 export function editionPayoff(order:OrderId,index=0){return scenes[order][index]??scenes[order][0]}
 
+// The variant adds a comic condition to the case's own order.
 const specialInstructions=[
  '',
- 'arrange for a sandwich to testify',
- 'arrange subtitles for the soup',
- 'organise public bell duty',
- 'appoint a ceremonial receipt keeper'
+ 'The sandwich must testify under oath.',
+ 'The soup must have subtitles for every slurp.',
+ 'The public bell must keep an hourly duty roster.',
+ 'A ceremonial keeper must file every receipt.'
 ]
 export function specialInstruction(index:number){
  return specialInstructions[index]||undefined
