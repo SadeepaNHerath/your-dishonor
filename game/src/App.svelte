@@ -8,6 +8,7 @@
  import Trial from './views/Trial.svelte'
  import Locker from './views/Locker.svelte'
  import Newspaper from './views/Newspaper.svelte'
+ import GalleryReel from './views/GalleryReel.svelte'
  import {dailyEdition} from './domain/newspaper'
  import Appeals from './views/Appeals.svelte'
  import CaseRegister from './views/CaseRegister.svelte'
@@ -164,6 +165,7 @@
    <div><p class="case-number">Day {campaign.day} · Choose a folder</p><h1 class="dialogue">Which complaint comes first?</h1><div class="folder-list">{#each offers as c}<button class="primary" onclick={()=>choose(c.id)}>{c.title}</button>{/each}</div></div>
   {:else if screen==='ending' && ending!==undefined}
    {#if finalEdition}<Newspaper verdict={finalEdition}/>{/if}
+   <GalleryReel receipts={record.receipts} day={7} selectable {reduced}/>
    <Postcard id={ending} {archive} tp={record.score.tp} riots={record.receipts.filter(r=>r.riot).length} onreplay={replay}/>
    {#if record.receipts.length}<Appeals {record}/><ShareCard verdicts={record.receipts}/>{/if}
    <CaseRegister {archive}/>
@@ -171,6 +173,7 @@
    <div class="testimony"><span class="speaker">Min Potts · Court clerk</span><h1 class="dialogue" bind:this={heading} tabindex="-1">First on the docket. A sandwich with an alibi.</h1><p>Please keep the accused away from the exhibit.</p></div>
    <div class="controls"><button class="primary" onclick={()=>change('hearing')}>Call the first case</button><button class="quiet" onclick={()=>{line=0;change('opening')}}>Replay opening</button></div>
   {/if}
+  {#if campaign.day>1 && campaign.slot===0 && yesterday && (screen==='folders'||(screen==='hearing' && campaign.offers.length===1 && !record.receipts.some(r=>r.id===receiptId)))}<GalleryReel receipts={record.receipts} day={campaign.day-1} {reduced}/>{/if}
   </section>
  </main>
  <div class="save-tools"><span role="status">{status}</span><button class="quiet" onclick={download}>Export record</button></div>
