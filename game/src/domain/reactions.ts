@@ -48,7 +48,14 @@ const responses:Record<Exclude<OrderId,'Gold'>,Record<Finding,string>>={
   Blame:'“My complaint has lost a vowel. It sounds angrier.”'
  }
 }
-export function verdictReply(c:CourtCase,finding:Finding,order:OrderId){
+const specialReplies:Record<number,Record<Finding,string>>={
+ 1:{Guilty:'“I can testify, but please remove the mayonnaise.”',Acquit:'“The court has called a sandwich. I can go to lunch?”',Blame:'“I shall prepare the witness on wholemeal.”'},
+ 2:{Guilty:'“I shall subtitle the soup. How do you spell slurp?”',Acquit:'“The court will translate the soup. At last, a quiet bowl.”',Blame:'“I complained about the soup in plain English.”'},
+ 3:{Guilty:'“I can organise the bells. The neighbours may disagree.”',Acquit:'“The court rings the bells? I withdraw my alarm.”',Blame:'“I rang once. I did not ask for a bell committee.”'},
+ 4:{Guilty:'“I will keep the receipts. Where do I keep the keeper?”',Acquit:'“The court gets the receipts? Please keep mine.”',Blame:'“I brought one receipt. Now I am the keeper.”'}
+}
+export function verdictReply(c:CourtCase,finding:Finding,order:OrderId,edition=0){
+ if(order==='Gold'&&specialReplies[edition])return (finding==='Acquit'?c.accused:responsible(c,finding))+' '+specialReplies[edition][finding]
  if(order==='Gold' && c.id==='A11'){
   return finding==='Guilty'?'Kit Lift “A sandwich costume? I demand the right to remain lightly toasted.”':finding==='Acquit'?'Nell Potts “The court is paying for the costume? Put pockets in the bread.”':'Nell Potts “I shall provide the bread. Kit can supply his own dignity.”'
  }
@@ -58,6 +65,6 @@ export function verdictReply(c:CourtCase,finding:Finding,order:OrderId){
  const speaker=finding==='Acquit'?c.accused:responsible(c,finding)
  return speaker+' '+responses[order][finding]
 }
-export function reactionRecording(c:CourtCase,finding:Finding,order:OrderId){
- return verdictReply(c,finding,order)===c.reactions[finding]?c.id+'_reaction'+finding:undefined
+export function reactionRecording(c:CourtCase,finding:Finding,order:OrderId,edition=0){
+ return verdictReply(c,finding,order,edition)===c.reactions[finding]?c.id+'_reaction'+finding:undefined
 }

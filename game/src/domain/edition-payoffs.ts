@@ -62,3 +62,14 @@ const scenes:Record<OrderId,readonly {prop:string;line:string}[]>={
   {prop:'book',line:'The alphabet is on probation. Z has already missed its check-in.'}]
 }
 export function editionPayoff(order:OrderId,index=0){return scenes[order][index]??scenes[order][0]}
+
+const specialInstructions=[
+ '',
+ 'arrange for a sandwich to testify',
+ 'arrange subtitles for the soup',
+ 'organise public bell duty',
+ 'appoint a ceremonial receipt keeper'
+]
+export function specialInstruction(index:number){
+ return specialInstructions[index]||undefined
+}
