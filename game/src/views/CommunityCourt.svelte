@@ -1,10 +1,11 @@
 <script lang="ts">
  import {onMount} from 'svelte'
+ import WeeklyCup from './WeeklyCup.svelte'
  import {findings,type Finding} from '../domain/content'
  import {communityCaseSchema,communityPack,curatedCases,communityWeek,issueDraft,publicIssue,communityHistorySchema,type CommunityCase,type CommunityResult} from '../domain/community'
  let {onclose}:{onclose:()=>void}=$props()
  let dialog:HTMLDialogElement
- let tab=$state<'weekly'|'house'|'jury'|'write'>('weekly')
+ let tab=$state<'weekly'|'house'|'jury'|'cup'|'write'>('weekly')
  let week=communityWeek(new Date())
  let selected=$state<CommunityCase>(week.case)
  let finding=$state<Finding|undefined>()
@@ -79,11 +80,13 @@
   <div class="top"><h2 id="community-title">Community court</h2><button class="quiet" onclick={onclose}>Close</button></div>
   <p>Try the weekly docket, collect spectator ballots or write a case for review.</p>
   <nav aria-label="Community sections">
-   {#each [['weekly','Weekly docket'],['house','House docket'],['jury','Spectator jury'],['write','Write a case']] as [key,label]}
+   {#each [['weekly','Weekly docket'],['house','House docket'],['jury','Spectator jury'],['cup','Weekly cup'],['write','Write a case']] as [key,label]}
     <button aria-pressed={tab===key} class={{active:tab===key}} onclick={()=>changeTab(key as typeof tab)}>{label}</button>
    {/each}
   </nav>
-  {#if tab==='jury'||tab==='house'}
+  {#if tab==='cup'}
+   <WeeklyCup/>
+  {:else if tab==='jury'||tab==='house'}
    <label>House case <select value={selected.id} onchange={(e)=>{const c=curatedCases.find(c=>c.id===e.currentTarget.value);if(c)reset(c)}}>
     {#each curatedCases as c}<option value={c.id}>{c.title}</option>{/each}
    </select></label>
@@ -102,7 +105,7 @@
    </form>
    <label>Import a case pack <input type="file" accept=".json,application/json" onchange={importPack}/></label>
   {/if}
-  {#if tab!=='write'||preview}
+  {#if tab!=='cup' && (tab!=='write'||preview)}
    <section class="case">
     <h3>{selected.title}</h3><p><b>{selected.filer}</b> · {selected.claim}</p>
     <p><b>{selected.accused}</b> · {selected.defence}</p><p><b>Evidence</b> · {selected.evidence}</p>
