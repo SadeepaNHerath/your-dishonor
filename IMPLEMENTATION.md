@@ -39,3 +39,5 @@ F09 adds the full 63-case content catalogue, deterministic weekly dealing and th
 F10 adds a ten-beat gavel riot with timed and untimed play, keyboard lanes, pause, combo tracking and saved progress. The browser test triggers a riot through real verdicts and completes all ten beats. Nineteen unit tests and the targeted browser test passed.
 
 F11 adds the twelve statutes, six choices and one-use invocation in the following complaint. The Tuesday browser test confirms the Monday bell law returns and adds 20 TP. Twenty unit tests and targeted browser tests passed.
+
+F12 adds an evidence locker and ten returning prop jokes keyed to the first order. Sunday opens the callback automatically. The player can inspect it on earlier days.
