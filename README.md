@@ -1,31 +1,66 @@
 # Your Dishonor! · The People v. Lunch
 
-Open [the interactive game plan](index.html) directly in a browser. It works offline. Explore 63 case briefs under **63 cases**, or change the three Monday rulings in **Verdict lab** and try to start a riot. The calculator previews scoring only. It does not run the campaign or combat.
+A single-player courtroom comedy for desktop and mobile browsers. Hear absurd thefts and complaints, decide who pays, stamp an extravagant order, and survive the gallery when it riots. Follow the missing lunch hour through seven days and choose one of four endings.
 
-## Recommended production stack
+## Run locally
 
-The [engineering plan and 30 proposed GitHub changes](plan/04-engineering.md) cover **Svelte 5, Vite 8 and strict TypeScript**, Motion, Howler, IndexedDB and the writer preview. See the Engineering tab for the framework comparison, package compatibility, merge gates and later Vercel setup. The [gameplay plan](plan/03-play.md) adds recurring props, reactive headlines and an optional pass-the-device appeal. These are plans for development. The current board remains a paper model.
-
-## Design sources
-
-- [Story, characters, finale and four endings](plan/01-story.md)
-- [Complete docket, evidence, gold orders and suggested punishments](plan/02-docket.md)
-- [Rules, points, gavel combat, Monday script and presentation](plan/03-play.md)
-- [Engineering decisions, delivery estimates and tests](plan/04-engineering.md)
-- [Four independent AI reviews, revisions and balance comparison](plan/05-review.md)
-
-The recommended first development milestone after a table read is a four-hearing slice. Prove Monday, the first riot, and Tuesday's first invocation of a law before committing to the full set of variants. The campaign and engineering choices are proposals. No game project or public deployment has been created.
-
-## Maintaining the planning board
-
-The standalone HTML is generated from the Markdown and the files in tools/board. Change the sources, then rebuild. The order of the ten rows in the rules table maps to the keys in scoring.mjs. Keep IDs and columns stable. The tooling is separate from the proposed game stack.
+Use Node.js 24 or newer and npm.
 
 ```sh
-cd tools/board
+cd game
 npm ci
-npm run build
-npx playwright install chromium --only-shell
-npm test
+npm run dev
 ```
 
-The build checks the docket and Monday scores and prints the four-strategy comparison. The browser tests check the planning board in Chromium at four viewport widths. These checks do not replace game playtesting.
+Open the local URL printed by Vite. For the production build:
+
+```sh
+npm run build
+npm run preview
+```
+
+## Play
+
+Take the bench, read the testimony and exhibit, optionally question the witness, then choose a finding and order. The preview shows the responsible party, points and gallery heat before you stamp. At 100 heat, use the three lanes or keys 1–3 to restore order. Settings offer untimed riots, reduced motion, larger text and optional sound with volume control.
+
+Progress is saved locally in IndexedDB. Use **Export record** to keep a portable JSON copy and **Settings → Import record** to restore it. Saves belong to the browser and site origin. The ending screen includes the case register, read-only appeals and locally generated spoiler-controlled share cards.
+
+## Project
+
+- `game/` contains the Svelte 5, Vite and TypeScript game.
+- `game/src/domain/` holds scoring, dealing, laws, riot rules, appeals and save-independent logic.
+- `game/src/content/` holds the case catalogue, day dialogue, reactions and story scenes.
+- `game/src/views/` holds the courtroom, illustrated props and accessible controls.
+- `game/src/platform/` handles IndexedDB, validation and opt-in Howler audio. Motion drives the stamp performance.
+- `game/.storybook/` and the case preview stories provide a writer-facing component workshop.
+
+Edit case content with the schema in `game/src/domain/content.ts`. Run the checks below after edits. Start the writer workshop with `npm run storybook` from `game/`.
+
+## Verification
+
+```sh
+cd game
+npm run check
+npm test
+npm run build
+npm run test:smoke
+npx playwright install chromium
+npm run test:browser
+```
+
+For the full browser matrix:
+
+```sh
+npx playwright install chromium firefox webkit
+PLAYWRIGHT_ALL_BROWSERS=1 npm run test:browser -- --workers=3
+```
+
+The suite covers all 1,890 case/finding/order combinations, 48 law pairings, 10,000 seeded weeks, save recovery, a complete playable week and automated accessibility checks. GitHub Actions runs the Chromium gate on pull requests and the three-engine suite on main and on manual dispatch. Automated accessibility checks complement real-device and screen-reader playtesting.
+
+`npm run build-storybook` builds the separate writer workshop. Its output stays outside the game build.
+
+## Design archive
+
+The [story](plan/01-story.md), [docket](plan/02-docket.md), [play rules](plan/03-play.md), [engineering plan](plan/04-engineering.md) and [review](plan/05-review.md) preserve the design decisions. They contain ending spoilers. The standalone [planning board](index.html) is separate from the playable game. Its tooling lives in `tools/board/`.
+
+Hosting is deferred. The future Vercel configuration is documented in the engineering plan. The game build root is `game/` and its output is `dist/`.

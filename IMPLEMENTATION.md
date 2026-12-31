@@ -1,5 +1,10 @@
 # Implementation record
 
+The playable week and local release checks are complete. F19–F37 add authored side-case dialogue, reactive newspapers, appeals, illustrated exhibits and riots, share cards, evidence maps, audio controls, release tests, bespoke reactions, order art and writer documentation. Hosting remains deferred. See README.md for current commands.
+
+## Historical feature log
+
+
 The complete approved scope remains in plan/04-engineering.md, F01–F29. Hosting F30 is deferred at the user's request.
 
 Repository is private at https://github.com/SadeepaNHerath/your-dishonor. The approved design baseline passed the board's four-width browser checks before its first commit.

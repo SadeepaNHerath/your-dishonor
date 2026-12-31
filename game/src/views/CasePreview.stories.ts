@@ -1,9 +1,10 @@
 import type {Meta, StoryObj} from '@storybook/svelte-vite'
 import CasePreview from './CasePreview.svelte'
+import {week} from '../content/week'
 import {findings,orderIds} from '../domain/content'
 const meta={
  title:'Writing/Hearing',component:CasePreview,
- argTypes:{caseId:{control:'select',options:['A11','B11','C1']},finding:{control:'select',options:findings},order:{control:'select',options:orderIds}},
+ argTypes:{caseId:{control:'select',options:week.map(c=>c.id)},finding:{control:'select',options:findings},order:{control:'select',options:orderIds}},
  args:{caseId:'A11',finding:'Guilty',order:'Gold'}
 } satisfies Meta<typeof CasePreview>
 export default meta
