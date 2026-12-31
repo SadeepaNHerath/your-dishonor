@@ -45,3 +45,5 @@ F12 adds an evidence locker and ten returning prop jokes keyed to the first orde
 F13 preserves the current screen with the campaign snapshot, including folder and statute selection. Seeded simulations cover 200 complete weeks. Twenty-two unit tests and a clean type check passed.
 
 F14–F16 add the seven story scenes, including the ferry wage, private rain, flood promise, carbon copies, auction and Sunday testimony. Scenes can be skipped and the mandatory evidence remains available. The three campaign browser tests passed.
+
+F17 adds the Sunday trial, the hottest statute with earliest tie break, the first-order callback and Thursday's breakfast response. A full browser week reaches the trial and disposition. Twenty-three unit tests passed.
