@@ -1,7 +1,6 @@
 <script lang="ts">
  import {sentenceTerms} from '../domain/sentence'
  import {onMount} from 'svelte'
- import {animate} from 'motion'
  import {playSound} from '../platform/audio'
  import {speakLine,stopVoice} from '../platform/score'
  import VerdictTheatre from './VerdictTheatre.svelte'
@@ -24,8 +23,15 @@
   const voice=setTimeout(()=>{if(recording)speakLine(recording)},800)
   const cough=receipt.heat>=70?setTimeout(()=>playSound('cough'),750):undefined
   if(reduced||matchMedia('(prefers-reduced-motion: reduce)').matches)return ()=>{clearTimeout(cough);clearTimeout(voice);stopVoice()}
-  const a=animate(seal,{transform:['scale(2.2) rotate(-18deg)','scale(.95) rotate(-9deg)','scale(1) rotate(-9deg)'],opacity:[0,1,1]},{duration:.38})
-  return ()=>{clearTimeout(cough);clearTimeout(voice);stopVoice();a.stop()}
+  let disposed=false
+  let stop:(()=>void)|undefined
+  // The stamp remains visible if the animation module cannot be loaded.
+  import('motion').then(({animate})=>{
+   if(disposed)return
+   const animation=animate(seal,{transform:['scale(2.2) rotate(-18deg)','scale(.95) rotate(-9deg)','scale(1) rotate(-9deg)'],opacity:[0,1,1]},{duration:.38})
+   stop=()=>animation.stop()
+  }).catch(()=>{})
+  return ()=>{disposed=true;clearTimeout(cough);clearTimeout(voice);stopVoice();stop?.()}
  })
 
 </script>
