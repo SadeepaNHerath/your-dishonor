@@ -20,5 +20,6 @@ jobs:
           cache-dependency-path: game/package-lock.json
       - run: npm ci
       - run: npm run check
+      - run: npm test
       - run: npm run build
       - run: npm run test:smoke
