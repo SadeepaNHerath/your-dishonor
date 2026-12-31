@@ -22,7 +22,7 @@
 </script>
 <details class="cross" ontoggle={event=>{if(event.currentTarget.open&&!solved&&!catalogue)void loadCatalogue()}}>
  <summary>Cross examine the exhibit {solved?'· Resolved':''}</summary>
- <p><b>Exhibit under oath</b> · {courtCase.exhibitAlt}</p>
+  <p><b>Exhibit under oath</b> · {courtCase.exhibitAlt}</p>
  {#if solved}
   <p role="status">Contradiction resolved. The record supports your chosen account. +10 trolling points at sentencing.</p>
  {:else if loading}
@@ -30,11 +30,11 @@
  {:else if loadError}
   <p role="status">The evidence register could not be opened.</p><button onclick={loadCatalogue}>Try again</button>
  {:else}
-  <p>Which statement agrees with the exhibit record?</p>
+  <p>Min mixed three evidence slips from the docket. Which one belongs with this exhibit?</p>
   {#each choices as statement,i}
-   <button class="statement" onclick={()=>choose(statement.id)}><span>Statement {String.fromCharCode(65+i)}</span>{statement.note}</button>
+   <button class="statement" onclick={()=>choose(statement.id)}><span>Evidence slip {String.fromCharCode(65+i)}</span>{statement.note.replace(/^The evidence file reads:\s*/i,'')}</button>
   {/each}
-  {#if wrong}<p role="status">That account contradicts the exhibit. Check the recorded detail again.</p>{/if}
+  {#if wrong}<p role="status">That slip belongs with a different exhibit. Min’s file shuffle continues; try another.</p>{/if}
  {/if}
 </details>
 <style>

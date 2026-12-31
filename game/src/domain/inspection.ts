@@ -7,7 +7,7 @@ function words(text:string){
 export function nearbyNote(text:string):string|undefined{
  const time=/\b(\d{1,2}):(\d{2})\b/
  if(time.test(text))return text.replace(time,(_,h:string,m:string)=>h+':'+String((Number(m)+10)%60).padStart(2,'0'))
- const pairs=[['left','right'],['front','back'],['before','after'],['open','closed'],['first','last'],['inside','outside'],['empty','full']]
+ const pairs=[['left','right'],['front','back'],['before','after'],['open','closed'],['first','last'],['inside','outside'],['empty','full'],['underneath','above'],['below','above'],['top','bottom']]
  for(const [a,b] of pairs){
   const pattern=new RegExp('\\b('+a+'|'+b+')\\b','i')
   if(pattern.test(text))return text.replace(pattern,m=>{
