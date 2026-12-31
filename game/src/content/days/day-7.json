@@ -1,0 +1,90 @@
+{
+  "A71": {
+    "claim": "Someone stole the jury box.",
+    "defence": "The label says RETURN TO SENDER.",
+    "press": "Twelve jurors are still inside.",
+    "bestPrank": "Fine print",
+    "prankReplies": [
+      "Bea tries to lift the box. It objects in unison.",
+      "Postage is due for twelve jurors.",
+      "The box requests registered delivery."
+    ]
+  },
+  "A72": {
+    "claim": "She stole the judge’s robe.",
+    "defence": "The pockets contain fourteen spoons.",
+    "press": "There’s a note from the previous judge.",
+    "bestPrank": "Call an object",
+    "prankReplies": [
+      "Bea counts the spoons. One is a fork.",
+      "Each pocket needs its own witness.",
+      "The robe says the pockets did it."
+    ]
+  },
+  "A73": {
+    "claim": "He stole the key to the city.",
+    "defence": "It only opens the executive biscuit tin.",
+    "press": "Quill has changed the other locks.",
+    "bestPrank": "Demonstrate",
+    "prankReplies": [
+      "Bea opens the tin. The biscuits cheer.",
+      "The tin has crunchy rights.",
+      "The key asks to be returned to the tin."
+    ]
+  },
+  "A74": {
+    "claim": "She stole tomorrow’s headline.",
+    "defence": "The reverse says JUDGE CONVICTED.",
+    "press": "The paper has two sides that meet.",
+    "bestPrank": "Fine print",
+    "prankReplies": [
+      "Bea folds the paper. The judge appears twice.",
+      "Both headlines must print on one strip.",
+      "The headline asks for a final ruling."
+    ]
+  },
+  "B71": {
+    "claim": "My chair squeaks guilty.",
+    "defence": "Oil it and it squeaks innocent.",
+    "press": "The chair shares a vent with Quill.",
+    "bestPrank": "Call an object",
+    "prankReplies": [
+      "Bea oils it. The gallery objects.",
+      "The oil invoice says not guilty.",
+      "The chair cross-examines its cushion."
+    ]
+  },
+  "B72": {
+    "claim": "Everyone keeps shouting objection.",
+    "defence": "They thought it was the Wi-Fi password.",
+    "press": "The new password is I REST MY CASE.",
+    "bestPrank": "Fine print",
+    "prankReplies": [
+      "Bea objects. The Wi-Fi disconnects.",
+      "The password has no spaces. The court has plenty.",
+      "The router asks for a recess."
+    ]
+  },
+  "B73": {
+    "claim": "The gavel plays unlicensed percussion.",
+    "defence": "Its sheet music has exactly your riot count in beats.",
+    "press": "Bea has marked every third hit.",
+    "bestPrank": "Demonstrate",
+    "prankReplies": [
+      "Bea taps a beat. The gallery rolls in.",
+      "The gavel owes royalties in jelly.",
+      "The gavel requests a tiny drum kit."
+    ]
+  },
+  "B74": {
+    "claim": "The judge has a conflict of interest.",
+    "defence": "The interest is listed on my bank statement.",
+    "press": "The statement belongs to Quill.",
+    "bestPrank": "Fine print",
+    "prankReplies": [
+      "Bea checks the balance. It bows.",
+      "Interest is payable to the queue outside.",
+      "The statement asks to remain anonymous."
+    ]
+  }
+}
