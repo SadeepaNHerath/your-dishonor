@@ -1,0 +1,90 @@
+{
+  "A31": {
+    "claim": "He stole twelve umbrellas.",
+    "defence": "The hotel owns one umbrella and twelve mirrors.",
+    "press": "Every handle has the same initials.",
+    "bestPrank": "Demonstrate",
+    "prankReplies": [
+      "Bea turns the umbrella. Twelve judges duck.",
+      "Mirrors are charged per night.",
+      "The umbrella asks for a room with a view."
+    ]
+  },
+  "A32": {
+    "claim": "She stole our private rain.",
+    "defence": "Your yacht has a hole in it.",
+    "press": "The bottle says bottled at source.",
+    "bestPrank": "Fine print",
+    "prankReplies": [
+      "Bea pours rain into a cup.",
+      "The source is the hole in the yacht.",
+      "The bottle refuses to be a witness without a lid."
+    ]
+  },
+  "A33": {
+    "claim": "He stole the eighteenth hole.",
+    "defence": "I left seventeen perfectly good holes.",
+    "press": "His boot contains a receipt for seventeen.",
+    "bestPrank": "Call an object",
+    "prankReplies": [
+      "Bea digs a hole in the desk. Min invoices her.",
+      "The last hole costs extra.",
+      "The boot says it was only following the foot."
+    ]
+  },
+  "A34": {
+    "claim": "The decimal point is missing.",
+    "defence": "I tipped the waiter. The bank is his now.",
+    "press": "The point sits after the last zero.",
+    "bestPrank": "Fine print",
+    "prankReplies": [
+      "Bea moves the point. The gallery gasps.",
+      "One apology per decimal place.",
+      "The point refuses to be moved without punctuation."
+    ]
+  },
+  "B31": {
+    "claim": "My suit went to the speech without me.",
+    "defence": "The hanger needed the exposure.",
+    "press": "The sleeves are still on the hanger.",
+    "bestPrank": "Call an object",
+    "prankReplies": [
+      "Bea tries the suit. It makes a speech.",
+      "The hanger’s fee is in dry cleaning.",
+      "The hanger gives a moving address."
+    ]
+  },
+  "B32": {
+    "claim": "The silence package includes thoughts.",
+    "defence": "We offer them complimentary.",
+    "press": "The cucumber is making a noise.",
+    "bestPrank": "Demonstrate",
+    "prankReplies": [
+      "Bea squeezes it. The cucumber sings.",
+      "Thoughts are included in the small print.",
+      "The cucumber demands a quieter spa."
+    ]
+  },
+  "B33": {
+    "claim": "The hedge blocks my sunset.",
+    "defence": "I trimmed it into a sunset for you.",
+    "press": "The hedge has a perfect orange horizon.",
+    "bestPrank": "Call an object",
+    "prankReplies": [
+      "Bea moves the hedge. Night falls.",
+      "Autumn is included in the maintenance contract.",
+      "The hedge requests a standing ovation."
+    ]
+  },
+  "B34": {
+    "claim": "The yacht club paid me in exposure.",
+    "defence": "The piano was outside in a storm.",
+    "press": "The photograph shows the stage in the rain.",
+    "bestPrank": "Demonstrate",
+    "prankReplies": [
+      "Bea plays a note. Water comes out.",
+      "Dry notes earn interest.",
+      "The piano asks for a waterproof oath."
+    ]
+  }
+}
