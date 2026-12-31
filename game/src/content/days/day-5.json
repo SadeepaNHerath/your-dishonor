@@ -1,0 +1,90 @@
+{
+  "A51": {
+    "claim": "He stole the original.",
+    "defence": "The original says SAMPLE. My copy doesn’t.",
+    "press": "The warning vanished from the copy.",
+    "bestPrank": "Demonstrate",
+    "prankReplies": [
+      "Bea copies the copy. It gets promoted.",
+      "The original must pay rent on the copy.",
+      "The sheet claims it has never met the printer."
+    ]
+  },
+  "A52": {
+    "claim": "He stole my signature.",
+    "defence": "Mark is the pen. His owner is in the jury.",
+    "press": "The hand is sitting in the front row.",
+    "bestPrank": "Call an object",
+    "prankReplies": [
+      "Bea borrows the pen. It signs her resignation.",
+      "The signature must be accompanied by its hand.",
+      "The pen says the hand made it do it."
+    ]
+  },
+  "A53": {
+    "claim": "She stole a fake from the museum.",
+    "defence": "The forgery is worth more than the original.",
+    "press": "The insurance appraisal has two prices.",
+    "bestPrank": "Fine print",
+    "prankReplies": [
+      "Bea swaps the paintings. Their prices swap too.",
+      "The original must study harder.",
+      "The fake refuses to authenticate itself."
+    ]
+  },
+  "A54": {
+    "claim": "She stole half a haircut.",
+    "defence": "The customer escaped with the other half.",
+    "press": "The barber still has half the hat.",
+    "bestPrank": "Demonstrate",
+    "prankReplies": [
+      "Bea puts the hat on. It fits sideways.",
+      "The haircut comes with a reunion guarantee.",
+      "The hat requests its better half."
+    ]
+  },
+  "B51": {
+    "claim": "The clone claims birthday priority.",
+    "defence": "We were printed on the same sheet.",
+    "press": "The birth records share a carbon line.",
+    "bestPrank": "Fine print",
+    "prankReplies": [
+      "Bea lights a candle. Both blow it out.",
+      "Alternate candles are assigned by lot.",
+      "The candle asks which birthday it is."
+    ]
+  },
+  "B52": {
+    "claim": "The parrot stole my encore.",
+    "defence": "I taught the singer everything.",
+    "press": "The backstage tape has the bird singing first.",
+    "bestPrank": "Call an object",
+    "prankReplies": [
+      "Bea sings. The parrot corrects her.",
+      "The rider includes one cracker.",
+      "The parrot requests top billing."
+    ]
+  },
+  "B53": {
+    "claim": "The copier spreads gossip.",
+    "defence": "You left the secrets in the tray.",
+    "press": "The clerk’s name is on the print queue.",
+    "bestPrank": "Demonstrate",
+    "prankReplies": [
+      "Bea presses copy. Her own secret comes out.",
+      "The weather department accepts transfers.",
+      "The copier requests a confidential hearing."
+    ]
+  },
+  "B54": {
+    "claim": "The understudy stole my applause.",
+    "defence": "The applause track has an understudy too.",
+    "press": "Two clapping tracks are on the cue sheet.",
+    "bestPrank": "Call an object",
+    "prankReplies": [
+      "Bea claps. The audience auditions her.",
+      "The track charges by the hand.",
+      "The applause asks to take a bow."
+    ]
+  }
+}
