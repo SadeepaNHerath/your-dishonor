@@ -1,0 +1,4 @@
+:root{font-family:Georgia,serif;color:#29203e;background:#c6b5fc;font-synthesis:none}
+body{margin:0}
+main{max-width:70ch;margin:10vh auto;padding:32px;background:#fffae9;border:3px solid;border-radius:16px}
+h1{font-size:clamp(2.5rem,7vw,5rem);line-height:1}

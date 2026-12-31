@@ -1,0 +1,21 @@
+# Implementation record
+
+The complete approved scope remains in plan/04-engineering.md, F01–F29. Hosting F30 is deferred at the user's request.
+
+Repository is private at https://github.com/SadeepaNHerath/your-dishonor. The approved design baseline passed the board's four-width browser checks before its first commit.
+
+F01 establishes the Svelte package, strict TypeScript, production-output check and Node 24 GitHub workflow. Continue with F02 case schemas and writer preview, then the responsive stage and individual mechanics. Tests must run before each feature commit. Use short-lived branches and squash feature PRs.
+
+The initial title screen is a development placeholder. Full campaign, gameplay, animation, audio and save system remain to implement. No human playtesting or physical-device validation has occurred. Do not report the game complete until the whole campaign and all required features are verified.
+
+Visual direction for the production stage
+- Ink #29203e, paper #fffae9, wood #bc6248, brass #ffd65d, lilac #c6b5fc, wax #aa2c28.
+- Avenir/Arial bold for decisions and placards. Georgia for dialogue and formal documents.
+- Desktop keeps the witness stage above the judge's desk with evidence and decisions beside it. Phone stacks witness, dialogue and the current choice.
+- The oversized stamp, moving wig and missing clock wedge carry the identity. Repeated generic cards will be replaced with physical desk objects.
+- Motion responds to player choices. Every gag has a still and text equivalent.
+
+Next steps
+1. Verify and merge F01.
+2. Introduce Zod case schema and actual Monday script, reusable witness/dialogue components and Storybook.
+3. Follow the approved feature backlog through all 63 case briefs and four endings.
