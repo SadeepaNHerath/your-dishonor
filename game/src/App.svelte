@@ -3,6 +3,52 @@
  import CourtStage from './views/CourtStage.svelte'
  import HearingPanel from './views/HearingPanel.svelte'
  import {monday} from './content/monday'
+ import {onMount} from 'svelte'
+ import {newHearing,type Hearing} from './domain/hearing'
+ import {newRecord,type CourtRecord} from './domain/record'
+ import {loadSave,writeSave,exportSave,importSave,type Save} from './platform/save'
+ let hearing=$state<Hearing>(newHearing(monday[0]))
+ let record=$state<CourtRecord>(newRecord())
+ let revision:number|null=null
+ let ready=$state(false)
+ let status=$state('')
+ let queue=Promise.resolve()
+ let pending=0
+ let importInput=$state<HTMLInputElement>()
+ function restore(s:Save){
+  const c=monday.find(c=>c.id===s.progress.caseId)
+  if(!c)throw new Error('This hearing is unavailable.')
+  hearing={caseId:c.id,phase:s.progress.phase==='filed'?'verdict':s.progress.phase,pressed:s.progress.pressed,prank:s.progress.prank,reply:s.progress.reply}
+  record={score:s.progress.score,receipts:s.progress.receipts}
+  reduced=s.settings.reduced;large=s.settings.large;untimed=s.settings.untimed
+  screen='hearing';revision=s.revision
+ }
+ onMount(()=>{
+  loadSave().then(s=>{if(s)restore(s)}).catch(()=>{status='Saved record could not be opened. Export or continue in temporary mode.'}).finally(()=>ready=true)
+ })
+ function snapshot():Save{
+  return {version:1,revision:(revision??-1)+1,settings:{reduced,large,untimed},progress:{caseId:hearing.caseId,phase:record.receipts.length?'filed':hearing.phase,pressed:hearing.pressed,prank:hearing.prank,reply:hearing.reply,score:record.score,receipts:record.receipts}}
+ }
+ function persist(){
+  const s=snapshot()
+  const ticket=++pending
+  status='Saving…'
+  queue=queue.then(async()=>{
+   s.revision=(revision??-1)+1
+   try{await writeSave(s,revision);revision=s.revision;if(ticket===pending)status='Saved'}
+   catch{status='Temporary mode. Export your record to keep it.'}
+  })
+ }
+ function download(){
+  const url=URL.createObjectURL(new Blob([exportSave(snapshot())],{type:'application/json'}))
+  const a=document.createElement('a');a.href=url;a.download='your-dishonor-save.json';a.click();URL.revokeObjectURL(url)
+ }
+ async function importFile(e:Event){
+  const file=(e.currentTarget as HTMLInputElement).files?.[0]
+  if(!file)return
+  try{const s=importSave(await file.text());restore(s);persist();await closeSettings()}
+  catch{status='That file is not a valid save.'}
+ }
  let screen=$state<'title'|'opening'|'court'|'hearing'>('title')
  let line=$state(0)
  let settings=$state(false)
@@ -22,6 +68,7 @@
  ]
  async function change(next:typeof screen){screen=next;await tick();heading?.focus()}
  async function next(){if(line<opening.length-1){line++;await tick();heading?.focus()}else await change('court')}
+ $effect(()=>{if(ready && screen==='hearing'){JSON.stringify([hearing,record,reduced,large,untimed]);persist()}})
  async function closeSettings(){dialog?.close();settings=false;await tick();settingsButton.focus()}
  async function showSettings(){settings=true;await tick();dialog?.showModal()}
 </script>
@@ -38,13 +85,14 @@
    <div class="testimony" aria-live="polite"><span class="speaker">{opening[line][0]}</span><h1 class="dialogue" bind:this={heading} tabindex="-1">{opening[line][1]}</h1></div>
    <div class="controls"><button class="primary" onclick={next}>{line===opening.length-1?'Take your seat':'Continue'} <span>→</span></button><button class="quiet" onclick={()=>change('court')}>Skip opening</button></div>
   {:else if screen==='hearing'}
-   <HearingPanel courtCase={monday[0]}/>
+   <HearingPanel courtCase={monday.find(c=>c.id===hearing.caseId)??monday[0]} bind:hearing bind:record/>
   {:else}
    <div class="testimony"><span class="speaker">Min Potts · Court clerk</span><h1 class="dialogue" bind:this={heading} tabindex="-1">First on the docket. A sandwich with an alibi.</h1><p>Please keep the accused away from the exhibit.</p></div>
    <div class="controls"><button class="primary" onclick={()=>change('hearing')}>Call the first case</button><button class="quiet" onclick={()=>{line=0;change('opening')}}>Replay opening</button></div>
   {/if}
   </section>
  </main>
+ <div class="save-tools"><span role="status">{status}</span><button class="quiet" onclick={download}>Export record</button></div>
  <footer><span>A very serious court. A deeply unserious judge.</span><span>Keep your receipt.</span></footer>
  {#if settings}
   <dialog bind:this={dialog} oncancel={(e)=>{e.preventDefault();closeSettings()}}>
@@ -52,6 +100,7 @@
    <label><input type="checkbox" bind:checked={reduced}/> Reduce motion</label>
    <label><input type="checkbox" bind:checked={large}/> Larger text</label>
    <label><input type="checkbox" bind:checked={untimed}/> Untimed riots</label>
+   <button class="quiet" onclick={()=>importInput?.click()}>Import record</button><input type="file" accept="application/json,.json" bind:this={importInput} onchange={importFile} hidden/>
    <p class="setting-note">All dialogue is written. Sound will start muted. Untimed riots keep the same rewards.</p>
    <button class="primary" onclick={closeSettings}>Back to court</button>
   </dialog>

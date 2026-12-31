@@ -1,13 +1,11 @@
 <script lang="ts">
- import {tick,untrack} from 'svelte'
- import {newRecord,stamp} from '../domain/record'
+ import {tick} from 'svelte'
+ import {stamp,type CourtRecord} from '../domain/record'
  import type {Finding,OrderId} from '../domain/content'
  import VerdictTray from './VerdictTray.svelte'
  import {pranks,type CourtCase} from '../domain/content'
- import {hear,newHearing,type HearingAction} from '../domain/hearing'
- let {courtCase}:{courtCase:CourtCase}=$props()
- let hearing=$state(untrack(()=>newHearing(courtCase)))
- let record=$state(newRecord())
+ import {hear,type Hearing,type HearingAction} from '../domain/hearing'
+ let {courtCase,hearing=$bindable(),record=$bindable()}:{courtCase:CourtCase;hearing:Hearing;record:CourtRecord}=$props()
  let receipt=$derived(record.receipts[0])
  let focus=$state<HTMLElement>()
  async function commit(f:Finding,o:OrderId){record=stamp(record,'week/1/A',courtCase,f,o,hearing);await tick();focus?.focus()}

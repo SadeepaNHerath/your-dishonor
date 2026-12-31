@@ -29,3 +29,5 @@ F04 connects A11 to the stage with claim, defence, evidence, optional questionin
 F05 adds all ten order previews and all three liable parties. The pure scorer implements fit, repeats, taper, prank, law, brink and streak terms. Thirteen unit tests cover approved Monday scores and all targets. Six browser tests verify the 115-point first verdict, heat and changing the payer. No stamp commit is exposed until F06.
 
 F06 adds immutable, idempotent receipts and the animated stamp. Fourteen unit tests and seven browser tests passed locally. GitHub checks for F03–F05 reported browser timeouts on Linux. Investigating the shared CI issue before merging those features.
+
+F07 adds IndexedDB storage, revision conflict protection, portable JSON and save status. A browser test exposed a stale Saved indicator during queued writes. The indicator now waits for the latest write, and reload preserves the stamped receipt. Save recovery currently supports version 1.
