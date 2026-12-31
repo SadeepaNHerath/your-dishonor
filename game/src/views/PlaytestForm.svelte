@@ -1,16 +1,19 @@
 <script lang="ts">
- import {playtestSchema,feedbackText,feedbackIssue,type Playtest} from '../domain/playtest'
+ import {playtestSchema,feedbackText,feedbackIssue,summarizeRun,type Playtest} from '../domain/playtest'
+ import type {CourtRecord} from '../domain/record'
+ let {record}:{record?:CourtRecord}=$props()
  let rating=$state<number|undefined>()
  let clarity=$state<number|undefined>()
  let replay=$state<Playtest['replay']|undefined>()
  let device=$state<Playtest['device']|undefined>()
  let friction=$state('')
+ let includeRun=$state(false)
  let report=$state<Playtest|undefined>()
  let message=$state('')
  function prepare(){
   const result=playtestSchema.safeParse({rating,clarity,replay,device,friction})
   if(!result.success){message='Choose both ratings, a device and a replay answer before preparing feedback.';return}
-  report=result.data;message='Review the report before sharing it.'
+  report=playtestSchema.parse({...result.data,...(record&&includeRun?{run:summarizeRun(record.receipts)}:{})});message='Review the report before sharing it.'
  }
  function download(json=false){
   if(!report)return
@@ -34,6 +37,7 @@
    <label>Would you play another week? <select required bind:value={replay}><option value={undefined}>Choose an answer</option><option value="yes">Yes</option><option value="maybe">Maybe</option><option value="no">No</option></select></label>
    <label>Device <select required bind:value={device}><option value={undefined}>Choose a device</option><option value="phone">Phone</option><option value="tablet">Tablet</option><option value="desktop">Desktop</option><option value="other">Other</option></select></label>
    <label>What was confusing or memorable? <textarea maxlength="500" bind:value={friction} rows="3"></textarea></label>
+   {#if record}<label class="run-choice"><input type="checkbox" bind:checked={includeRun}/> Include aggregate stats from this week (hearings, order variety and riots)</label>{/if}
    <button type="submit">Prepare feedback</button>
   </form>
  {/if}
@@ -41,6 +45,7 @@
 </section>
 <style>
  .feedback{background:#fffaf0;border:2px solid #b28a64;padding:16px;margin:12px 0}
+.run-choice{display:flex;align-items:flex-start;gap:10px}.run-choice input{width:20px;height:20px;flex:none;margin:0}
  label{display:block;margin:10px 0;font-weight:700}select,textarea{display:block;width:100%;font:inherit;min-height:44px;padding:8px;border:2px solid #7967aa;border-radius:6px;background:white;color:#29203e}
  button,a{display:inline-block;min-height:44px;padding:10px 14px;border:2px solid #7967aa;background:#e5dcf4;border-radius:6px;font-weight:700;color:#29203e}
  pre{white-space:pre-wrap;overflow-wrap:anywhere;font:16px/1.4 Georgia}p{font:16px/1.4 Georgia}

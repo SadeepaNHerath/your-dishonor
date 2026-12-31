@@ -1,10 +1,20 @@
 import {z} from 'zod'
+export const runSummarySchema=z.object({
+ hearings:z.number().int().min(0).max(63),
+ orderFamilies:z.number().int().min(0).max(10),
+ riots:z.number().int().min(0).max(21)
+}).strict()
+export type RunSummary=z.infer<typeof runSummarySchema>
+export function summarizeRun(receipts:readonly {orderId:string;riot:boolean}[]):RunSummary{
+ return {hearings:Math.min(63,receipts.length),orderFamilies:Math.min(10,new Set(receipts.map(r=>r.orderId)).size),riots:Math.min(21,receipts.filter(r=>r.riot).length)}
+}
 export const playtestSchema=z.object({
  rating:z.number().int().min(1).max(10),
  clarity:z.number().int().min(1).max(10),
  replay:z.enum(['yes','maybe','no']),
  device:z.enum(['phone','tablet','desktop','other']),
- friction:z.string().trim().max(500)
+ friction:z.string().trim().max(500),
+ run:runSummarySchema.optional()
 })
 export type Playtest=z.infer<typeof playtestSchema>
 export function feedbackText(report:Playtest){
@@ -13,6 +23,10 @@ export function feedbackText(report:Playtest){
   'Clarity of the controls: '+report.clarity+'/10',
   'Would play another week: '+report.replay,
   'Device: '+report.device,
+  ...(report.run?['','Optional run summary (no player ID or timestamps):',
+   'Hearings completed: '+report.run.hearings,
+   'Order families used: '+report.run.orderFamilies,
+   'Gallery riots: '+report.run.riots]:[]),
   '', 'What was confusing or memorable?',report.friction||'No additional notes.'
  ].join('\n')
 }
@@ -21,9 +35,11 @@ export function feedbackIssue(report:Playtest){
 }
 
 export function summarizePlaytests(reports:readonly Playtest[]){
- if(!reports.length)return {count:0,enjoyment:null,clarity:null,replay:{yes:0,maybe:0,no:0}}
+ if(!reports.length)return {count:0,enjoyment:null,clarity:null,replay:{yes:0,maybe:0,no:0},runReports:0,meanHearings:null,meanOrderFamilies:null,totalRiots:0}
  const replay={yes:0,maybe:0,no:0}
  for(const r of reports)replay[r.replay]++
  const mean=(key:'rating'|'clarity')=>Math.round(reports.reduce((n,r)=>n+r[key],0)/reports.length*100)/100
- return {count:reports.length,enjoyment:mean('rating'),clarity:mean('clarity'),replay}
+ const runs=reports.flatMap(r=>r.run?[r.run]:[])
+ const runMean=(key:'hearings'|'orderFamilies')=>runs.length?Math.round(runs.reduce((n,r)=>n+r[key],0)/runs.length*100)/100:null
+ return {count:reports.length,enjoyment:mean('rating'),clarity:mean('clarity'),replay,runReports:runs.length,meanHearings:runMean('hearings'),meanOrderFamilies:runMean('orderFamilies'),totalRiots:runs.reduce((n,r)=>n+r.riots,0)}
 }

@@ -197,7 +197,7 @@
    {#if answer==='tear'}<ReopenedDocket bind:record/>{/if}
    <Postcard {record} {answer} id={ending} {archive} tp={record.score.tp} riots={record.receipts.filter(r=>r.riot).length} onreplay={replay}/>
    {#if record.receipts.length}<Appeals {record}/><ShareCard verdicts={record.receipts}/>{/if}
-   <details><summary>Give playtest feedback</summary><PlaytestForm/></details>
+   <details><summary>Give playtest feedback</summary><PlaytestForm {record}/></details>
    <JudgeCabinet bind:archive/>
    <CaseRegister {archive}/>
   {:else}
