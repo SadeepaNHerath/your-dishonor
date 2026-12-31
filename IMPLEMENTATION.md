@@ -27,3 +27,5 @@ F02 merged after GitHub CI passed. F03 replaces the placeholder with an original
 F04 connects A11 to the stage with claim, defence, evidence, optional questioning and exactly one prank. Ten unit tests and five browser tests pass with zero Svelte diagnostics. Outcomes distinguish Hit, Miss and Skip. F03 CI was still queued during this feature, so F04 is stacked against F03 until its CI finishes.
 
 F05 adds all ten order previews and all three liable parties. The pure scorer implements fit, repeats, taper, prank, law, brink and streak terms. Thirteen unit tests cover approved Monday scores and all targets. Six browser tests verify the 115-point first verdict, heat and changing the payer. No stamp commit is exposed until F06.
+
+F06 adds immutable, idempotent receipts and the animated stamp. Fourteen unit tests and seven browser tests passed locally. GitHub checks for F03–F05 reported browser timeouts on Linux. Investigating the shared CI issue before merging those features.

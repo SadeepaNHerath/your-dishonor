@@ -2,7 +2,7 @@
  import {orders,findings,type CourtCase,type Finding,type OrderId} from '../domain/content'
  import {initialScore,preview,type ScoreState} from '../domain/verdict'
  import type {Hearing} from '../domain/hearing'
- let {courtCase,prank,score=initialScore()}:{courtCase:CourtCase;prank:Hearing['prank'];score?:ScoreState}=$props()
+ let {courtCase,prank,score=initialScore(),onstamp}:{courtCase:CourtCase;prank:Hearing['prank'];score?:ScoreState;onstamp?:(f:Finding,o:OrderId)=>void}=$props()
  let finding=$state<Finding>('Guilty')
  let order=$state<OrderId>('Gold')
  let all=$state(false)
@@ -18,9 +18,11 @@
  <div class="receipt" aria-live="polite"><span>Proposed ruling • Still editable</span><h2>{projection.instruction}</h2><p>{projection.gag}</p><div class="numbers"><b>+{projection.gain} trolling points</b><b>Heat {score.heat} → {projection.heat}</b></div><p class="terms">{Object.entries(projection.terms).filter(([,n])=>n>0).map(([k,n])=>k+' +'+n).join(' · ')||'No points'}</p>
  {#if projection.riot}<p class="warning">The gallery will riot at 100 heat.</p>{:else if projection.heat>=70}<p>Bea is counting in. The gallery is getting restless.</p>{/if}
  </div>
+ {#if onstamp}<button class="stamp-button" onclick={()=>onstamp?.(finding,order)}>STAMP VERDICT</button>{/if}
  <p class="hint">Review the responsible party before stamping. Your ruling will become public record.</p>
 </div>
 <style>
+ .stamp-button{display:block;background:#a4312c;color:#fff4d5;box-shadow:4px 5px #29203e;font-weight:900;letter-spacing:.06em;padding:18px 28px;transform:rotate(-2deg)}
  fieldset{border:0;padding:0;margin:22px 0}legend{font-weight:800;font-size:14px;margin-bottom:10px}.choices,.order-options{display:flex;gap:10px;flex-wrap:wrap}
  button{padding:12px 16px;background:#fffaf0;border:2px solid #29203e;border-radius:8px;min-height:48px;font-weight:700;text-align:left}.selected{background:#ffd65d;box-shadow:2px 3px #29203e}small{display:block;font-size:11px;margin-top:5px;font-weight:500}
  .order-options button{flex:1;min-width:180px}.receipt{background:#fffaf0;border:2px dashed #b28a64;padding:22px;margin:16px 0}.receipt>span{font:italic 13px Georgia;color:#705479}.receipt h2{font:700 23px/1.3 Georgia}

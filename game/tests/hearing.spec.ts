@@ -30,3 +30,12 @@ test('preview shows the payer and all ten orders',async({page})=>{
  await expect(page.getByRole('button',{name:'Fine one moon',exact:true})).toBeVisible()
  await expect(page.getByRole('button',{name:'Outlaw a favourite vowel',exact:true})).toBeVisible()
 })
+test('stamp commits the shown verdict and removes the controls',async({page})=>{
+ await page.goto('/')
+ for(const name of ['Take the bench','Skip opening','Call the first case','Hear the defence','Examine evidence','Question the witness','Call an object','Prepare a verdict','999 years on hold'])
+  await page.getByRole('button',{name,exact:false}).click()
+ await page.getByRole('button',{name:'STAMP VERDICT',exact:true}).click()
+ await expect(page.getByText('115 trolling points · 50 heat',{exact:true})).toBeVisible()
+ await expect(page.getByRole('button',{name:'STAMP VERDICT'})).toHaveCount(0)
+ await expect(page.getByRole('heading',{name:'Kit Lift receives 999 years on hold.'})).toBeFocused()
+})
