@@ -3,6 +3,21 @@
  import CourtStage from './views/CourtStage.svelte'
  import HearingPanel from './views/HearingPanel.svelte'
  import {monday} from './content/monday'
+ import {week} from './content/week'
+ import {newCampaign,advance,type Campaign} from './domain/campaign'
+ let campaign=$state<Campaign>(newCampaign())
+ let offers=$derived(campaign.offers.map(id=>week.find(c=>c.id===id)!))
+ let current=$derived(week.find(c=>c.id===hearing.caseId)??monday[0])
+ let receiptId=$derived([campaign.run,campaign.day,campaign.slot].join('/'))
+ let finished=$state(false)
+ function choose(id:string){hearing=newHearing(week.find(c=>c.id===id)!);screen='hearing'}
+ function nextCase(){
+  const next=advance(campaign,hearing.caseId)
+  if(!next){finished=true;screen='ending';return}
+  campaign=next
+  hearing=newHearing(week.find(c=>c.id===next.offers[0])!)
+  screen=next.offers.length>1?'folders':'hearing'
+ }
  import {onMount} from 'svelte'
  import {setSound,playSound} from './platform/audio'
  import {newHearing,type Hearing} from './domain/hearing'
@@ -17,18 +32,19 @@
  let pending=0
  let importInput=$state<HTMLInputElement>()
  function restore(s:Save){
-  const c=monday.find(c=>c.id===s.progress.caseId)
+  const c=week.find(c=>c.id===s.progress.caseId)
   if(!c)throw new Error('This hearing is unavailable.')
+  campaign=s.campaign??newCampaign()
   hearing={caseId:c.id,phase:s.progress.phase==='filed'?'verdict':s.progress.phase,pressed:s.progress.pressed,prank:s.progress.prank,reply:s.progress.reply}
   record={score:s.progress.score,receipts:s.progress.receipts}
   reduced=s.settings.reduced;large=s.settings.large;untimed=s.settings.untimed;sound=s.settings.sound;setSound(sound)
-  screen='hearing';revision=s.revision
+  screen=campaign.offers.length>1 && s.progress.phase==='claim' && !s.progress.pressed ? 'folders':'hearing';revision=s.revision
  }
  onMount(()=>{
   loadSave().then(s=>{if(s)restore(s)}).catch(()=>{status='Saved record could not be opened. Export or continue in temporary mode.'}).finally(()=>ready=true)
  })
  function snapshot():Save{
-  return {version:1,revision:(revision??-1)+1,settings:{reduced,large,untimed,sound},progress:{caseId:hearing.caseId,phase:record.receipts.length?'filed':hearing.phase,pressed:hearing.pressed,prank:hearing.prank,reply:hearing.reply,score:record.score,receipts:record.receipts}}
+  return {version:1,campaign,revision:(revision??-1)+1,settings:{reduced,large,untimed,sound},progress:{caseId:hearing.caseId,phase:record.receipts.some(r=>r.id===receiptId)?'filed':hearing.phase,pressed:hearing.pressed,prank:hearing.prank,reply:hearing.reply,score:record.score,receipts:record.receipts}}
  }
  function persist(){
   const s=snapshot()
@@ -50,7 +66,7 @@
   try{const s=importSave(await file.text());restore(s);persist();await closeSettings()}
   catch{status='That file is not a valid save.'}
  }
- let screen=$state<'title'|'opening'|'court'|'hearing'>('title')
+ let screen=$state<'title'|'opening'|'court'|'hearing'|'folders'|'ending'>('title')
  let line=$state(0)
  let settings=$state(false)
  let reduced=$state(typeof matchMedia==='function' && matchMedia('(prefers-reduced-motion: reduce)').matches)
@@ -70,7 +86,7 @@
  ]
  async function change(next:typeof screen){screen=next;await tick();heading?.focus()}
  async function next(){if(line<opening.length-1){line++;await tick();heading?.focus()}else await change('court')}
- $effect(()=>{if(ready && screen==='hearing'){JSON.stringify([hearing,record,reduced,large,untimed,sound]);persist()}})
+ $effect(()=>{if(ready && (screen==='hearing'||screen==='folders'||screen==='ending')){JSON.stringify([campaign,hearing,record,reduced,large,untimed,sound]);persist()}})
  async function closeSettings(){dialog?.close();settings=false;await tick();settingsButton.focus()}
  async function showSettings(){settings=true;await tick();dialog?.showModal()}
 </script>
@@ -87,7 +103,11 @@
    <div class="testimony" aria-live="polite"><span class="speaker">{opening[line][0]}</span><h1 class="dialogue" bind:this={heading} tabindex="-1">{opening[line][1]}</h1></div>
    <div class="controls"><button class="primary" onclick={next}>{line===opening.length-1?'Take your seat':'Continue'} <span>→</span></button><button class="quiet" onclick={()=>change('court')}>Skip opening</button></div>
   {:else if screen==='hearing'}
-   <HearingPanel courtCase={monday.find(c=>c.id===hearing.caseId)??monday[0]} bind:hearing bind:record {reduced}/>
+   <HearingPanel courtCase={current} bind:hearing bind:record {reduced} {receiptId} day={campaign.day} oncontinue={nextCase}/>
+  {:else if screen==='folders'}
+   <div><p class="case-number">Day {campaign.day} · Choose a folder</p><h1 class="dialogue">Which complaint comes first?</h1><div class="folder-list">{#each offers as c}<button class="primary" onclick={()=>choose(c.id)}>{c.title}</button>{/each}</div></div>
+  {:else if screen==='ending'}
+   <div><h1>Week filed!</h1><p>{record.score.tp} trolling points. The court thanks you for your service.</p><button class="primary" onclick={()=>{campaign=newCampaign(campaign.run+1,campaign.seen,campaign.seed);record=newRecord();hearing=newHearing(week.find(c=>c.id===campaign.offers[0])!);finished=false;screen='folders'}}>Start another week</button></div>
   {:else}
    <div class="testimony"><span class="speaker">Min Potts · Court clerk</span><h1 class="dialogue" bind:this={heading} tabindex="-1">First on the docket. A sandwich with an alibi.</h1><p>Please keep the accused away from the exhibit.</p></div>
    <div class="controls"><button class="primary" onclick={()=>change('hearing')}>Call the first case</button><button class="quiet" onclick={()=>{line=0;change('opening')}}>Replay opening</button></div>

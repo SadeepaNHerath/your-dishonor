@@ -33,3 +33,5 @@ F06 adds immutable, idempotent receipts and the animated stamp. Fourteen unit te
 F07 adds IndexedDB storage, revision conflict protection, portable JSON and save status. A browser test exposed a stale Saved indicator during queued writes. The indicator now waits for the latest write, and reload preserves the stamped receipt. Save recovery currently supports version 1.
 
 F08 adds a Motion stamp and prop performance with reduced-motion support. Original synthesized stamp, paper and spring sounds use Howler and start muted. Fifteen unit tests and eight browser tests passed. GitHub checks for F06 and F07 passed after the stable hover fix.
+
+F09 adds the full 63-case content catalogue, deterministic weekly dealing and the Monday sequence. Four-week discovery tests cover both folder choices. The remaining case dialogue uses a first editorial pass and needs a comedy revision. Seventeen unit and nine browser tests passed, including the mandatory bell clue.
