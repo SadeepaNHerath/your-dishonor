@@ -1,13 +1,14 @@
 <script lang="ts">
  import {orders,findings,type CourtCase,type Finding,type OrderId} from '../domain/content'
+ import {laws} from '../domain/laws'
  import {initialScore,preview,type ScoreState} from '../domain/verdict'
  import type {Hearing} from '../domain/hearing'
- let {courtCase,prank,score=initialScore(),onstamp}:{courtCase:CourtCase;prank:Hearing['prank'];score?:ScoreState;onstamp?:(f:Finding,o:OrderId)=>void}=$props()
+ let {courtCase,prank,score=initialScore(),law,invoke=false,oninvoke,onstamp}:{courtCase:CourtCase;prank:Hearing['prank'];score?:ScoreState;law?:string;invoke?:boolean;oninvoke?:()=>void;onstamp?:(f:Finding,o:OrderId)=>void}=$props()
  let finding=$state<Finding>('Guilty')
  let order=$state<OrderId>('Gold')
  let all=$state(false)
  const labels={Guilty:'Convict',Acquit:'Acquit',Blame:'Blame the filer'}
- let projection=$derived(preview(score,courtCase,finding,order,prank))
+ let projection=$derived(preview(score,courtCase,finding,order,prank,invoke))
  let available=$derived(all?orders:orders.filter(o=>['Warning','Gold','Hold'].includes(o.id)))
 </script>
 <div class="verdict-tray">
@@ -15,6 +16,7 @@
  <fieldset><legend>Who pays?</legend><div class="choices">{#each findings as f}<button class={{selected:finding===f}} aria-pressed={finding===f} onclick={()=>finding=f}>{labels[f]}<small>{f==='Acquit'?'Court pays':f==='Blame'?courtCase.filer:courtCase.accused}</small></button>{/each}</div></fieldset>
  <fieldset><legend>Choose the order</legend><div class="order-options">{#each available as o}<button class={{selected:order===o.id}} aria-pressed={order===o.id} onclick={()=>order=o.id}>{o.id==='Gold'?courtCase.gold:o.name}{#if o.id===courtCase.fit}<small>★ Fits the exhibit</small>{/if}</button>{/each}</div></fieldset>
  {#if !all}<button class="quiet" onclick={()=>all=true}>All 10 orders</button>{/if}
+ {#if law}<button aria-pressed={invoke} onclick={oninvoke}>{invoke?'Law invoked':'Invoke law'} · {law}</button>{#if invoke}<p class="law-reply">{laws.find(l=>l[0]===law)?.[2]}</p>{/if}{/if}
  <div class="receipt" aria-live="polite"><span>Proposed ruling • Still editable</span><h2>{projection.instruction}</h2><p>{projection.gag}</p><div class="numbers"><b>+{projection.gain} trolling points</b><b>Heat {score.heat} → {projection.heat}</b></div><p class="terms">{Object.entries(projection.terms).filter(([,n])=>n>0).map(([k,n])=>k+' +'+n).join(' · ')||'No points'}</p>
  {#if projection.riot}<p class="warning">The gallery will riot at 100 heat.</p>{:else if projection.heat>=70}<p>Bea is counting in. The gallery is getting restless.</p>{/if}
  </div>

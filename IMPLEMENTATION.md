@@ -37,3 +37,5 @@ F08 adds a Motion stamp and prop performance with reduced-motion support. Origin
 F09 adds the full 63-case content catalogue, deterministic weekly dealing and the Monday sequence. Four-week discovery tests cover both folder choices. The remaining case dialogue uses a first editorial pass and needs a comedy revision. Seventeen unit and nine browser tests passed, including the mandatory bell clue.
 
 F10 adds a ten-beat gavel riot with timed and untimed play, keyboard lanes, pause, combo tracking and saved progress. The browser test triggers a riot through real verdicts and completes all ten beats. Nineteen unit tests and the targeted browser test passed.
+
+F11 adds the twelve statutes, six choices and one-use invocation in the following complaint. The Tuesday browser test confirms the Monday bell law returns and adds 20 TP. Twenty unit tests and targeted browser tests passed.

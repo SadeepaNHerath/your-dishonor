@@ -23,5 +23,7 @@ test('a hot Monday triggers a playable riot and resets heat',async({page})=>{
  }
  await expect(page.getByRole('heading',{name:'Order restored!'})).toBeVisible()
  await page.getByRole('button',{name:'File the riot report'}).click()
- await expect(page.getByText(/Which complaint comes first/)).toBeVisible()
+ await expect(page.getByRole('heading',{name:'Your law takes effect.'})).toBeVisible()
+ await page.getByRole('button',{name:/Anything that rings must testify/}).click()
+ await expect(page.getByRole('heading',{name:'Which complaint comes first?'})).toBeVisible()
 })

@@ -6,10 +6,11 @@
  import VerdictTray from './VerdictTray.svelte'
  import {pranks,type CourtCase} from '../domain/content'
  import {hear,type Hearing,type HearingAction} from '../domain/hearing'
- let {courtCase,hearing=$bindable(),record=$bindable(),reduced=false,oncontinue,receiptId,day=1}:{courtCase:CourtCase;hearing:Hearing;record:CourtRecord;reduced?:boolean;oncontinue?:()=>void;receiptId:string;day?:number}=$props()
+ let {courtCase,hearing=$bindable(),record=$bindable(),reduced=false,oncontinue,receiptId,day=1,law,onlaw}:{courtCase:CourtCase;hearing:Hearing;record:CourtRecord;reduced?:boolean;oncontinue?:()=>void;receiptId:string;day?:number;law?:string;onlaw?:(v:boolean)=>void}=$props()
+ let invoke=$state(false)
  let receipt=$derived(record.receipts.find(r=>r.id===receiptId))
  let focus=$state<HTMLElement>()
- async function commit(f:Finding,o:OrderId){record=stamp(record,receiptId,courtCase,f,o,hearing);await tick();focus?.focus()}
+ async function commit(f:Finding,o:OrderId){record=stamp(record,receiptId,courtCase,f,o,hearing,invoke);if(invoke)onlaw?.(true);invoke=false;await tick();focus?.focus()}
  async function act(a:HearingAction){hearing=hear(hearing,a,courtCase);await tick();focus?.focus()}
 </script>
 <div class="hearing-panel">
@@ -34,7 +35,7 @@
   <p class="prank-result">{hearing.prank==='Hit'?'Prank landed · +30 TP at sentencing':'Prank missed · +10 gallery heat at sentencing'}</p>
   <button class="primary" onclick={()=>act({type:'next'})}>Prepare a verdict <span>→</span></button>
  {:else}
-  <VerdictTray {courtCase} prank={hearing.prank} score={record.score} onstamp={commit}/>
+  <VerdictTray {courtCase} prank={hearing.prank} score={record.score} {law} {invoke} oninvoke={()=>invoke=!invoke} onstamp={commit}/>
  {/if}
 </div>
 <style>
