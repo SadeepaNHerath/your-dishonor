@@ -2,7 +2,8 @@
  import {onMount} from 'svelte'
  import {resolveBeat,timedStrike,type Riot} from '../domain/riot'
  import {playSound} from '../platform/audio'
- let {riot=$bindable(),untimed=false,reduced=false,onfinish}:{riot:Riot;untimed?:boolean;reduced?:boolean;onfinish:()=>void}=$props()
+ import RiotTheatre from './RiotTheatre.svelte'
+ let {riot=$bindable(),untimed=false,reduced=false,lastOrder='the last order',onfinish}:{riot:Riot;untimed?:boolean;reduced?:boolean;lastOrder?:string;onfinish:()=>void}=$props()
  let ready=$state(false)
  let start=0
  let timer:ReturnType<typeof setTimeout>|undefined
@@ -25,7 +26,7 @@
  }
  function pause(){clear();riot={...riot,paused:true};ready=false}
  function resume(){riot={...riot,paused:false};cue()}
- function key(e:KeyboardEvent){if(e.repeat)return;const n=Number(e.key);if(n>=1&&n<=3)swing(n-1)}
+ function key(e:KeyboardEvent){if(e.repeat||document.querySelector('dialog[open]'))return;const n=Number(e.key);if(n>=1&&n<=3)swing(n-1)}
  onMount(()=>{mode=untimed;cue();return clear})
 </script>
 <svelte:window onkeydown={key} onblur={pause}/>
@@ -39,6 +40,7 @@
  {:else if riot.paused}
   <p>The gallery is waiting. Resume when ready.</p><button class="primary" onclick={resume}>Resume riot</button>
  {:else}
+  <RiotTheatre {riot} {ready} {reduced} {lastOrder}/>
   <p aria-live="polite">{threats[riot.beat]} · {lanes[riot.lanes[riot.beat]]} lane</p>
   <div class="lanes">{#each lanes as lane,i}<button class={{active:ready&&riot.lanes[riot.beat]===i}} onclick={()=>swing(i)}>{lane}<small>Key {i+1}</small></button>{/each}</div>
   <p>{riot.hits} hits · Combo {riot.combo}</p>
