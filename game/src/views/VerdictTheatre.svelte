@@ -61,7 +61,7 @@
     <div class="costume measure" aria-hidden="true">↔</div>
    {:else if receipt.orderId==='Gold'}
     <div class="costume gold-seal" aria-hidden="true">★</div>
-    <div class="costume special" aria-hidden="true"><ExhibitArt prop={exhibit}/></div>
+    <div class="costume special" aria-hidden="true"><ExhibitArt prop={exhibit} caseId={receipt.caseId}/></div>
    {/if}
    {#if receipt.orderId==='Hold'}
     <div class="readout" aria-hidden="true"><span>999 YEARS</span><span>998 YEARS</span><span>PLEASE HOLD</span></div>

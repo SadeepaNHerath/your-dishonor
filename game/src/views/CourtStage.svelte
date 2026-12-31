@@ -7,7 +7,7 @@
  import {liveGalleryGesture} from '../domain/gallery'
  import {businessIndex,type HearingPhase} from '../domain/business'
  import {characterFor} from '../domain/cast'
- let {decoration='plain',title=false,prop='sandwich',heat=15,riot=false,witness='Kit Lift',shot='wide',take=0,active=false,mood='nervous'}:{decoration?:Regalia;title?:boolean;prop?:'sandwich'|'soup'|'bell'|'person';heat?:number;riot?:boolean;witness?:string;shot?:HearingPhase;take?:number;active?:boolean;mood?:'nervous'|'happy'|'shocked'}=$props()
+ let {decoration='plain',title=false,caseId,prop='sandwich',heat=15,riot=false,witness='Kit Lift',shot='wide',take=0,active=false,mood='nervous'}:{decoration?:Regalia;title?:boolean;caseId?:string;prop?:'sandwich'|'soup'|'bell'|'person';heat?:number;riot?:boolean;witness?:string;shot?:HearingPhase;take?:number;active?:boolean;mood?:'nervous'|'happy'|'shocked'}=$props()
  let variant=$derived(businessIndex(shot,take))
  let gesture=$derived(liveGalleryGesture(shot,take))
 </script>
@@ -49,7 +49,7 @@
   </div>
  {/if}
  <div class="floor"></div>
- <div class="exhibit"><span>Exhibit A</span><div class="art"><ExhibitArt {prop}/></div><small>Do not eat the evidence.</small></div>
+ <div class="exhibit"><span>Exhibit A</span><div class="art"><ExhibitArt {prop} {caseId}/></div><small>Do not eat the evidence.</small></div>
 </div>
 <style>
  .decoration{position:absolute;z-index:2;top:10px;right:3%;background:#f4d278;border:2px solid #29203e;padding:6px 10px;transform:rotate(4deg);font:700 14px Georgia;color:#29203e}
