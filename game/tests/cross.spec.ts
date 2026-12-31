@@ -1,0 +1,18 @@
+import {test,expect} from '@playwright/test'
+test('cross examination grants one bonus and survives reload',async({page})=>{
+ await page.goto('/')
+ await page.getByRole('button',{name:'Straight to the sandwich'}).click()
+ await page.getByText('Cross examine the exhibit').click()
+ const cross=page.locator('.cross')
+ await cross.getByRole('button',{name:/record contains no such detail|clock on the security footage reads 12:17/i}).click()
+ await expect(cross.getByRole('status')).toContainText('contradicts')
+ await cross.getByRole('button',{name:/clock on the security footage reads 12:07/i}).click()
+ await expect(cross.getByRole('status')).toContainText('+10')
+ await expect(page.getByText('Saved',{exact:true})).toBeVisible()
+ await page.reload()
+ await page.getByText('Cross examine the exhibit').click()
+ await expect(page.locator('.cross')).toContainText('Contradiction resolved')
+ await page.getByRole('button',{name:'Question the witness'}).click()
+ await page.getByRole('button',{name:'Move on without a prank'}).click()
+ await expect(page.locator('.receipt .terms')).toContainText('cross +10')
+})

@@ -6,13 +6,13 @@
  import {laws} from '../domain/laws'
  import {initialScore,preview,type ScoreState} from '../domain/verdict'
  import type {Hearing} from '../domain/hearing'
- let {courtCase,prank,score=initialScore(),law,invoke=false,oninvoke,onstamp}:{courtCase:CourtCase;prank:Hearing['prank'];score?:ScoreState;law?:string;invoke?:boolean;oninvoke?:()=>void;onstamp?:(f:Finding,o:OrderId,sentence?:Sentence)=>void}=$props()
+ let {courtCase,prank,cross=false,score=initialScore(),law,invoke=false,oninvoke,onstamp}:{courtCase:CourtCase;prank:Hearing['prank'];cross?:boolean;score?:ScoreState;law?:string;invoke?:boolean;oninvoke?:()=>void;onstamp?:(f:Finding,o:OrderId,sentence?:Sentence)=>void}=$props()
  let finding=$state<Finding>('Guilty')
  let order=$state<OrderId>('Gold')
  let all=$state(false)
  let sentence=$state(plainSentence())
  const labels={Guilty:'Convict',Acquit:'Acquit',Blame:'Blame the filer'}
- let projection=$derived(preview(score,courtCase,finding,order,prank,invoke,sentence))
+ let projection=$derived(preview(score,courtCase,finding,order,prank,invoke,sentence,cross))
  let available=$derived(all?orders:orders.filter(o=>['Warning','Gold','Hold'].includes(o.id)))
 </script>
 <div class="verdict-tray">

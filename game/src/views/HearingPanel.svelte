@@ -4,6 +4,7 @@
  import {speakLine,stopVoice} from '../platform/score'
  import {stamp,type CourtRecord} from '../domain/record'
  import type {Finding,OrderId} from '../domain/content'
+ import CrossExamination from './CrossExamination.svelte'
  import EvidenceChallenge from './EvidenceChallenge.svelte'
  import EvidenceDesk from './EvidenceDesk.svelte'
  import StoryScene from './StoryScene.svelte'
@@ -51,6 +52,7 @@
    <p><b>Exhibit</b> · {courtCase.exhibit}</p>
    <details><summary>Describe the exhibit</summary><p>{courtCase.exhibitAlt}</p></details>
   </div>
+  <CrossExamination {courtCase} solved={hearing.cross} onsolve={()=>hearing=hear(hearing,{type:'cross'},courtCase)}/>
   <EvidenceChallenge {courtCase} inspected={hearing.inspected} oninspect={()=>hearing=hear(hearing,{type:'inspect'},courtCase)}/>
   <button class="primary" onclick={quickQuestion}>Question the witness <span>→</span></button>
  {:else if hearing.phase==='claim'||hearing.phase==='defence'}
@@ -60,6 +62,7 @@
   <button class="primary" onclick={()=>act({type:'next'})}>{hearing.phase==='claim'?'Hear the defence':'Examine evidence'} <span>→</span></button>
  {:else if hearing.phase==='exhibit'}
   <h1 class="dialogue" tabindex="-1" bind:this={focus}>A very inconvenient timestamp</h1><EvidenceDesk {courtCase} inspected={hearing.inspected} oninspect={()=>hearing=hear(hearing,{type:'inspect'},courtCase)}/>
+  <CrossExamination {courtCase} solved={hearing.cross} onsolve={()=>hearing=hear(hearing,{type:'cross'},courtCase)}/>
   <button class="primary" onclick={()=>act({type:'next'})}>Question the witness <span>→</span></button>
  {:else if hearing.phase==='question'}
   <h1 class="dialogue" tabindex="-1" bind:this={focus}>{hearing.pressed?courtCase.press:'Any questions, Your Dishonor?'}</h1>
@@ -73,7 +76,7 @@
   <p class="prank-result">{hearing.prank==='Hit'?'Prank landed · +30 TP at sentencing':'Prank missed · +10 gallery heat at sentencing'}</p>
   <button class="primary" onclick={()=>act({type:'next'})}>Prepare a verdict <span>→</span></button>
  {:else}
-  <VerdictTray {courtCase} prank={hearing.prank} score={record.score} {law} {invoke} oninvoke={()=>invoke=!invoke} onstamp={commit}/>
+  <VerdictTray {courtCase} cross={hearing.cross} prank={hearing.prank} score={record.score} {law} {invoke} oninvoke={()=>invoke=!invoke} onstamp={commit}/>
  {/if}
 </div>
 <style>

@@ -47,3 +47,7 @@ Riot combat now includes charged slams and one use of Bea's protection. Keyboard
 Emergency recess pauses the riot until the player resumes. It preserves the current beat and abilities, resets the response window on resume, and can be used once. Automatic focus loss still pauses the game. The browser test covers using recess, saving, reloading and resuming. All 61 unit tests and type checks pass.
 
 The sentencing catalog now offers 50 named variants across ten order families. Players can add a second order with a visible second prop. Each extra order or variant adds five heat, and stacking does not farm points. Saved receipts retain the selection. Unit checks cover all 50 variants and browser checks cover combining orders and reloading. Variants currently share family animations and balance values. Individual performances and unique outcomes remain to be developed.
+
+Cross examination now lets players compare two accounts against the exhibit in fast and standard hearings. Wrong answers provide feedback and can be retried. Resolving the contradiction awards ten points once at sentencing and persists through reload. Existing saves accept missing cross examination fields. All 63 unit tests, type checks and the focused browser save test pass.
+
+This is a single investigation mechanic. Double trials, bribes, impostors and reverse trials remain outstanding.
