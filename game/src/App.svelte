@@ -27,6 +27,7 @@
  import ReturningWitness from './views/ReturningWitness.svelte'
  import TownRecord from './views/TownRecord.svelte'
  import CivicCouncil from './views/CivicCouncil.svelte'
+ import PlaytestForm from './views/PlaytestForm.svelte'
  import {startCivic} from './domain/civic'
  import {monday} from './content/monday'
  import {week} from './content/week'
@@ -194,6 +195,7 @@
    {#if answer==='tear'}<ReopenedDocket bind:record/>{/if}
    <Postcard {record} {answer} id={ending} {archive} tp={record.score.tp} riots={record.receipts.filter(r=>r.riot).length} onreplay={replay}/>
    {#if record.receipts.length}<Appeals {record}/><ShareCard verdicts={record.receipts}/>{/if}
+   <details><summary>Give playtest feedback</summary><PlaytestForm/></details>
    <JudgeCabinet bind:archive/>
    <CaseRegister {archive}/>
   {:else}

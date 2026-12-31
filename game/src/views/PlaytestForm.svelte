@@ -1,0 +1,47 @@
+<script lang="ts">
+ import {playtestSchema,feedbackText,feedbackIssue,type Playtest} from '../domain/playtest'
+ let rating=$state<number|undefined>()
+ let clarity=$state<number|undefined>()
+ let replay=$state<Playtest['replay']|undefined>()
+ let device=$state<Playtest['device']|undefined>()
+ let friction=$state('')
+ let report=$state<Playtest|undefined>()
+ let message=$state('')
+ function prepare(){
+  const result=playtestSchema.safeParse({rating,clarity,replay,device,friction})
+  if(!result.success){message='Choose both ratings, a device and a replay answer before preparing feedback.';return}
+  report=result.data;message='Review the report before sharing it.'
+ }
+ function download(json=false){
+  if(!report)return
+  const url=URL.createObjectURL(new Blob([json?JSON.stringify(report,null,2):feedbackText(report)],{type:json?'application/json':'text/plain'}))
+  const a=document.createElement('a');a.href=url;a.download='your-dishonor-playtest.'+(json?'json':'txt');a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)
+ }
+</script>
+<section class="feedback" aria-label="Voluntary playtest feedback">
+ <h3>Playtest feedback</h3>
+ <p>Share your experience if you wish. Nothing is sent until you choose to submit on GitHub. Avoid personal information.</p>
+ {#if report}
+  <pre>{feedbackText(report)}</pre>
+  <a href={feedbackIssue(report)} target="_blank" rel="noreferrer">Review on GitHub ↗</a>
+  <button onclick={()=>download()}>Save a copy</button>
+  <button onclick={()=>download(true)}>Save JSON for review</button>
+  <button onclick={()=>{report=undefined;message=''}} >Edit feedback</button>
+ {:else}
+  <form onsubmit={(e)=>{e.preventDefault();prepare()}}>
+   <label>Enjoyment <select required bind:value={rating}><option value={undefined}>Choose a rating</option>{#each Array.from({length:10},(_,i)=>i+1) as n}<option value={n}>{n}/10</option>{/each}</select></label>
+   <label>Clarity <select required bind:value={clarity}><option value={undefined}>Choose a rating</option>{#each Array.from({length:10},(_,i)=>i+1) as n}<option value={n}>{n}/10</option>{/each}</select></label>
+   <label>Would you play another week? <select required bind:value={replay}><option value={undefined}>Choose an answer</option><option value="yes">Yes</option><option value="maybe">Maybe</option><option value="no">No</option></select></label>
+   <label>Device <select required bind:value={device}><option value={undefined}>Choose a device</option><option value="phone">Phone</option><option value="tablet">Tablet</option><option value="desktop">Desktop</option><option value="other">Other</option></select></label>
+   <label>What was confusing or memorable? <textarea maxlength="500" bind:value={friction} rows="3"></textarea></label>
+   <button type="submit">Prepare feedback</button>
+  </form>
+ {/if}
+ <p role="status">{message}</p>
+</section>
+<style>
+ .feedback{background:#fffaf0;border:2px solid #b28a64;padding:16px;margin:12px 0}
+ label{display:block;margin:10px 0;font-weight:700}select,textarea{display:block;width:100%;font:inherit;min-height:44px;padding:8px;border:2px solid #7967aa;border-radius:6px;background:white;color:#29203e}
+ button,a{display:inline-block;min-height:44px;padding:10px 14px;border:2px solid #7967aa;background:#e5dcf4;border-radius:6px;font-weight:700;color:#29203e}
+ pre{white-space:pre-wrap;overflow-wrap:anywhere;font:16px/1.4 Georgia}p{font:16px/1.4 Georgia}
+</style>

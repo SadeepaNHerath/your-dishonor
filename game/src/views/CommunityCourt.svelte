@@ -1,11 +1,12 @@
 <script lang="ts">
  import {onMount} from 'svelte'
  import WeeklyCup from './WeeklyCup.svelte'
+ import PlaytestForm from './PlaytestForm.svelte'
  import {findings,type Finding} from '../domain/content'
  import {communityCaseSchema,communityPack,curatedCases,communityWeek,issueDraft,publicIssue,communityHistorySchema,type CommunityCase,type CommunityResult} from '../domain/community'
  let {onclose}:{onclose:()=>void}=$props()
  let dialog:HTMLDialogElement
- let tab=$state<'weekly'|'house'|'jury'|'cup'|'write'>('weekly')
+ let tab=$state<'weekly'|'house'|'jury'|'cup'|'write'|'feedback'>('weekly')
  let week=communityWeek(new Date())
  let selected=$state<CommunityCase>(week.case)
  let finding=$state<Finding|undefined>()
@@ -80,11 +81,13 @@
   <div class="top"><h2 id="community-title">Community court</h2><button class="quiet" onclick={onclose}>Close</button></div>
   <p>Try the weekly docket, collect spectator ballots or write a case for review.</p>
   <nav aria-label="Community sections">
-   {#each [['weekly','Weekly docket'],['house','House docket'],['jury','Spectator jury'],['cup','Weekly cup'],['write','Write a case']] as [key,label]}
+   {#each [['weekly','Weekly docket'],['house','House docket'],['jury','Spectator jury'],['cup','Weekly cup'],['write','Write a case'],['feedback','Playtest feedback']] as [key,label]}
     <button aria-pressed={tab===key} class={{active:tab===key}} onclick={()=>changeTab(key as typeof tab)}>{label}</button>
    {/each}
   </nav>
-  {#if tab==='cup'}
+  {#if tab==='feedback'}
+   <PlaytestForm/>
+  {:else if tab==='cup'}
    <WeeklyCup/>
   {:else if tab==='jury'||tab==='house'}
    <label>House case <select value={selected.id} onchange={(e)=>{const c=curatedCases.find(c=>c.id===e.currentTarget.value);if(c)reset(c)}}>
@@ -94,7 +97,7 @@
   {:else if tab==='weekly'}
    <p><b>Weekly challenge</b> · One scored ruling per UTC week. Resets Monday.</p>
    {#if weeklyDone}<p role="status">Your weekly ruling is filed. {history.find(r=>r.week===week.key)?.correct?'It matched the case finding.':'The case finding differed.'}</p>{/if}
-  {:else}
+  {:else if tab==='write'}
    <form onsubmit={(e)=>{e.preventDefault();build()}}>
     <p>Write an original, fictional case. A maintainer reviews submissions before adding them to the public docket.</p>
     {#each [['title','Case title'],['filer','Filer'],['accused','Accused'],['claim','Claim'],['defence','Defence'],['evidence','Evidence'],['explanation','Why this finding?']] as [key,label]}
@@ -105,7 +108,7 @@
    </form>
    <label>Import a case pack <input type="file" accept=".json,application/json" onchange={importPack}/></label>
   {/if}
-  {#if tab!=='cup' && (tab!=='write'||preview)}
+  {#if tab!=='cup' && tab!=='feedback' && (tab!=='write'||preview)}
    <section class="case">
     <h3>{selected.title}</h3><p><b>{selected.filer}</b> · {selected.claim}</p>
     <p><b>{selected.accused}</b> · {selected.defence}</p><p><b>Evidence</b> · {selected.evidence}</p>

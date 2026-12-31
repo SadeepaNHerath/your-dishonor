@@ -13,6 +13,7 @@
     "test:smoke": "node scripts/check-build.mjs",
     "test": "vitest run",
     "simulate": "node scripts/simulate-campaigns.mjs",
+    "review:feedback": "node scripts/review-feedback.mjs",
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build",
     "test:browser": "playwright test"

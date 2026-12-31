@@ -1,0 +1,17 @@
+import {test,expect} from '@playwright/test'
+test('voluntary feedback is reviewed before opening GitHub',async({page})=>{
+ await page.goto('/')
+ await page.getByRole('button',{name:'Community court'}).click()
+ await page.getByRole('button',{name:'Playtest feedback'}).click()
+ const form=page.getByRole('region',{name:'Voluntary playtest feedback'})
+ await form.getByLabel('Enjoyment').selectOption('9')
+ await form.getByLabel('Clarity').selectOption('7')
+ await form.getByLabel('Would you play another week?').selectOption('yes')
+ await form.getByLabel('Device').selectOption('phone')
+ await form.getByLabel('What was confusing or memorable?').fill('The soup was funny.')
+ await form.getByRole('button',{name:'Prepare feedback'}).click()
+ await expect(form.getByText(/Overall enjoyment: 9\/10/)).toBeVisible()
+ await expect(form.getByRole('link',{name:/Review on GitHub/})).toHaveAttribute('href',/github.com\/SadeepaNHerath\/your-dishonor\/issues\/new/)
+ await form.getByRole('button',{name:'Edit feedback'}).click()
+ await expect(form.getByLabel('Enjoyment')).toHaveValue('9')
+})
