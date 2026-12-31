@@ -36,7 +36,11 @@ test('riot abilities support keyboard play and survive a saved interruption',asy
  await page.keyboard.press(String((lane+1)%3+1))
  await expect(page.getByText('5 hits · Combo 5')).toBeVisible()
  await expect(page.getByRole('button',{name:/Summon Bea/})).toBeDisabled()
- for(let i=5;i<10;i++){
+ await page.keyboard.press('c')
+ await expect(page.getByText('Curtain protection: 2 misses remaining.')).toBeVisible()
+ await expect(page.locator('.theatre .curtain')).toBeVisible()
+ await page.keyboard.press('1')
+ for(let i=6;i<10;i++){
   const cue=await page.locator('.riot-panel p[aria-live]').textContent()
   const lane=['Left','Centre','Right'].find(l=>cue?.includes(l+' lane'))!
   await page.getByRole('button',{name:new RegExp('^'+lane)}).click()

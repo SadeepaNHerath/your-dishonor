@@ -35,3 +35,13 @@ test('Bea protects exactly one miss and cannot be summoned twice',()=>{
  expect(callBea(saved)).toBe(saved)
  expect(resolveBeat(saved,null).hits).toBe(2)
 })
+
+import {drawCurtain} from './riot'
+test('the curtain covers two misses and cannot be restored',()=>{
+ const r=drawCurtain(newRiot(2))
+ const first=resolveBeat(r,null)
+ const second=resolveBeat(first,null)
+ expect([first.hits,second.hits,second.curtain]).toEqual([1,2,0])
+ expect(resolveBeat(second,null).hits).toBe(2)
+ expect(drawCurtain(second)).toBe(second)
+})

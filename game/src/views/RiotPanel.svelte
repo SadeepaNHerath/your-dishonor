@@ -1,7 +1,7 @@
 <script lang="ts">
  import {bosses} from '../domain/bosses'
  import {onMount} from 'svelte'
- import {resolveBeat,timedStrike,callBea,chargedSlam,type Riot} from '../domain/riot'
+ import {resolveBeat,timedStrike,callBea,chargedSlam,drawCurtain,type Riot} from '../domain/riot'
  import {playSound} from '../platform/audio'
  import RiotTheatre from './RiotTheatre.svelte'
  import GavelImpact from './GavelImpact.svelte'
@@ -50,9 +50,14 @@
   if(next===riot)return
   riot=next;combatMessage='Bea raises her tray. Your next missed strike is covered.'
  }
+ function scenery(){
+  const next=drawCurtain(riot)
+  if(next===riot)return
+  riot=next;combatMessage='The courtroom curtain covers two missed attacks. The curtain may require repairs.'
+ }
  function pause(){clear();riot={...riot,paused:true};ready=false}
  function resume(){riot={...riot,paused:false};cue()}
- function key(e:KeyboardEvent){if(e.repeat||(document.querySelector('dialog[open]')!==arcade))return;if(e.key.toLowerCase()==='s'){e.preventDefault();slam();return}if(e.key.toLowerCase()==='b'){e.preventDefault();assist();return}const n=Number(e.key);if(n>=1&&n<=3){e.preventDefault();swing(n-1)}}
+ function key(e:KeyboardEvent){if(e.repeat||(document.querySelector('dialog[open]')!==arcade))return;if(e.key.toLowerCase()==='c'){e.preventDefault();scenery();return}if(e.key.toLowerCase()==='s'){e.preventDefault();slam();return}if(e.key.toLowerCase()==='b'){e.preventDefault();assist();return}const n=Number(e.key);if(n>=1&&n<=3){e.preventDefault();swing(n-1)}}
  onMount(()=>{mode=untimed;arcade.showModal();playSound('sticks');cue();return ()=>{clear();clearTimeout(impactTimer);arcade.close()}})
 </script>
 <svelte:window onkeydown={key} onblur={pause}/>
@@ -78,9 +83,11 @@
   <p>{riot.hits} hits · Combo {riot.combo}</p>
   <div class="abilities">
    <button class="primary" disabled={(riot.charge??0)<3} onclick={slam}>Charged slam · {riot.charge??0}/3 <small>Key S · Clears the current attack in every lane</small></button>
+   <button class="secondary" disabled={riot.sceneryUsed} onclick={scenery}>Draw curtain <small>Key C · Covers two misses per riot</small></button>
    <button class="secondary" disabled={(riot.assists??0)>=1} onclick={assist}>Summon Bea <small>Key B · Covers one miss per riot</small></button>
   </div>
   <p class="combat-message" role="status">{combatMessage}</p>
+  {#if (riot.curtain??0)>0}<p class="shield-note">Curtain protection: {riot.curtain} misses remaining.</p>{/if}
   {#if riot.shield}<p class="shield-note">Bea is guarding your next missed strike.</p>{/if}
   <button class="quiet" onclick={()=>{mode=!mode;cue()}}>{mode?'Use timed play':'Use untimed play'}</button>
   <button class="quiet" onclick={()=>{clear();riot={...riot,done:true};}}>Let Bea handle it</button>

@@ -46,6 +46,13 @@
     </g>
    </g>
   {/if}
+  {#if (riot.curtain??0)>0}
+   <g class="curtain" stroke="#513951" stroke-width="3">
+    <path d="M0 0h360v13q-25 13-50 0-25 13-50 0-25 13-50 0-25 13-50 0-25 13-50 0-25 13-50 0-25 13-60 0Z" fill="#925573"/>
+    <path d="M0 0h22v84L0 94Zm360 0h-22v84l22 10Z" fill="#925573"/>
+    <path d="m4 67 15-8m322 0 15 8" stroke="#e5bb62"/>
+   </g>
+  {/if}
  </svg>
 </div>
 {#if riot.beat>=6&&!riot.done}<p class="chant">Gallery chant · “{lastOrder}!”</p>{/if}

@@ -1,5 +1,5 @@
 import {bossFor,bossIndex} from './bosses'
-export type Riot={boss?:number;charge?:number;assists?:number;shield?:boolean;slams?:number;lanes:number[];beat:number;hits:number;combo:number;paused:boolean;done:boolean}
+export type Riot={curtain?:number;sceneryUsed?:boolean;boss?:number;charge?:number;assists?:number;shield?:boolean;slams?:number;lanes:number[];beat:number;hits:number;combo:number;paused:boolean;done:boolean}
 export function newRiot(seed:number):Riot{
  const boss=bossIndex(seed)
  const pattern=bossFor(seed).pattern
@@ -15,8 +15,9 @@ export function newRiot(seed:number):Riot{
 export function resolveBeat(s:Riot,lane:number|null):Riot{
  if(s.done||s.paused)return s
  const assisted=lane!==s.lanes[s.beat]&&s.shield===true
- const hit=lane===s.lanes[s.beat]||assisted
- return {...s,shield:assisted?false:s.shield,charge:Math.min(3,(s.charge??0)+(hit&&!assisted?1:0)),beat:s.beat+1,hits:s.hits+Number(hit),combo:hit?s.combo+1:0,done:s.beat===9}
+ const covered=lane!==s.lanes[s.beat]&&!assisted&&(s.curtain??0)>0
+ const hit=lane===s.lanes[s.beat]||assisted||covered
+ return {...s,curtain:covered?(s.curtain??0)-1:s.curtain,shield:assisted?false:s.shield,charge:Math.min(3,(s.charge??0)+(hit&&!assisted&&!covered?1:0)),beat:s.beat+1,hits:s.hits+Number(hit),combo:hit?s.combo+1:0,done:s.beat===9}
 }
 export function timedStrike(s:Riot,lane:number,elapsed:number):Riot{
  if(elapsed<1400)return s
@@ -31,4 +32,9 @@ export function chargedSlam(s:Riot):Riot{
  if(s.done||s.paused||(s.charge??0)<3)return s
  const next=resolveBeat(s,s.lanes[s.beat])
  return {...next,charge:0,slams:(s.slams??0)+1}
+}
+
+export function drawCurtain(s:Riot):Riot{
+ if(s.done||s.paused||s.sceneryUsed)return s
+ return {...s,sceneryUsed:true,curtain:2}
 }
