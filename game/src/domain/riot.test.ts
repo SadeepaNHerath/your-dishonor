@@ -13,3 +13,25 @@ test('ten hits finish once and preserve combos',()=>{
  expect([r.done,r.hits,r.combo,r.beat]).toEqual([true,10,10,10])
  expect(resolveBeat(r,1)).toBe(r)
 })
+
+import {callBea,chargedSlam} from './riot'
+test('charge requires three hits and a slam consumes it once',()=>{
+ let r=newRiot(17)
+ expect(chargedSlam(r)).toBe(r)
+ for(let i=0;i<3;i++)r=resolveBeat(r,r.lanes[r.beat])
+ expect(r.charge).toBe(3)
+ const slam=chargedSlam(r)
+ expect([slam.beat,slam.hits,slam.charge,slam.slams]).toEqual([4,4,0,1])
+ expect(chargedSlam(slam)).toBe(slam)
+ expect(chargedSlam({...r,paused:true}).beat).toBe(3)
+})
+test('Bea protects exactly one miss and cannot be summoned twice',()=>{
+ const r=callBea(newRiot(17))
+ expect(callBea(r)).toBe(r)
+ const hit=resolveBeat(r,r.lanes[0])
+ expect(hit.shield).toBe(true)
+ const saved=resolveBeat(hit,null)
+ expect([saved.hits,saved.shield,saved.charge]).toEqual([2,false,1])
+ expect(callBea(saved)).toBe(saved)
+ expect(resolveBeat(saved,null).hits).toBe(2)
+})

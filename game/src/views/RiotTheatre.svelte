@@ -15,6 +15,22 @@
   {#if !riot.done&&!riot.paused}
    <g transform={'translate('+(lane*120+60)+' 45)'}>
     <g class="incoming" stroke="#29203e" stroke-width="3" stroke-linejoin="round">
+     {#if riot.boss!==undefined && riot.beat>=6}
+      {#if riot.boss===0}
+       <path d="M-32-8q16 1 22-20l16 5q-6 20 23 26l3 12q-42 12-68-8Z" fill="#c77d83"/>
+       <path d="m-6-12 13 4m-18 4 15 5" fill="none"/>
+      {:else if riot.boss===1 || riot.boss===4}
+       <path d="M-32-17h25l7 7h33v29h-65Z" fill={riot.boss===1?'#e4bd67':'#a485bd'}/>
+       <path d="m-20-3 40 0m-40 9h27" stroke-width="2"/>
+      {:else if riot.boss===2}
+       <path d="m-27-23 48-4 7 39-48 7Z" fill="#d3a971"/>
+       <path d="M-21-29h44v40h-44Z" fill="#fff2cf"/><path d="M-13-19h27m-27 8h22m-22 8h27" stroke-width="2"/>
+      {:else}
+       <path d="m-34 4 34-33 33 31-34 17Z" fill="#d4934c"/>
+       <path d="m-33-1 33-31 33 29-34 15Z" fill="#f5d17f"/>
+       <path d="m-27 3 26 9 28-12" fill="none" stroke="#6f9954"/>
+      {/if}
+     {:else}
      {#if kind==='tin'}
       <rect x="-28" y="-17" width="56" height="37" rx="8" fill="#81a2ae"/>
       <path d="M-23-7h46m-31-10v-6H8v6" fill="none"/>
@@ -25,6 +41,7 @@
      {:else}
       <path d="M-22 18q-14-13-9-26l8-18q5-8 9-3l-3 17 12-24q5-6 9 0l-7 24 12-14q8-5 10 1l-10 23q11 0 10 10-8 18-28 22Z" fill="#f3bf8c"/>
       <text x="0" y="6" text-anchor="middle" font-size="10" font-weight="bold" fill="#9b3b42" stroke="none">OBJECTION</text>
+     {/if}
      {/if}
     </g>
    </g>
