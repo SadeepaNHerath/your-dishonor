@@ -7,6 +7,12 @@ import {specialInstruction} from './edition-payoffs'
 import {verdictReply} from './reactions'
 export type ScoreState={heat:number;tp:number;streak:number;previous:string|null;counts:Record<string,number>}
 export const initialScore=():ScoreState=>({heat:15,tp:0,streak:0,previous:null,counts:{}})
+export function goldInstruction(c:CourtCase,finding:Finding){
+ const authored=c.goldPreviews[finding]
+ if(!/ must (?:carry out|arrange) the special order\./i.test(authored))return authored
+ const order=c.gold.trim().replace(/[.?!]+$/,'')
+ return responsible(c,finding)+' must '+order.charAt(0).toLowerCase()+order.slice(1)+'.'
+}
 export function preview(s:ScoreState,c:CourtCase,finding:Finding,orderId:OrderId,prank:Hearing['prank'],invoke=false,sentence?:Sentence,cross=false,format=false){
  const special=orderId==='Gold'?specialInstruction(sentence?.edition??0):undefined
  const counter=counterclaim(c.id)?sentence?.counter:undefined
@@ -30,7 +36,7 @@ export function preview(s:ScoreState,c:CourtCase,finding:Finding,orderId:OrderId
   streak:streak===3?40:0
  }
  const gain=Object.values(terms).reduce((a,b)=>a+b,0)
- return {sentence:sentence?{...sentence}:undefined,caseId:c.id,finding,orderId,key,target:responsible(c,finding),instruction:(orderId==='Gold'?(special?c.goldPreviews[finding]+' '+special:c.goldPreviews[finding]):orderId==='Warning'?finding==='Acquit'?'Release the accused.':'Issue a warning.':responsible(c,finding)+' receives '+order.name.toLowerCase()+'.')+(extra.text?' '+extra.text:'')+(counter?' Counterclaim: '+responsible(c,'Blame')+(counter==='Guilty'?' is responsible.':' is cleared.'):''),
+ return {sentence:sentence?{...sentence}:undefined,caseId:c.id,finding,orderId,key,target:responsible(c,finding),instruction:(orderId==='Gold'?(special?goldInstruction(c,finding)+' '+special:goldInstruction(c,finding)):orderId==='Warning'?finding==='Acquit'?'Release the accused.':'Issue a warning.':responsible(c,finding)+' receives '+order.name.toLowerCase()+'.')+(extra.text?' '+extra.text:'')+(counter?' Counterclaim: '+responsible(c,'Blame')+(counter==='Guilty'?' is responsible.':' is cleared.'):''),
   gag:(sentence?.edition?editionName(orderId,sentence.edition)+'. ':'')+(orderId==='Gold'?(special?'The gold stamp unfolds a second page.':c.gold):order.gag),reply:verdictReply(c,finding,orderId,sentence?.edition),heat,riot:heat===100,gain,terms,
   next:{heat,tp:s.tp+gain,streak:streak%3,previous:key,counts:{...s.counts,[key]:count+1,...(terms.fit?{['fit:'+c.id]:1}:{})}} satisfies ScoreState}
 }

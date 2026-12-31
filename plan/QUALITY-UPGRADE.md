@@ -81,3 +81,5 @@ Campaign simulations and an opt-in playtest feedback form support further balanc
 The third week opens a ballot docket with seven new story hearings, council agendas and final orders. The council recalls the last decision from the previous term. Older saves remain compatible. Later weeks reuse this ballot arc with the previous council result and the current settlement. A full third-week browser playthrough covers the new ending.
 
 All 54 ordinary theft and complaint cases now have distinct written callbacks for four large-scale orders: 999 years on hold, a lunar fine, forty years of jury duty and a mayor appointment. The filed character reaction includes the case-specific punchline, with unit coverage across all 216 callbacks and a browser check of the hearing-to-receipt flow.
+
+Gold-order previews now turn legacy “carry out the special order” placeholders into direct rulings naming the responsible party and the case-specific action. Hand-authored opening cases keep their bespoke wording. Tests cover all three findings on the 54 ordinary cases, including special variants.

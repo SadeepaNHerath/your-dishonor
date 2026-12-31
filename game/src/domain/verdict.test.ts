@@ -1,5 +1,8 @@
 import {test,expect} from 'vitest'
-import {initialScore,preview} from './verdict'
+import {initialScore,preview,goldInstruction} from './verdict'
+import {plainSentence} from './sentence'
+import {responsible} from './content'
+import {week} from '../content/week'
 import {monday} from '../content/monday'
 import {findings,orders} from './content'
 test('Monday golden path matches the approved balance model',()=>{
@@ -37,4 +40,16 @@ test('a fitting order earns its case bonus even when the order was used elsewher
  expect(v.terms.order).toBe(0)
  expect(v.terms.fit).toBe(25)
  expect(preview(v.next,c,'Guilty',c.fit,'Skip').terms.fit).toBe(0)
+})
+test('special orders name the responsible party and perform the case-specific action',()=>{
+ for(const c of week.filter(c=>/^[AB]/.test(c.id)&&!['A11','B11'].includes(c.id))){
+  for(const finding of findings){
+   const instruction=goldInstruction(c,finding)
+   expect(instruction).toBe(responsible(c,finding)+' must '+c.gold.trim().replace(/[.?!]+$/,'').replace(/^./,x=>x.toLowerCase())+'.')
+   expect(instruction).not.toMatch(/carry out the special order|arrange the special order/i)
+   const variant=preview(initialScore(),c,finding,'Gold','Skip',false,{...plainSentence(),edition:2})
+   expect(variant.instruction).toContain(instruction)
+   expect(variant.instruction).not.toMatch(/carry out the special order|arrange the special order/i)
+  }
+ }
 })
