@@ -37,13 +37,13 @@
  let exhibit=$derived(week.find(c=>c.id===receipt.caseId)?.prop??'person')
  let kind=$derived(characterFor(receipt.target))
 </script>
-<div class={['theatre',receipt.orderId,{still:reduced}]} aria-label={'Cartoon performance for '+receipt.target}>
+<div class={['theatre',receipt.orderId,{still:reduced}]} aria-label={'Cartoon performance for '+receipt.target+(receipt.sentence?.costume && receipt.sentence.costume!=='Court clothes'?' wearing a '+receipt.sentence.costume.toLowerCase(): '')}>
  {#key take}
   <div class="set">
    <div class="spotlight"></div>
    <div class="backdrop"></div>
    <StageEffects order={receipt.orderId} still={reduced}/>
-   <div class="actor"><div class="body"><Puppet {kind} {expression}/></div></div>
+   <div class="actor"><div class="body"><Puppet {kind} {expression} costume={receipt.sentence?.costume}/></div></div>
    <div class="prop"><OrderArt order={receipt.orderId}/></div>
    <div class="impact" aria-hidden="true">✦</div>
    {#if receipt.orderId==='Jury'}

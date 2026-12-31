@@ -11,6 +11,7 @@ test('custom terms change the preview and persist in a stamped sentence',async({
  await expect(page.locator('.receipt h2')).toContainText('chicken suit')
  await page.getByRole('button',{name:'STAMP VERDICT'}).click()
  await expect(page.locator('.performance h1')).toContainText('every monday')
+ await expect(page.locator('.actor .sentence-costume')).toHaveAttribute('data-costume','Chicken suit')
  await expect(page.getByText('Saved',{exact:true})).toBeVisible()
  await page.reload()
  await expect(page.locator('.performance h1')).toContainText('chicken suit')
