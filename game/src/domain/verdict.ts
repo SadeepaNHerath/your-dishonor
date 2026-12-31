@@ -23,7 +23,7 @@ export function preview(s:ScoreState,c:CourtCase,finding:Finding,orderId:OrderId
   counter:counter?10:0,
   cross:cross?10:0,
   order:repeated?0:count>=2?Math.floor(order.tp/2):order.tp,
-  fit:c.fit===orderId&&count<2&&!repeated?25:0,
+  fit:c.fit===orderId&&!s.counts['fit:'+c.id]?25:0,
   prank:prank==='Hit'?30:0,
   law:invoked?20:0,
   brink:heat>=75&&heat<100?25:0,
@@ -32,7 +32,7 @@ export function preview(s:ScoreState,c:CourtCase,finding:Finding,orderId:OrderId
  const gain=Object.values(terms).reduce((a,b)=>a+b,0)
  return {sentence:sentence?{...sentence}:undefined,caseId:c.id,finding,orderId,key,target:responsible(c,finding),instruction:(orderId==='Gold'?(special?responsible(c,finding)+' must '+special+'.':c.goldPreviews[finding]):orderId==='Warning'?finding==='Acquit'?'Release the accused.':'Issue a warning.':responsible(c,finding)+' receives '+order.name.toLowerCase()+'.')+(extra.text?' '+extra.text:'')+(counter?' Counterclaim: '+responsible(c,'Blame')+(counter==='Guilty'?' is responsible.':' is cleared.'):''),
   gag:(sentence?.edition?editionName(orderId,sentence.edition)+'. ':'')+(orderId==='Gold'?(special?'The gold stamp unfolds a second page.':c.gold):order.gag),reply:verdictReply(c,finding,orderId,sentence?.edition),heat,riot:heat===100,gain,terms,
-  next:{heat,tp:s.tp+gain,streak:streak%3,previous:key,counts:{...s.counts,[key]:count+1}} satisfies ScoreState}
+  next:{heat,tp:s.tp+gain,streak:streak%3,previous:key,counts:{...s.counts,[key]:count+1,...(terms.fit?{['fit:'+c.id]:1}:{})}} satisfies ScoreState}
 }
 type Preview=ReturnType<typeof preview>
 export type Verdict=Omit<Preview,'sentence'|'terms'>&{sentence?:Sentence;terms:Omit<Preview['terms'],'cross'|'counter'|'format'>&{cross?:number;counter?:number;format?:number}}
