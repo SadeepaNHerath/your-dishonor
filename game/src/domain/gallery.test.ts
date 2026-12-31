@@ -23,3 +23,14 @@ describe('gallery reel',()=>{
   }
  })
 })
+
+import {galleryGesture,liveGalleryGesture} from './gallery'
+describe('gallery gestures',()=>{
+ it('gives each order a distinct prop and cycles live reactions predictably',()=>{
+  expect(new Set(orders.map(o=>galleryGesture(o.id))).size).toBe(10)
+  expect(new Set(Array.from({length:10},(_,i)=>liveGalleryGesture('claim',i))).size).toBe(10)
+  expect(liveGalleryGesture('question',10)).toBe(liveGalleryGesture('question',0))
+  const base=preview(initialScore(),week[0],'Acquit','Hold','Skip')
+  expect(galleryBeat({...base,id:'1/1/0'}).gesture).toBe('phone')
+ })
+})
