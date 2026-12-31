@@ -1,0 +1,90 @@
+{
+  "A61": {
+    "claim": "She stole the last word.",
+    "defence": "I took the D. The choir bought the SOL.",
+    "press": "The recording ends halfway through SOLD.",
+    "bestPrank": "Fine print",
+    "prankReplies": [
+      "Bea sings the missing note.",
+      "The choir owns the high note until Sunday.",
+      "The D refuses to be silent."
+    ]
+  },
+  "A62": {
+    "claim": "He stole invisible art.",
+    "defence": "There was a smaller hook on the wall.",
+    "press": "The dust outlines the missing hook.",
+    "bestPrank": "Demonstrate",
+    "prankReplies": [
+      "Bea hangs an invisible frame. It falls.",
+      "The evidence bag charges admission.",
+      "The hook asks for a public viewing."
+    ]
+  },
+  "A63": {
+    "claim": "He stole our wake-up calls.",
+    "defence": "Nobody wanted noon until it disappeared.",
+    "press": "The sack of phones rings at noon.",
+    "bestPrank": "Call an object",
+    "prankReplies": [
+      "Bea answers. It’s yesterday calling.",
+      "The rooster is on duty at weekends.",
+      "The phone asks whether you’re awake."
+    ]
+  },
+  "A64": {
+    "claim": "He stole the yacht’s name.",
+    "defence": "It says FOR SALE. Five people offered.",
+    "press": "The registration says ALREADY SOLD.",
+    "bestPrank": "Fine print",
+    "prankReplies": [
+      "Bea auctions the name back.",
+      "The name is sold with immediate effect yesterday.",
+      "The yacht requests a less expensive name."
+    ]
+  },
+  "B61": {
+    "claim": "My bidding hand moved on its own.",
+    "defence": "The paddle is tied to the auctioneer.",
+    "press": "There is a string on the handle.",
+    "bestPrank": "Demonstrate",
+    "prankReplies": [
+      "Bea pulls the string. The auctioneer bows.",
+      "The enthusiasm has a separate price tag.",
+      "The paddle asks to be excused."
+    ]
+  },
+  "B62": {
+    "claim": "The fortune teller sold me yesterday’s news.",
+    "defence": "Tomorrow was pencilled in later.",
+    "press": "The newspaper date is yesterday.",
+    "bestPrank": "Fine print",
+    "prankReplies": [
+      "Bea predicts lunch. She’s right yesterday.",
+      "Refunds are issued last week.",
+      "The newspaper declines to comment on tomorrow."
+    ]
+  },
+  "B63": {
+    "claim": "The priceless box had no treasure.",
+    "defence": "It contained the missing price tags.",
+    "press": "Every tag says zero.",
+    "bestPrank": "Call an object",
+    "prankReplies": [
+      "Bea bids zero. Sold.",
+      "The tags are sold separately.",
+      "The box asks for a valuation of its contents."
+    ]
+  },
+  "B64": {
+    "claim": "The VIP rope won’t let me in.",
+    "defence": "It’s attached to your own belt loop.",
+    "press": "The janitor is holding both ends.",
+    "bestPrank": "Demonstrate",
+    "prankReplies": [
+      "Bea lifts the rope. The janitor rises too.",
+      "Admission includes the belt loop.",
+      "The rope appoints the janitor head of admissions."
+    ]
+  }
+}
