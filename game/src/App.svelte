@@ -4,6 +4,7 @@
  import {laws,newLawBook,enact,eligible} from './domain/laws'
  import Disposition from './views/Disposition.svelte'
  import Postcard from './views/Postcard.svelte'
+ import {recordChallenges} from './domain/challenges'
  import JudgeCabinet from './views/JudgeCabinet.svelte'
  import {equipped} from './domain/progression'
  import {emptyArchive,fileEnding,type EndingId,type Archive} from './domain/endings'
@@ -138,6 +139,11 @@
  $effect(()=>{if(screen==='opening')speakLine('opening'+line);return stopVoice})
  async function change(next:typeof screen){screen=next;await tick();heading?.focus()}
  async function next(){if(line<opening.length-1){line++;await tick();heading?.focus()}else await change('court')}
+ $effect(()=>{
+  if(!ready)return
+  const next=recordChallenges(archive,record,Date.now())
+  if(next!==archive)archive=next
+ })
  $effect(()=>{if(ready && (screen==='hearing'||screen==='folders'||screen==='ending'||screen==='riot'||screen==='statute'||screen==='trial'||screen==='disposition')){JSON.stringify([campaign,riot,lawBook,answer,archive,ending,wig,hearing,record,reduced,large,untimed,sound,volume,fast,musicOn,voiceOn,musicLevel,voiceLevel]);persist()}})
  async function closeSettings(){dialog?.close();settings=false;await tick();settingsButton.focus()}
  async function showSettings(){settings=true;await tick();dialog?.showModal()}
