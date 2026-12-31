@@ -29,3 +29,13 @@ test('weekly challenge records one ruling on this browser',async({page})=>{
  await page.getByRole('button',{name:'Community court'}).click()
  await expect(page.getByText(/Your weekly ruling is filed/)).toBeVisible()
 })
+test('house docket lets a judge try a new case',async({page})=>{
+ await page.goto('/')
+ await page.getByRole('button',{name:'Community court'}).click()
+ const dialog=page.getByRole('dialog',{name:'Community court'})
+ await dialog.getByRole('button',{name:'House docket'}).click()
+ await dialog.getByLabel('House case').selectOption('clock-snooze')
+ await expect(dialog.getByRole('heading',{name:'The clock’s long snooze'})).toBeVisible()
+ await dialog.getByRole('button',{name:'Guilty'}).click()
+ await expect(dialog.getByText(/One press was enough/)).toBeVisible()
+})
