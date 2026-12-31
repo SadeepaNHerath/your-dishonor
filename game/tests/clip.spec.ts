@@ -5,7 +5,14 @@ test('a verdict exports a local silent video clip',async({page})=>{
   await page.getByRole('button',{name,exact:false}).click()
  await page.getByText('Make a local share card').click()
  await expect(page.getByLabel('Include case spoilers')).not.toBeChecked()
- await page.getByRole('button',{name:'Save silent clip'}).click()
+ const prepare=page.getByRole('button',{name:'Save silent clip'})
+ if(!await prepare.count()){
+  // Some browser builds do not expose a supported canvas recording codec.
+  await expect(page.getByRole('button',{name:'Save PNG'})).toBeVisible()
+  await expect(page.getByRole('button',{name:'Save text'})).toBeVisible()
+  return
+ }
+ await prepare.click()
  const link=page.getByRole('link',{name:'Download prepared clip'})
  await expect(link).toBeVisible({timeout:15000})
  const downloadPromise=page.waitForEvent('download',{timeout:15000})
