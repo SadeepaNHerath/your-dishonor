@@ -1,5 +1,6 @@
 import {z} from 'zod'
 import {findings} from './content'
+import {houseCases} from './house-cases'
 const line=z.string().trim().min(3).max(180)
 export const communityCaseSchema=z.object({
  id:z.string().regex(/^[a-z0-9-]{3,50}$/),
@@ -11,7 +12,8 @@ export const communityPack=z.object({version:z.literal(1),case:communityCaseSche
 export const curatedCases:CommunityCase[]=[
  {id:'pigeon-parking',title:'Pigeon parking permit',filer:'Mrs Pike',accused:'Perry Pigeon',claim:'He parked on my roof without a permit.',defence:'The roof has my name on it.',evidence:'The roof tile says PERRY, in very fresh pigeon paint.',answer:'Acquit',explanation:'The court painted the permit on the wrong roof.'},
  {id:'stolen-queue',title:'The stolen queue',filer:'Bea',accused:'Sal Slide',claim:'Sal stole the front of the queue.',defence:'I was standing behind the sign.',evidence:'The sign says FRONT and was facing the back of the room.',answer:'Blame',explanation:'The court clerk turned the sign around.'},
- {id:'soup-elevator',title:'Soup in the lift',filer:'Min Potts',accused:'Dave',claim:'Dave sent soup up in the lift.',defence:'It went up all by itself.',evidence:'The lift camera shows Dave pressing the button with a bread roll.',answer:'Guilty',explanation:'The bread roll was not operating the lift.'}
+ {id:'soup-elevator',title:'Soup in the lift',filer:'Min Potts',accused:'Dave',claim:'Dave sent soup up in the lift.',defence:'It went up all by itself.',evidence:'The lift camera shows Dave pressing the button with a bread roll.',answer:'Guilty',explanation:'The bread roll was not operating the lift.'},
+ ...houseCases
 ]
 export function communityWeek(date:Date){
  const day=(Date.UTC(date.getUTCFullYear(),date.getUTCMonth(),date.getUTCDate())/86400000)

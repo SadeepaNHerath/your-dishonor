@@ -11,3 +11,5 @@ The weekly screen links to the issue and can fetch its public thumbs-up count wh
 ## Play
 
 The weekly challenge records one ruling per UTC week on this browser. The spectator jury passes a device between players and reveals a local tally. Ballots are unverified and do not change official scores. Weekly history is stored separately in local storage and is not included in the main save export. There is no global ranked leaderboard.
+
+The house docket now contains 17 playable cases. Players can select any case for an unscored hearing, and the weekly rotation draws from the same catalogue.

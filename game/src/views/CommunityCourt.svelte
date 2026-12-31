@@ -4,7 +4,7 @@
  import {communityCaseSchema,communityPack,curatedCases,communityWeek,issueDraft,publicIssue,communityHistorySchema,type CommunityCase,type CommunityResult} from '../domain/community'
  let {onclose}:{onclose:()=>void}=$props()
  let dialog:HTMLDialogElement
- let tab=$state<'weekly'|'jury'|'write'>('weekly')
+ let tab=$state<'weekly'|'house'|'jury'|'write'>('weekly')
  let week=communityWeek(new Date())
  let selected=$state<CommunityCase>(week.case)
  let finding=$state<Finding|undefined>()
@@ -79,15 +79,15 @@
   <div class="top"><h2 id="community-title">Community court</h2><button class="quiet" onclick={onclose}>Close</button></div>
   <p>Try the weekly docket, collect spectator ballots or write a case for review.</p>
   <nav aria-label="Community sections">
-   {#each [['weekly','Weekly docket'],['jury','Spectator jury'],['write','Write a case']] as [key,label]}
+   {#each [['weekly','Weekly docket'],['house','House docket'],['jury','Spectator jury'],['write','Write a case']] as [key,label]}
     <button aria-pressed={tab===key} class={{active:tab===key}} onclick={()=>changeTab(key as typeof tab)}>{label}</button>
    {/each}
   </nav>
-  {#if tab==='jury'}
+  {#if tab==='jury'||tab==='house'}
    <label>House case <select value={selected.id} onchange={(e)=>{const c=curatedCases.find(c=>c.id===e.currentTarget.value);if(c)reset(c)}}>
     {#each curatedCases as c}<option value={c.id}>{c.title}</option>{/each}
    </select></label>
-   <p>Each spectator chooses privately. Pass the device before revealing the tally.</p>
+   {#if tab==='jury'}<p>Each spectator chooses privately. Pass the device before revealing the tally.</p>{/if}
   {:else if tab==='weekly'}
    <p><b>Weekly challenge</b> · One scored ruling per UTC week. Resets Monday.</p>
    {#if weeklyDone}<p role="status">Your weekly ruling is filed. {history.find(r=>r.week===week.key)?.correct?'It matched the case finding.':'The case finding differed.'}</p>{/if}
