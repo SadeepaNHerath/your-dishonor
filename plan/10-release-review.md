@@ -30,7 +30,7 @@ Three cold Chromium runs with 150 ms latency and 200 KB/s download measured LCP 
 
 The civic council, campaign simulator, feedback form and audit week address several items above. A full second-week browser playthrough now reaches a distinct audit ending. Testing also found and fixed a story scene resetting when the hearing changed.
 
-The current provisional editorial estimate is **9.4 / 10**. The first hearing now reaches its first question faster on the same emulated mobile profile (2.4 s median, down from 3.4 s), and axe checks cover the title, settings, guided hearing, extreme verdict preview and filed performance. The target of 9.9 still needs independent play feedback and assistive-technology sessions.
+The current provisional editorial estimate is **9.4 / 10**. The first hearing now reaches its first question faster on the same emulated mobile profile (2.4 s median, down from 3.4 s), and axe checks cover the title, settings, guided hearing, extreme verdict preview, filed performance and an active riot with boss cover. The target of 9.9 still needs independent play feedback and assistive-technology sessions.
 
 | Area | Remaining work |
 | --- | --- |

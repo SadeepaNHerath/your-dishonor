@@ -1,4 +1,5 @@
 import {test,expect} from '@playwright/test'
+import AxeBuilder from '@axe-core/playwright'
 test('final round boss move survives reload',async({page})=>{
  await page.goto('/')
  await page.getByRole('button',{name:'Settings'}).click()
@@ -30,12 +31,19 @@ test('final round boss move survives reload',async({page})=>{
  }))
  await page.reload()
  await page.getByRole('button',{name:'Resume riot'}).click()
+ const cue=page.locator('.incoming-cue')
+ await expect(cue).toHaveAttribute('aria-live','polite')
+ await expect(cue).toHaveText('Sandwich procession · Right lane')
+ const scan=()=>new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']).analyze()
+ expect((await scan()).violations.map(v=>({id:v.id,targets:v.nodes.map(n=>n.target)}))).toEqual([])
  await page.getByRole('button',{name:/Draw curtain/}).click()
  await expect(page.locator('.combat-message')).toContainText('A giant deli menu catches two attacks.')
  await expect(page.locator('.theatre svg')).toContainText('Giant deli menu')
+ expect((await scan()).violations.map(v=>({id:v.id,targets:v.nodes.map(n=>n.target)}))).toEqual([])
  await expect(page.getByRole('button',{name:/Dismiss the procession/})).toBeEnabled()
  await page.keyboard.press('g')
  await expect(page.getByText('5 hits · Combo 1')).toBeVisible()
+ await expect(cue).toHaveText('Sandwich procession · Centre lane')
  await expect(page.getByRole('button',{name:/Dismiss the procession/})).toBeDisabled()
  await expect(page.getByText('Saved',{exact:true})).toBeVisible()
  await page.reload()
