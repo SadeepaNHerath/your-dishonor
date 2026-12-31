@@ -4,6 +4,8 @@ test('cross examination grants one bonus and survives reload',async({page})=>{
  await page.getByRole('button',{name:'Straight to the sandwich'}).click()
  await page.getByText('Cross examine the exhibit').click()
  const cross=page.locator('.cross')
+ await expect(cross.locator('button.statement')).toHaveCount(3)
+ await expect(cross).not.toContainText('The exhibit record contains no such detail')
  await cross.getByRole('button',{name:/record contains no such detail|clock on the security footage reads 12:17/i}).click()
  await expect(cross.getByRole('status')).toContainText('contradicts')
  await cross.getByRole('button',{name:/clock on the security footage reads 12:07/i}).click()

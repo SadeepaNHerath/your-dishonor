@@ -5,9 +5,11 @@ import {newHearing,hear} from './hearing'
 import {preview,initialScore} from './verdict'
 test('every exhibit offers distinct accounts and cross examination awards a single bonus',()=>{
  for(const c of week){
-  const choices=testimony(c)
-  expect(new Set(choices.map(x=>x.text)).size).toBe(2)
-  expect(choices.find(x=>x.id==='record')?.text).toBe(c.exhibitAlt)
+  const choices=testimony(c,week)
+  expect(choices).toHaveLength(3)
+  expect(new Set(choices.map(x=>x.note)).size).toBe(3)
+  expect(choices.find(x=>x.id===c.id)?.note).toBe(c.exhibitAlt)
+  expect(choices.every(x=>x.id===c.id||x.id===c.id+':draft'||week.some(other=>other.id===x.id))).toBe(true)
   const h=hear(newHearing(c),{type:'cross'},c)
   expect(hear(h,{type:'cross'},c).cross).toBe(true)
   const v=preview(initialScore(),c,'Guilty','Gold','Skip',false,undefined,h.cross)
