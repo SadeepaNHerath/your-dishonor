@@ -99,7 +99,7 @@
  async function importFile(e:Event){
   const file=(e.currentTarget as HTMLInputElement).files?.[0]
   if(!file)return
-  try{const s=importSave(await file.text());restore(s);persist();await closeSettings()}
+  try{const s=importSave(await file.text());await queue;const storedRevision=revision;restore(s);revision=storedRevision;persist();await closeSettings()}
   catch{status='That file is not a valid save.'}
  }
  let screen=$state<'title'|'opening'|'court'|'hearing'|'folders'|'ending'|'riot'|'statute'|'trial'|'disposition'>('title')

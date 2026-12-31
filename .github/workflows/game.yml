@@ -1,5 +1,6 @@
 name: Game
 on:
+  workflow_dispatch:
   push:
     branches: [main]
   pull_request:
@@ -29,5 +30,30 @@ jobs:
         if: failure()
         with:
           name: browser-failures
+          path: game/test-results/
+          retention-days: 7
+
+  release-browsers:
+    if: github.event_name == 'workflow_dispatch' || github.event_name == 'push'
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: game
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: game/package-lock.json
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium firefox webkit
+      - run: npm run test:browser -- --workers=3
+        env:
+          PLAYWRIGHT_ALL_BROWSERS: '1'
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: release-browser-failures
           path: game/test-results/
           retention-days: 7

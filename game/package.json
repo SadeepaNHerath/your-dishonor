@@ -15,6 +15,7 @@
     "test:browser": "playwright test"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
     "@playwright/test": "^1.66.1",
     "@storybook/addon-a11y": "^11.1.2",
     "@storybook/svelte-vite": "^11.1.2",
