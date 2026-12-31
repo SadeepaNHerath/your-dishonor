@@ -1,13 +1,21 @@
 <script lang="ts">
  import {tick} from 'svelte'
+ import {speakLine,stopVoice} from '../platform/score'
  import {stamp,type CourtRecord} from '../domain/record'
  import type {Finding,OrderId} from '../domain/content'
+ import EvidenceDesk from './EvidenceDesk.svelte'
  import StoryScene from './StoryScene.svelte'
  import Performance from './Performance.svelte'
  import VerdictTray from './VerdictTray.svelte'
  import {pranks,type CourtCase} from '../domain/content'
  import {hear,type Hearing,type HearingAction} from '../domain/hearing'
  let {courtCase,hearing=$bindable(),record=$bindable(),reduced=false,fast=false,oncontinue,receiptId,day=1,law,onlaw}:{courtCase:CourtCase;hearing:Hearing;record:CourtRecord;reduced?:boolean;fast?:boolean;oncontinue?:()=>void;receiptId:string;day?:number;law?:string;onlaw?:(v:boolean)=>void}=$props()
+ $effect(()=>{
+  const part=hearing.phase==='claim'?'claim':hearing.phase==='defence'?'defence':hearing.phase==='question'&&hearing.pressed?'press':hearing.phase==='reply'?'prank'+courtCase.prankReplies.indexOf(hearing.reply):undefined
+  if(part)speakLine(courtCase.id+'_'+part)
+  else stopVoice()
+  return stopVoice
+ })
  let storySeen=$state(false)
  let invoke=$state(false)
  $effect(()=>{courtCase.id;storySeen=false})
@@ -31,7 +39,9 @@
    <span>Fast hearing · Read the whole file</span>
    <h1 class="dialogue" tabindex="-1" bind:this={focus}>{courtCase.title}</h1>
    <p><b>{courtCase.filer}</b> · {courtCase.claim}</p>
+   <button class="quiet" onclick={()=>speakLine(courtCase.id+'_claim')}>Hear the claim ↻</button>
    <p><b>{courtCase.accused}</b> · {courtCase.defence}</p>
+   <button class="quiet" onclick={()=>speakLine(courtCase.id+'_defence')}>Hear the defence ↻</button>
    <p><b>Exhibit</b> · {courtCase.exhibit}</p>
    <details><summary>Describe the exhibit</summary><p>{courtCase.exhibitAlt}</p></details>
   </div>
@@ -39,9 +49,10 @@
  {:else if hearing.phase==='claim'||hearing.phase==='defence'}
   <div class="testimony"><span class="speaker">{hearing.phase==='claim'?courtCase.filer:courtCase.accused}</span>
   <h1 class="dialogue" tabindex="-1" bind:this={focus}>{hearing.phase==='claim'?courtCase.claim:courtCase.defence}</h1></div>
+  <button class="quiet" onclick={()=>speakLine(courtCase.id+'_'+hearing.phase)}>Hear it again ↻</button>
   <button class="primary" onclick={()=>act({type:'next'})}>{hearing.phase==='claim'?'Hear the defence':'Examine evidence'} <span>→</span></button>
  {:else if hearing.phase==='exhibit'}
-  <div class="exhibit-sheet"><span>Filed under • suspicious sandwiches</span><h1 class="dialogue" tabindex="-1" bind:this={focus}>A very inconvenient timestamp</h1><p>{courtCase.exhibit}</p><details><summary>Describe the exhibit</summary><p>{courtCase.exhibitAlt}</p></details></div>
+  <h1 class="dialogue" tabindex="-1" bind:this={focus}>A very inconvenient timestamp</h1><EvidenceDesk {courtCase}/>
   <button class="primary" onclick={()=>act({type:'next'})}>Question the witness <span>→</span></button>
  {:else if hearing.phase==='question'}
   <h1 class="dialogue" tabindex="-1" bind:this={focus}>{hearing.pressed?courtCase.press:'Any questions, Your Dishonor?'}</h1>

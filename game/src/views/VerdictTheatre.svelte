@@ -4,6 +4,7 @@
  import {characterFor} from '../domain/cast'
  import {week} from '../content/week'
  import ExhibitArt from './ExhibitArt.svelte'
+ import StageEffects from './StageEffects.svelte'
  import type {Verdict} from '../domain/verdict'
  import type {OrderId} from '../domain/content'
  let {receipt,reduced=false}:{receipt:Verdict;reduced?:boolean}=$props()
@@ -41,7 +42,8 @@
   <div class="set">
    <div class="spotlight"></div>
    <div class="backdrop"></div>
-   <div class="actor"><Puppet {kind} {expression}/></div>
+   <StageEffects order={receipt.orderId} still={reduced}/>
+   <div class="actor"><div class="body"><Puppet {kind} {expression}/></div></div>
    <div class="prop"><OrderArt order={receipt.orderId}/></div>
    <div class="impact" aria-hidden="true">✦</div>
    {#if receipt.orderId==='Jury'}
@@ -129,6 +131,20 @@
  .Mayor .prop{animation-name:stamp}.Vowel .bubble{animation-name:pop}
  @keyframes door{0%,15%{opacity:0;transform:translateX(30%)}35%,55%{opacity:1;transform:translateX(-90%)}80%,100%{opacity:1;transform:translateX(0)}}
  @keyframes stamp{0%,15%{opacity:0;transform:translateY(-90%)}25%{opacity:1;transform:translateY(45%) scale(1.2)}40%,100%{transform:none}}
+ .body{width:100%;height:100%;transform-origin:50% 100%;animation:squash 3.2s ease-in-out both}
+ .Warning .body,.Monday .body{animation-name:hop}
+ .Repair .body,.Apologies .body{animation-name:shiver}
+ .Gold .body,.Mayor .body{animation-name:bow}
+ .Jury .body,.Hold .body{animation-name:squash}
+ .Moon .body{animation-name:moon-bob}
+ .Vowel .body{animation-name:hop}
+ .actor :global(.head){animation:head-recoil 3.2s ease-in-out both}
+ @keyframes squash{0%,18%,100%{transform:none}25%{transform:scale(1.12,.83)}37%{transform:scale(.94,1.07)}52%{transform:scale(1.03,.97)}70%{transform:none}}
+ @keyframes hop{0%,18%,100%{transform:none}24%{transform:scale(1.08,.87)}38%{transform:translateY(-12%) scale(.95,1.05)}50%{transform:scale(1.1,.85)}62%{transform:translateY(-4%)}75%{transform:none}}
+ @keyframes shiver{0%,18%,65%,100%{transform:none}25%,35%,45%,55%{transform:skewX(-6deg)}30%,40%,50%,60%{transform:skewX(6deg)}}
+ @keyframes bow{0%,18%,100%{transform:none}30%,55%{transform:skewX(-9deg) scaleY(.94)}40%,65%{transform:skewX(4deg)}}
+ @keyframes moon-bob{0%,100%{transform:none}30%,70%{transform:translateY(-8%) rotate(-4deg)}50%{transform:translateY(-12%) rotate(4deg)}}
+ @keyframes head-recoil{0%,18%,75%,100%{transform:none}28%{transform:rotate(-12deg)}40%{transform:rotate(8deg)}55%{transform:rotate(-5deg)}}
  .nameplate{position:absolute;bottom:6px;left:20%;width:60%;text-align:center;background:#f9d47d;border:2px solid #29203e;border-radius:4px;font:700 13px Georgia;padding:4px;z-index:3}
  .papers i{position:absolute;left:60%;top:48%;width:28px;height:19px;background:#fff5d8;border:2px solid #29203e;animation:paper 2s ease-out both;animation-delay:calc(.3s + var(--i)*.13s)}
  .wig{position:absolute;left:40%;top:0;width:22%;height:25%;animation:wig 3.2s ease both}

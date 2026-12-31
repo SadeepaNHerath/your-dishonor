@@ -54,6 +54,7 @@
  }
  import {onMount} from 'svelte'
  import {setSound,setVolume,playSound} from './platform/audio'
+ import {setMusic,setMusicLevel,setVoice,setVoiceLevel,playTrack,stopVoice,speakLine} from './platform/score'
  import {newHearing,type Hearing} from './domain/hearing'
  import {newRecord,type CourtRecord} from './domain/record'
  import {loadSave,writeSave,exportSave,importSave,type Save} from './platform/save'
@@ -74,14 +75,14 @@
   campaign=s.campaign??newCampaign();wig=s.wig;riot=s.riot;lawBook=s.lawBook??newLawBook();answer=s.answer;archive=s.archive??emptyArchive();ending=s.ending
   hearing={caseId:c.id,phase:s.progress.phase==='filed'?'verdict':s.progress.phase,pressed:s.progress.pressed,prank:s.progress.prank,reply:s.progress.reply}
   record={score:s.progress.score,receipts:s.progress.receipts}
-  reduced=s.settings.reduced;large=s.settings.large;untimed=s.settings.untimed;sound=s.settings.sound;volume=s.settings.volume??.45;fast=s.settings.fast??false;setVolume(volume);setSound(sound)
+  reduced=s.settings.reduced;large=s.settings.large;untimed=s.settings.untimed;sound=s.settings.sound;musicOn=s.settings.music??false;voiceOn=s.settings.voice??false;musicPreference=musicOn;voicePreference=voiceOn;musicLevel=s.settings.musicLevel??.32;voiceLevel=s.settings.voiceLevel??.85;setVoiceLevel(voiceLevel);setMusic(musicOn);setVoice(voiceOn);setMusicLevel(musicLevel);volume=s.settings.volume??.45;fast=s.settings.fast??false;setVolume(volume);setSound(sound)
   screen=s.screen??(riot?'riot':c.id.startsWith('C')&&s.progress.phase==='filed'&&campaign.day<7&&lawBook.chosen.length===campaign.day-1?'statute':campaign.offers.length>1 && s.progress.phase==='claim' && !s.progress.pressed ? 'folders':'hearing');revision=s.revision
  }
  onMount(()=>{
   loadSave().then(s=>{if(s)restore(s)}).catch(()=>{status='Saved record could not be opened. Export or continue in temporary mode.'}).finally(()=>ready=true)
  })
  function snapshot():Save{
-  return {version:1,answer,archive,ending,wig,screen:screen==='title'||screen==='opening'||screen==='court'?'hearing':screen,campaign,riot,lawBook,revision:(revision??-1)+1,settings:{reduced,large,untimed,sound,volume,fast},progress:{caseId:hearing.caseId,phase:record.receipts.some(r=>r.id===receiptId)?'filed':hearing.phase,pressed:hearing.pressed,prank:hearing.prank,reply:hearing.reply,score:record.score,receipts:record.receipts}}
+  return {version:1,answer,archive,ending,wig,screen:screen==='title'||screen==='opening'||screen==='court'?'hearing':screen,campaign,riot,lawBook,revision:(revision??-1)+1,settings:{reduced,large,untimed,sound,volume,fast,music:musicOn,voice:voiceOn,musicLevel,voiceLevel},progress:{caseId:hearing.caseId,phase:record.receipts.some(r=>r.id===receiptId)?'filed':hearing.phase,pressed:hearing.pressed,prank:hearing.prank,reply:hearing.reply,score:record.score,receipts:record.receipts}}
  }
  function persist(){
   const s=snapshot()
@@ -110,22 +111,27 @@
  let large=$state(false)
  let untimed=$state(false)
  let sound=$state(false)
+ let musicOn=$state(false)
+ let voiceOn=$state(false)
+ let musicPreference=true
+ let voicePreference=true
+ let voiceLevel=$state(.85)
+ let musicLevel=$state(.32)
+ function enableAudio(){
+  musicOn=musicPreference;voiceOn=voicePreference;setMusic(musicOn);setVoice(voiceOn);if(musicOn)playTrack('court')
+ }
+ $effect(()=>{if(screen!=='hearing')stopVoice()})
+ $effect(()=>{if(musicOn)playTrack(screen==='riot'?'riot':screen==='hearing'&&record.receipts.some(r=>r.id===receiptId)?'verdict':'court')})
  let fast=$state(false)
  let volume=$state(.45)
  let heading=$state<HTMLElement>()
  let dialog=$state<HTMLDialogElement>()
  let settingsButton:HTMLButtonElement
- const opening=[
-  ['Nell Potts','Sunday lunch with Min. Last shift before retirement.'],
-  ['The clock','11:59. The lunch bell inhales. The clock jumps straight to 1:00. The egg has a parking ticket.'],
-  ['You','I ordered the soup.'],
-  ['Min Potts','We’re out. Can you cover until Sunday?'],
-  ['You','Do what?'],
-  ['Min Potts','All rise.']
- ]
+ import {opening} from './content/opening'
+ $effect(()=>{if(screen==='opening')speakLine('opening'+line);return stopVoice})
  async function change(next:typeof screen){screen=next;await tick();heading?.focus()}
  async function next(){if(line<opening.length-1){line++;await tick();heading?.focus()}else await change('court')}
- $effect(()=>{if(ready && (screen==='hearing'||screen==='folders'||screen==='ending'||screen==='riot'||screen==='statute'||screen==='trial'||screen==='disposition')){JSON.stringify([campaign,riot,lawBook,answer,archive,ending,wig,hearing,record,reduced,large,untimed,sound,volume,fast]);persist()}})
+ $effect(()=>{if(ready && (screen==='hearing'||screen==='folders'||screen==='ending'||screen==='riot'||screen==='statute'||screen==='trial'||screen==='disposition')){JSON.stringify([campaign,riot,lawBook,answer,archive,ending,wig,hearing,record,reduced,large,untimed,sound,volume,fast,musicOn,voiceOn,musicLevel,voiceLevel]);persist()}})
  async function closeSettings(){dialog?.close();settings=false;await tick();settingsButton.focus()}
  async function showSettings(){settings=true;await tick();dialog?.showModal()}
 </script>
@@ -139,7 +145,7 @@
   {#if screen==='hearing' && campaign.day>1 && campaign.slot===0 && !record.receipts.some(r=>r.id===receiptId)}<ReturningWitness {record} day={campaign.day}/>{/if}
   {#if screen==='title'}
    <div class="title-copy"><p class="case-number">Case no. 001 · One missing lunch hour</p><h1 bind:this={heading} tabindex="-1">Your Dishonor!</h1><p>Someone stole noon. You have seven days, a stamp, and absolutely no qualifications.</p></div>
-   <div class="start"><button class="primary" onclick={()=>{line=0;change('opening')}}>Take the bench <span>↗</span></button><button class="quiet" onclick={()=>{fast=true;change('hearing')}}>Straight to the sandwich</button></div>
+   <div class="start"><button class="primary" onclick={()=>{enableAudio();line=0;change('opening')}}>Take the bench <span>↗</span></button><button class="quiet" onclick={()=>{enableAudio();fast=true;change('hearing')}}>Straight to the sandwich</button></div>
   {:else if screen==='opening'}
    <div class="testimony" aria-live="polite"><span class="speaker">{opening[line][0]}</span><h1 class="dialogue" bind:this={heading} tabindex="-1">{opening[line][1]}</h1></div>
    <div class="controls"><button class="primary" onclick={next}>{line===opening.length-1?'Take your seat':'Continue'} <span>→</span></button><button class="quiet" onclick={()=>change('court')}>Skip opening</button></div>
@@ -177,9 +183,13 @@
    <label><input type="checkbox" bind:checked={untimed}/> Untimed riots</label>
    <label><input type="checkbox" bind:checked={fast}/> Fast hearings</label>
    <label><input type="checkbox" checked={sound} onchange={(e)=>{sound=e.currentTarget.checked;setSound(sound);if(sound)playSound('paper')}}/> Sound effects</label>
+   <label><input type="checkbox" checked={musicOn} onchange={(e)=>{musicOn=e.currentTarget.checked;musicPreference=musicOn;setMusic(musicOn);if(musicOn)playTrack('court')}}/> Court music</label>
+   <label><input type="checkbox" checked={voiceOn} onchange={(e)=>{voiceOn=e.currentTarget.checked;voicePreference=voiceOn;setVoice(voiceOn)}}/> Character voices</label>
+   <label>Music volume <input type="range" min="0" max="1" step=".05" bind:value={musicLevel} oninput={(e)=>setMusicLevel(Number(e.currentTarget.value))}/></label>
+   <label>Voice volume <input type="range" min="0" max="1" step=".05" bind:value={voiceLevel} oninput={(e)=>setVoiceLevel(Number(e.currentTarget.value))}/></label>
    <label>Effects volume <input type="range" min="0" max="1" step=".05" bind:value={volume} oninput={(e)=>setVolume(Number(e.currentTarget.value))}/></label>
    <button class="quiet" onclick={()=>importInput?.click()}>Import record</button><input type="file" accept="application/json,.json" bind:this={importInput} onchange={importFile} hidden/>
-   <p class="setting-note">All dialogue is written. Sound starts muted. Untimed riots keep the same rewards.</p>
+   <p class="setting-note">All dialogue is written. Music and voices start when you take the bench. You can mute either here. Untimed riots keep the same rewards.</p>
    <button class="primary" onclick={closeSettings}>Back to court</button>
   </dialog>
  {/if}
