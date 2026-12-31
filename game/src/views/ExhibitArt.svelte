@@ -1,6 +1,12 @@
 <script lang="ts">
- let {prop='sandwich'}:{prop?:'sandwich'|'soup'|'bell'|'person'}=$props()
+ import EvidenceObject from './EvidenceObject.svelte'
+ import {evidenceObject} from '../domain/evidence-art'
+ let {prop='sandwich',caseId}:{prop?:'sandwich'|'soup'|'bell'|'person';caseId?:string}=$props()
+ let object=$derived(evidenceObject(caseId))
 </script>
+{#if object && !['sandwich','soup'].includes(object.key)}
+ <EvidenceObject object={object.key} label={object.name}/>
+{:else}
 <svg viewBox="0 0 100 85" role="img" aria-label={prop==='person'?'A sealed evidence file':prop+' exhibit'}>
  <g stroke="#29203e" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">
   {#if prop==='sandwich'}
@@ -25,4 +31,5 @@
   {/if}
  </g>
 </svg>
+{/if}
 <style>svg{width:100%;height:100%;display:block}</style>

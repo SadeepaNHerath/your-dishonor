@@ -1,9 +1,10 @@
 import {pranks,type CourtCase} from './content'
-export type Hearing = {caseId:string;phase:'claim'|'defence'|'exhibit'|'question'|'reply'|'verdict';pressed:boolean;inspected?:boolean;prank:null|'Hit'|'Miss'|'Skip';reply:string}
-export type HearingAction = {type:'next'}|{type:'press'}|{type:'inspect'}|{type:'prank';index:number}|{type:'skip'}
+export type Hearing = {caseId:string;phase:'claim'|'defence'|'exhibit'|'question'|'reply'|'verdict';pressed:boolean;cross?:boolean;inspected?:boolean;prank:null|'Hit'|'Miss'|'Skip';reply:string}
+export type HearingAction = {type:'next'}|{type:'press'}|{type:'cross'}|{type:'inspect'}|{type:'prank';index:number}|{type:'skip'}
 export function newHearing(c:CourtCase):Hearing{return {caseId:c.id,phase:'claim',pressed:false,prank:null,reply:''}}
 export function hear(s:Hearing,a:HearingAction,c:CourtCase):Hearing{
  if(s.caseId!==c.id)return s
+ if(a.type==='cross'&&(s.phase==='claim'||s.phase==='exhibit'))return {...s,cross:true}
  if(a.type==='inspect'&&(s.phase==='claim'||s.phase==='exhibit'))return {...s,inspected:true}
  if(a.type==='next'){
   const next={claim:'defence',defence:'exhibit',exhibit:'question',reply:'verdict'} as const

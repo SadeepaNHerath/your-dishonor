@@ -1,13 +1,16 @@
 <script lang="ts">
+ import SentenceCostume from './SentenceCostume.svelte'
+ import type {Sentence} from '../domain/sentence'
  import type {Character} from '../domain/cast'
- let {kind='kit',expression='nervous'}:{kind?:Character;expression?:'nervous'|'happy'|'shocked'}=$props()
+ let {kind='kit',expression='nervous',costume='Court clothes'}:{costume?:Sentence['costume'];kind?:Character;expression?:'nervous'|'happy'|'shocked'}=$props()
  let coat=$derived({kit:'#6a938c',min:'#7865a1',nell:'#e5a34c',quill:'#944e65',bea:'#425875',guest:'#b27759'}[kind])
 </script>
-<svg viewBox="0 0 240 310" role="img" aria-label={kind==='kit'?'Kit Lift, a nervous thief with a mustard-stained hand':kind==='min'?'Min, the clerk with a mountain of papers':kind==='nell'?'Nell, the ferry cook':kind==='quill'?'Quill, the deputy mayor':kind==='guest'?'Court witness': 'Bea, the bailiff'}>
+<svg data-costume={costume} viewBox="0 0 240 310" role="img" aria-label={kind==='kit'?'Kit Lift, a nervous thief with a mustard-stained hand':kind==='min'?'Min, the clerk with a mountain of papers':kind==='nell'?'Nell, the ferry cook':kind==='quill'?'Quill, the deputy mayor':kind==='guest'?'Court witness': 'Bea, the bailiff'}>
  <g stroke="#29203e" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
   <path d="M56 304v-83q4-38 64-38t64 38v83" fill={coat}/>
   <path d="m90 190 30 57 30-57-30 8Z" fill="#fff4cc"/>
   <path d="M115 236v65m-15-45h35" fill="none"/>
+  {#if costume!=='Court clothes'}<SentenceCostume {costume}/>{/if}
   <path d="M87 159v40q33 28 66 0v-40" fill="#e6a17e"/>
   <g class={["head",expression]}>
    <ellipse cx="65" cy="119" rx="14" ry="20" fill="#f5be94"/><ellipse cx="173" cy="119" rx="14" ry="20" fill="#f5be94"/>
@@ -33,10 +36,10 @@
    {:else if expression==='shocked'}<ellipse cx="122" cy="161" rx="12" ry="14" fill="#483749"/>
    {:else}<path d="M102 161q17-17 36 0" fill="none"/>{/if}
   </g>
-  {#if kind==='kit'}
+  {#if kind==='kit' && costume==='Court clothes'}
    <path d="M62 228q-47 10-31-63l-9-27q-7-24 8-16l9 14 2-35q10-11 14 4l1 28 10-18q13-9 11 8l-6 34 1 28" fill="#f5be94"/>
    <path d="M30 157q15-24 40 0l-8 28-26-5Z" fill="#f3c443" stroke="none"/>
-  {:else if kind==='min'}
+  {:else if kind==='min' && costume==='Court clothes'}
    <path d="m67 234 104-4 13 61H58Z" fill="#fff7df"/><path d="m75 249 74-2m-70 14 61-2m-58 14h64" stroke-width="3"/>
   {/if}
  </g>

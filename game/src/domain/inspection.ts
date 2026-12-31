@@ -4,7 +4,7 @@ const common=new Set(['the','and','with','that','this','from','into','was','were
 function words(text:string){
  return new Set((text.toLowerCase().match(/[a-z]{3,}/g)??[]).filter(w=>!common.has(w)))
 }
-function nearbyNote(text:string):string|undefined{
+export function nearbyNote(text:string):string|undefined{
  const time=/\b(\d{1,2}):(\d{2})\b/
  if(time.test(text))return text.replace(time,(_,h:string,m:string)=>h+':'+String((Number(m)+10)%60).padStart(2,'0'))
  const pairs=[['left','right'],['front','back'],['before','after'],['open','closed'],['first','last'],['inside','outside'],['empty','full']]

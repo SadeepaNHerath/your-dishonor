@@ -11,7 +11,7 @@
 <div class="exhibit-sheet">
  <span>Exhibit desk · {courtCase.id}</span>
  <div class="card">
-  <div class="art"><ExhibitArt prop={courtCase.prop}/></div>
+  <div class="art"><ExhibitArt prop={courtCase.prop} caseId={courtCase.id}/></div>
   <div aria-live="polite">
    {#if back}<b>Notes on the back</b><p>{courtCase.exhibitAlt}</p>
    {:else}<b>Filed evidence</b><p>{courtCase.exhibit}</p>{/if}

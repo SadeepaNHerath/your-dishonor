@@ -37,14 +37,17 @@
  let exhibit=$derived(week.find(c=>c.id===receipt.caseId)?.prop??'person')
  let kind=$derived(characterFor(receipt.target))
 </script>
-<div class={['theatre',receipt.orderId,{still:reduced}]} aria-label={'Cartoon performance for '+receipt.target}>
+<div class={['theatre',receipt.orderId,{still:reduced}]} aria-label={'Cartoon performance for '+receipt.target+(receipt.sentence?.costume && receipt.sentence.costume!=='Court clothes'?' wearing a '+receipt.sentence.costume.toLowerCase(): '')}>
  {#key take}
   <div class="set">
    <div class="spotlight"></div>
    <div class="backdrop"></div>
    <StageEffects order={receipt.orderId} still={reduced}/>
-   <div class="actor"><div class="body"><Puppet {kind} {expression}/></div></div>
+   <div class="actor"><div class="body"><Puppet {kind} {expression} costume={receipt.sentence?.costume}/></div></div>
    <div class="prop"><OrderArt order={receipt.orderId}/></div>
+   {#if receipt.sentence?.additional && receipt.sentence.additional!==receipt.orderId}
+    <div class="second-prop" aria-hidden="true"><OrderArt order={receipt.sentence.additional}/></div>
+   {/if}
    <div class="impact" aria-hidden="true">✦</div>
    {#if receipt.orderId==='Jury'}
     <div class="costume jury-wig" aria-hidden="true"><svg viewBox="0 0 100 40"><path d="M7 32Q0 16 15 13Q15 0 32 6Q45-5 56 5Q72-3 81 9Q99 9 95 32L82 37 75 23 23 23 18 37Z" fill="#fff4d7" stroke="#29203e" stroke-width="3"/><path d="M16 17q10-5 12 4m8-10q10-4 12 5m11-7q12-3 15 9m7-3q10 2 9 10" fill="none" stroke="#a78d79" stroke-width="3"/></svg></div>
@@ -58,7 +61,7 @@
     <div class="costume measure" aria-hidden="true">↔</div>
    {:else if receipt.orderId==='Gold'}
     <div class="costume gold-seal" aria-hidden="true">★</div>
-    <div class="costume special" aria-hidden="true"><ExhibitArt prop={exhibit}/></div>
+    <div class="costume special" aria-hidden="true"><ExhibitArt prop={exhibit} caseId={receipt.caseId}/></div>
    {/if}
    {#if receipt.orderId==='Hold'}
     <div class="readout" aria-hidden="true"><span>999 YEARS</span><span>998 YEARS</span><span>PLEASE HOLD</span></div>
@@ -102,6 +105,7 @@
  .letters{left:49%;top:30%;animation:vowel 3.2s both}
  .cord{position:absolute;left:54%;top:45%;width:27%;height:39%;pointer-events:none}
  .spotlight{position:absolute;inset:-50% -30%;background:radial-gradient(ellipse at 50% 45%,#fff3aeaa,transparent 46%);animation:lights 3.2s ease-in-out both}
+ .second-prop{position:absolute;right:3%;top:5%;width:16%;height:30%;z-index:3;transform:rotate(9deg)}
  .actor{position:absolute;left:34%;bottom:17px;width:34%;height:94%;transform-origin:50% 100%;animation:react 3.2s ease-in-out both}
  .prop{position:absolute;left:67%;top:20%;width:24%;height:48%;transform-origin:center;animation:enter 3.2s ease-in-out both}
  .impact{position:absolute;left:47%;top:6%;font-size:38px;color:#ffe268;text-shadow:2px 2px #29203e;animation:impact 3.2s both;pointer-events:none}

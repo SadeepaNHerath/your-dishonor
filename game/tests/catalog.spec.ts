@@ -1,0 +1,16 @@
+import {test,expect} from '@playwright/test'
+test('combined orders appear on the saved receipt and stage',async({page})=>{
+ await page.goto('/')
+ for(const name of ['Straight to the sandwich','Question the witness','Move on without a prank'])await page.getByRole('button',{name}).click()
+ await page.getByText('Add conditions to the sentence').click()
+ await page.getByLabel('Order variant').selectOption('2')
+ await page.getByLabel('Second order').selectOption('Moon')
+ await expect(page.locator('.receipt h2')).toContainText('Soup subtitles')
+ await expect(page.locator('.receipt h2')).toContainText('Fine one moon')
+ await page.getByRole('button',{name:'STAMP VERDICT'}).click()
+ await expect(page.locator('.theatre .second-prop')).toBeVisible()
+ await expect(page.getByText('Saved',{exact:true})).toBeVisible()
+ await page.reload()
+ await expect(page.locator('.performance h1')).toContainText('Soup subtitles')
+ await expect(page.locator('.theatre .second-prop')).toBeVisible()
+})

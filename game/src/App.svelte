@@ -4,6 +4,9 @@
  import {laws,newLawBook,enact,eligible} from './domain/laws'
  import Disposition from './views/Disposition.svelte'
  import Postcard from './views/Postcard.svelte'
+ import {recordChallenges} from './domain/challenges'
+ import JudgeCabinet from './views/JudgeCabinet.svelte'
+ import {equipped} from './domain/progression'
  import {emptyArchive,fileEnding,type EndingId,type Archive} from './domain/endings'
  import Trial from './views/Trial.svelte'
  import Locker from './views/Locker.svelte'
@@ -19,6 +22,7 @@
  import StageControls from './views/StageControls.svelte'
  import HearingPanel from './views/HearingPanel.svelte'
  import ReturningWitness from './views/ReturningWitness.svelte'
+ import TownRecord from './views/TownRecord.svelte'
  import {monday} from './content/monday'
  import {week} from './content/week'
  import {newCampaign,advance,type Campaign} from './domain/campaign'
@@ -77,8 +81,8 @@
   const c=week.find(c=>c.id===s.progress.caseId)
   if(!c)throw new Error('This hearing is unavailable.')
   campaign=s.campaign??newCampaign();wig=s.wig;riot=s.riot;lawBook=s.lawBook??newLawBook();answer=s.answer;archive=s.archive??emptyArchive();ending=s.ending
-  hearing={caseId:c.id,phase:s.progress.phase==='filed'?'verdict':s.progress.phase,pressed:s.progress.pressed,inspected:s.progress.inspected,prank:s.progress.prank,reply:s.progress.reply}
-  record={score:s.progress.score,receipts:s.progress.receipts}
+  hearing={caseId:c.id,phase:s.progress.phase==='filed'?'verdict':s.progress.phase,pressed:s.progress.pressed,cross:s.progress.cross,inspected:s.progress.inspected,prank:s.progress.prank,reply:s.progress.reply}
+  record={score:s.progress.score,receipts:s.progress.receipts,petitions:s.progress.petitions}
   reduced=s.settings.reduced;large=s.settings.large;untimed=s.settings.untimed;sound=s.settings.sound;musicOn=s.settings.music??false;voiceOn=s.settings.voice??false;musicPreference=musicOn;voicePreference=voiceOn;musicLevel=s.settings.musicLevel??.32;voiceLevel=s.settings.voiceLevel??.85;setVoiceLevel(voiceLevel);setMusic(musicOn);setVoice(voiceOn);setMusicLevel(musicLevel);volume=s.settings.volume??.45;fast=s.settings.fast??false;setVolume(volume);setSound(sound)
   screen=s.screen??(riot?'riot':c.id.startsWith('C')&&s.progress.phase==='filed'&&campaign.day<7&&lawBook.chosen.length===campaign.day-1?'statute':campaign.offers.length>1 && s.progress.phase==='claim' && !s.progress.pressed ? 'folders':'hearing');revision=s.revision
  }
@@ -86,7 +90,7 @@
   loadSave().then(s=>{if(s)restore(s)}).catch(()=>{status='Saved record could not be opened. Export or continue in temporary mode.'}).finally(()=>ready=true)
  })
  function snapshot():Save{
-  return {version:1,answer,archive,ending,wig,screen:screen==='title'||screen==='opening'||screen==='court'?'hearing':screen,campaign,riot,lawBook,revision:(revision??-1)+1,settings:{reduced,large,untimed,sound,volume,fast,music:musicOn,voice:voiceOn,musicLevel,voiceLevel},progress:{caseId:hearing.caseId,phase:record.receipts.some(r=>r.id===receiptId)?'filed':hearing.phase,pressed:hearing.pressed,inspected:hearing.inspected,prank:hearing.prank,reply:hearing.reply,score:record.score,receipts:record.receipts}}
+  return {version:1,answer,archive,ending,wig,screen:screen==='title'||screen==='opening'||screen==='court'?'hearing':screen,campaign,riot,lawBook,revision:(revision??-1)+1,settings:{reduced,large,untimed,sound,volume,fast,music:musicOn,voice:voiceOn,musicLevel,voiceLevel},progress:{caseId:hearing.caseId,phase:record.receipts.some(r=>r.id===receiptId)?'filed':hearing.phase,pressed:hearing.pressed,cross:hearing.cross,inspected:hearing.inspected,prank:hearing.prank,reply:hearing.reply,score:record.score,receipts:record.receipts,petitions:record.petitions}}
  }
  function persist(){
   const s=snapshot()
@@ -135,6 +139,11 @@
  $effect(()=>{if(screen==='opening')speakLine('opening'+line);return stopVoice})
  async function change(next:typeof screen){screen=next;await tick();heading?.focus()}
  async function next(){if(line<opening.length-1){line++;await tick();heading?.focus()}else await change('court')}
+ $effect(()=>{
+  if(!ready)return
+  const next=recordChallenges(archive,record,Date.now())
+  if(next!==archive)archive=next
+ })
  $effect(()=>{if(ready && (screen==='hearing'||screen==='folders'||screen==='ending'||screen==='riot'||screen==='statute'||screen==='trial'||screen==='disposition')){JSON.stringify([campaign,riot,lawBook,answer,archive,ending,wig,hearing,record,reduced,large,untimed,sound,volume,fast,musicOn,voiceOn,musicLevel,voiceLevel]);persist()}})
  async function closeSettings(){dialog?.close();settings=false;await tick();settingsButton.focus()}
  async function showSettings(){settings=true;await tick();dialog?.showModal()}
@@ -143,13 +152,15 @@
 <div class={["game",{reduced,large}]}>
  <header><a href="#court" onclick={(e)=>{e.preventDefault();change('title')}}>Botherby Municipal Court <span>Est. by accident</span></a><button class="utility" bind:this={settingsButton} onclick={showSettings}>Settings</button></header>
  <main>
-  <div class="court-frame"><CourtStage title={screen==='title'} prop={screen==='title'||screen==='opening'||screen==='court'?'sandwich':current.prop} heat={record.score.heat} riot={screen==='riot'} witness={screen==='hearing'&&hearing.phase==='claim'?current.filer:current.accused} shot={screen==='hearing'?hearing.phase:'wide'} take={stageTake} active={screen==='hearing' && hearing.phase!=='verdict' && !record.receipts.some(r=>r.id===receiptId)} mood={record.receipts.some(r=>r.id===receiptId)?(record.receipts.find(r=>r.id===receiptId)?.finding==='Acquit'?'happy':'shocked'):'nervous'}/><div class="case-tab">The People v. Lunch</div></div>
+  <div class="court-frame"><CourtStage caseId={screen==='title'||screen==='opening'||screen==='court'?undefined:current.id} decoration={equipped(archive)} title={screen==='title'} prop={screen==='title'||screen==='opening'||screen==='court'?'sandwich':current.prop} heat={record.score.heat} riot={screen==='riot'} witness={screen==='hearing'&&hearing.phase==='claim'?current.filer:current.accused} shot={screen==='hearing'?hearing.phase:'wide'} take={stageTake} active={screen==='hearing' && hearing.phase!=='verdict' && !record.receipts.some(r=>r.id===receiptId)} mood={record.receipts.some(r=>r.id===receiptId)?(record.receipts.find(r=>r.id===receiptId)?.finding==='Acquit'?'happy':'shocked'):'nervous'}/><div class="case-tab">The People v. Lunch</div></div>
   {#if screen==='hearing' && hearing.phase!=='verdict' && !record.receipts.some(r=>r.id===receiptId)}
    <StageControls prop={current.prop} phase={hearing.phase} take={stageTake} onplay={()=>stageTake++}/>
   {/if}
+  {#if screen==='folders'}<JudgeCabinet bind:archive/>{/if}
+  {#if screen!=='title'}<TownRecord {record}/>{/if}
   <section class="desk">
   {#if screen==='hearing' && campaign.day>1 && record.receipts.length && !record.receipts.some(r=>r.id===receiptId)}<div class="locker-wrap">{#if wig}<p class="wig-tag">{wig==='clean'?'Bea saved the wig.':'Your replacement wig is made of jelly.'}</p>{/if}<Locker first={record.receipts[0]} trial={campaign.day===7}/>{#if yesterday}<Newspaper verdict={yesterday}/>{/if}</div>{/if}
-  {#if screen==='hearing' && campaign.day>1 && campaign.slot===0 && !record.receipts.some(r=>r.id===receiptId)}<ReturningWitness {record} day={campaign.day}/>{/if}
+  {#if screen==='hearing' && campaign.day>1 && campaign.slot===0 && !record.receipts.some(r=>r.id===receiptId)}<ReturningWitness bind:record day={campaign.day}/>{/if}
   {#if screen==='title'}
    <div class="title-copy"><p class="case-number">Case no. 001 · One missing lunch hour</p><h1 bind:this={heading} tabindex="-1">Your Dishonor!</h1><p>Someone stole noon. You have seven days, a stamp, and absolutely no qualifications.</p></div>
    <div class="start"><button class="primary" onclick={()=>{enableAudio();line=0;change('opening')}}>Take the bench <span>↗</span></button><button class="quiet" onclick={()=>{enableAudio();fast=true;change('hearing')}}>Straight to the sandwich</button></div>
@@ -161,7 +172,7 @@
   {:else if screen==='trial'}
    <Trial {record} book={lawBook} onanswer={(a)=>{answer=a;screen='disposition'}}/>
   {:else if screen==='disposition'}
-   <Disposition onfile={finish}/>
+   <Disposition {record} {answer} onfile={finish}/>
   {:else if screen==='statute'}
    <div><p class="case-number">New statute · Day {campaign.day}</p><h1 class="dialogue">Your law takes effect.</h1><p>Choose the rule the court will remember.</p>
    <div class="folder-list">{#each laws.slice((campaign.day-1)*2,campaign.day*2) as law,i}<button class="primary" onclick={()=>chooseLaw(i)}>{law[0]}<small>{law[1]}</small></button>{/each}</div></div>
@@ -172,8 +183,9 @@
   {:else if screen==='ending' && ending!==undefined}
    {#if finalEdition}<Newspaper verdict={finalEdition}/>{/if}
    <GalleryReel receipts={record.receipts} day={7} selectable {reduced}/>
-   <Postcard id={ending} {archive} tp={record.score.tp} riots={record.receipts.filter(r=>r.riot).length} onreplay={replay}/>
+   <Postcard {record} {answer} id={ending} {archive} tp={record.score.tp} riots={record.receipts.filter(r=>r.riot).length} onreplay={replay}/>
    {#if record.receipts.length}<Appeals {record}/><ShareCard verdicts={record.receipts}/>{/if}
+   <JudgeCabinet bind:archive/>
    <CaseRegister {archive}/>
   {:else}
    <div class="testimony"><span class="speaker">Min Potts · Court clerk</span><h1 class="dialogue" bind:this={heading} tabindex="-1">First on the docket. A sandwich with an alibi.</h1><p>Please keep the accused away from the exhibit.</p></div>
