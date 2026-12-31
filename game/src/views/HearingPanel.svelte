@@ -7,13 +7,17 @@
  import VerdictTray from './VerdictTray.svelte'
  import {pranks,type CourtCase} from '../domain/content'
  import {hear,type Hearing,type HearingAction} from '../domain/hearing'
- let {courtCase,hearing=$bindable(),record=$bindable(),reduced=false,oncontinue,receiptId,day=1,law,onlaw}:{courtCase:CourtCase;hearing:Hearing;record:CourtRecord;reduced?:boolean;oncontinue?:()=>void;receiptId:string;day?:number;law?:string;onlaw?:(v:boolean)=>void}=$props()
+ let {courtCase,hearing=$bindable(),record=$bindable(),reduced=false,fast=false,oncontinue,receiptId,day=1,law,onlaw}:{courtCase:CourtCase;hearing:Hearing;record:CourtRecord;reduced?:boolean;fast?:boolean;oncontinue?:()=>void;receiptId:string;day?:number;law?:string;onlaw?:(v:boolean)=>void}=$props()
  let storySeen=$state(false)
  let invoke=$state(false)
  $effect(()=>{courtCase.id;storySeen=false})
  let receipt=$derived(record.receipts.find(r=>r.id===receiptId))
  let focus=$state<HTMLElement>()
  async function commit(f:Finding,o:OrderId){record=stamp(record,receiptId,courtCase,f,o,hearing,invoke);if(invoke)onlaw?.(true);invoke=false;await tick();focus?.focus()}
+ async function quickQuestion(){
+  while(['claim','defence','exhibit'].includes(hearing.phase))hearing=hear(hearing,{type:'next'},courtCase)
+  await tick();focus?.focus()
+ }
  async function act(a:HearingAction){hearing=hear(hearing,a,courtCase);await tick();focus?.focus()}
 </script>
 <div class="hearing-panel">
@@ -22,6 +26,16 @@
   <StoryScene id={courtCase.id} ondone={()=>storySeen=true}/>
  {:else if receipt}
   <div><Performance {receipt} {reduced}/><button class="primary" onclick={oncontinue}>Continue to next hearing <span>→</span></button></div>
+ {:else if fast && hearing.phase==='claim'}
+  <div class="exhibit-sheet">
+   <span>Fast hearing · Read the whole file</span>
+   <h1 class="dialogue" tabindex="-1" bind:this={focus}>{courtCase.title}</h1>
+   <p><b>{courtCase.filer}</b> · {courtCase.claim}</p>
+   <p><b>{courtCase.accused}</b> · {courtCase.defence}</p>
+   <p><b>Exhibit</b> · {courtCase.exhibit}</p>
+   <details><summary>Describe the exhibit</summary><p>{courtCase.exhibitAlt}</p></details>
+  </div>
+  <button class="primary" onclick={quickQuestion}>Question the witness <span>→</span></button>
  {:else if hearing.phase==='claim'||hearing.phase==='defence'}
   <div class="testimony"><span class="speaker">{hearing.phase==='claim'?courtCase.filer:courtCase.accused}</span>
   <h1 class="dialogue" tabindex="-1" bind:this={focus}>{hearing.phase==='claim'?courtCase.claim:courtCase.defence}</h1></div>

@@ -28,3 +28,5 @@ dialog input[type=range]{width:min(180px,45%);height:auto}
 /* The end-of-week tools share a single readable column. */
 .desk:has(.postcard){flex-direction:column;align-items:stretch;gap:14px}
 .desk:has(.postcard)>*{width:100%;min-width:0}
+/* The riot is its own full-viewport scene. */
+.arcade .theatre svg{max-height:42dvh}
