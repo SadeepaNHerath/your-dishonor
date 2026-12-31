@@ -122,7 +122,7 @@
 <div class={["game",{reduced,large}]}>
  <header><a href="#court" onclick={(e)=>{e.preventDefault();change('title')}}>Botherby Municipal Court <span>Est. by accident</span></a><button class="utility" bind:this={settingsButton} onclick={showSettings}>Settings</button></header>
  <main>
-  <div class="court-frame"><CourtStage title={screen==='title'}/><div class="case-tab">The People v. Lunch</div></div>
+  <div class="court-frame"><CourtStage title={screen==='title'} prop={screen==='title'||screen==='opening'||screen==='court'?'sandwich':current.prop} heat={record.score.heat} riot={screen==='riot'}/><div class="case-tab">The People v. Lunch</div></div>
   <section class="desk">
   {#if screen==='hearing' && campaign.day>1 && record.receipts.length && !record.receipts.some(r=>r.id===receiptId)}<div class="locker-wrap"><Locker first={record.receipts[0]} trial={campaign.day===7}/><Newspaper verdict={record.receipts[record.receipts.length-1]}/></div>{/if}
   {#if screen==='title'}

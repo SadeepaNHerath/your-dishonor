@@ -1,19 +1,33 @@
 <script lang="ts">
  import Puppet from './Puppet.svelte'
- let {title=false}:{title?:boolean}=$props()
+ import ExhibitArt from './ExhibitArt.svelte'
+ let {title=false,prop='sandwich',heat=15,riot=false}:{title?:boolean;prop?:'sandwich'|'soup'|'bell'|'person';heat?:number;riot?:boolean}=$props()
 </script>
-<div class="court" aria-label="The Botherby courtroom">
+<div class={["court",{restless:heat>=70,riot}]} aria-label="The Botherby courtroom">
  <div class="motto">Justice served<br/><b>Lunch pending</b></div>
  <div class="clock" aria-label="The clock skips the lunch hour"><span>11</span><i></i><b>1</b></div>
  <div class="window"><span></span></div>
  <div class="curtain left"></div><div class="curtain right"></div>
- <div class="gallery"><span>⚬</span><span>⚬</span><span>⚬</span><span>⚬</span><span>⚬</span></div>
+ <div class="gallery" aria-hidden="true">
+  <svg viewBox="0 0 170 90">
+   <g stroke="#29203e" stroke-width="3" stroke-linejoin="round">
+    {#each [22,53,85,117,148] as x,i}
+     <g class="spectator" style={'--i:'+i} transform={'translate('+x+' 0)'}>
+      <path d="M-16 86V65q0-17 16-17t16 17v21" fill={['#846a91','#9b765c','#688b85','#aa745f','#7773a2'][i]}/>
+      <ellipse cx="0" cy="37" rx="13" ry="17" fill={['#efbd95','#bd886d','#e5a37e','#c99579','#f1c49a'][i]}/>
+      <path d="M-13 34q-2-18 13-18 15 0 13 17l-10-8Z" fill="#554353"/>
+      <path d="M-5 38h1m8 0h1m-9 8q4 3 8 0" fill="none" stroke-width="2"/>
+     </g>
+    {/each}
+   </g>
+  </svg>
+ </div>
  <div class="clerk"><Puppet kind="min"/></div>
  <div class={["witness",{title}]}><Puppet kind="kit"/></div>
  <div class="stand"><div class="plate">Witness • mostly</div></div>
  <div class="clerk-desk">Min Potts <small>Clerk of the court</small></div>
  <div class="floor"></div>
- <div class="exhibit"><span>Exhibit A</span><b>🥪</b><small>Do not eat the evidence.</small></div>
+ <div class="exhibit"><span>Exhibit A</span><div class="art"><ExhibitArt {prop}/></div><small>Do not eat the evidence.</small></div>
 </div>
 <style>
  .court{position:relative;height:390px;overflow:hidden;background:#c3b2d5;border-bottom:5px solid #29203e;isolation:isolate}
@@ -33,8 +47,13 @@
  .plate{margin:17px auto;text-align:center;width:155px;max-width:90%;padding:8px;background:#f3cf6e;border:2px solid #29203e;font:700 14px Georgia}
  .clerk-desk{position:absolute;bottom:31px;left:5%;width:29%;height:62px;z-index:4;background:#99654c;border:3px solid #29203e;text-align:center;color:#fff0cb;padding-top:14px;font-weight:800}
  .clerk-desk small{display:block;font:12px Georgia}.floor{position:absolute;bottom:0;height:55px;width:100%;background:#775d65}
- .gallery{position:absolute;right:6%;bottom:70px;font-size:70px;letter-spacing:-28px;color:#75617e;white-space:nowrap;transform:rotate(-7deg)}
+ .gallery{position:absolute;right:2%;bottom:80px;width:27%;max-width:185px;transform:rotate(-5deg)}
+ .gallery svg{display:block;width:100%}.restless .spectator{animation:heckle .65s ease-in-out infinite alternate;animation-delay:calc(var(--i) * -120ms)}
+ .riot .gallery{transform:rotate(-10deg)}@keyframes heckle{to{translate:0 -5px;rotate:3deg}}
+ .art{height:48px;width:72px;margin:2px auto}
  .exhibit{position:absolute;right:4%;bottom:17px;z-index:5;transform:rotate(6deg);background:#fff6d7;border:2px solid #29203e;padding:8px 10px;text-align:center;width:100px;box-shadow:3px 3px #29203e}
- .exhibit span{font:700 12px Arial}.exhibit b{display:block;font-size:40px}.exhibit small{font:11px Georgia;display:block}
- @media(max-width:600px){.court{height:290px}.motto{left:8%;font-size:12px;padding:10px}.clock{transform:scale(.75);top:1px;left:42%}.window{right:7%;width:55px;height:100px}.window:after{left:25px}.witness{height:190px;width:145px;bottom:44px;left:39%}.clerk{left:5%;height:135px;width:105px}.stand{left:34%;width:40%;height:65px}.plate{font-size:11px;padding:5px;margin:12px auto}.exhibit{width:62px;padding:5px}.exhibit b{font-size:27px}.exhibit small{font-size:9px}.clerk-desk{font-size:12px;height:45px}.clerk-desk small{font-size:10px}}
+ .exhibit span{font:700 12px Arial}.exhibit small{font:11px Georgia;display:block}
+ @media(prefers-reduced-motion:reduce){.spectator{animation:none!important}}
+ :global(.reduced) .spectator{animation:none!important}
+ @media(max-width:600px){.art{height:32px;width:45px}.gallery{bottom:68px}.court{height:290px}.motto{left:8%;font-size:12px;padding:10px}.clock{transform:scale(.75);top:1px;left:42%}.window{right:7%;width:55px;height:100px}.window:after{left:25px}.witness{height:190px;width:145px;bottom:44px;left:39%}.clerk{left:5%;height:135px;width:105px}.stand{left:34%;width:40%;height:65px}.plate{font-size:11px;padding:5px;margin:12px auto}.exhibit{width:62px;padding:5px}.exhibit small{font-size:9px}.clerk-desk{font-size:12px;height:45px}.clerk-desk small{font-size:10px}}
 </style>
