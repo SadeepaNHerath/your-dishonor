@@ -44,7 +44,9 @@ jobs:
     timeout-minutes: 20
     container:
       image: mcr.microsoft.com/playwright:v1.66.1-noble
-      options: --init --ipc=host --user 1001
+      # Keep the image's supported user so setup-node and npm can use its
+      # cache and the preinstalled Playwright browsers consistently.
+      options: --init --ipc=host
     defaults:
       run:
         working-directory: game
