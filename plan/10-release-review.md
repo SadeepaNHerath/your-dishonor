@@ -10,7 +10,7 @@
 | --- | --- | --- |
 | Comedy writer | Case evidence, returning witnesses and fifty order payoffs connect jokes to decisions. | Test which jokes still land on a second and third week. Replace weak lines using observed feedback. |
 | Narrative director | Petitions and trial testimony carry decisions forward. The council has four settlement-specific agendas, three choice outcomes per agenda, follow-up callbacks within the week, and a later ballot term that recalls the prior decision. | Ask players whether they notice and understand those callbacks; the story wiring is covered by unit and browser tests, but comprehension is not yet observed with people. |
-| Systems designer | Five boss responses, alternate hearings, a weekly cup and optional orders create different choices. | Measure whether players discover the optional systems and whether the scoring encourages varied rulings. |
+| Systems designer | Five boss responses, distinct two-beat opening signatures, seeded middle beats, distinct final patterns, alternate hearings, a weekly cup and optional orders create different choices. | Measure whether players discover the optional systems and whether the scoring encourages varied rulings. |
 | UX and engineering | Keyboard focus, reduced motion, saved decisions and local exports are covered by automated tests. | Run real-device and assistive-technology sessions. Review the community queue and establish an actual public competition if demand warrants it. |
 
 ## Production play
