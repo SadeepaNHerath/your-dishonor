@@ -14,6 +14,7 @@
     "measure:mobile": "node scripts/measure-mobile-load.mjs",
     "test": "vitest run",
     "simulate": "node scripts/simulate-campaigns.mjs",
+    "test:production": "playwright test --config playwright.production.config.ts --workers=1",
     "review:feedback": "node scripts/review-feedback.mjs",
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build",
