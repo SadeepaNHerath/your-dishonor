@@ -5,7 +5,7 @@
  import {sentenceTerms} from '../domain/sentence'
  import {onMount} from 'svelte'
  import {playSound} from '../platform/audio'
- import {speakLine,stopVoice} from '../platform/score'
+ import {speakLine,speakText,stopVoice} from '../platform/score'
  import VerdictTheatre from './VerdictTheatre.svelte'
  import ShareCard from './ShareCard.svelte'
  import PropWorkshop from './PropWorkshop.svelte'
@@ -24,7 +24,7 @@
   heading.focus({preventScroll:true})
   reveal.scrollIntoView({block:'start',behavior:'instant'})
   playSound('stamp')
-  const voice=setTimeout(()=>{if(recording)speakLine(recording,reply)},800)
+  const voice=setTimeout(()=>{if(recording)speakLine(recording,reply);else speakText(reply)},800)
   const cough=receipt.heat>=70?setTimeout(()=>playSound('cough'),750):undefined
   if(reduced||matchMedia('(prefers-reduced-motion: reduce)').matches)return ()=>{clearTimeout(cough);clearTimeout(voice);stopVoice()}
   let disposed=false
@@ -53,7 +53,7 @@
  {#if sentenceTerms(receipt.sentence).reply}<blockquote>{sentenceTerms(receipt.sentence).reply}</blockquote>{/if}
  <p><b>{receipt.next.tp} trolling points · {receipt.next.heat} heat</b></p>
  {#if receipt.terms.streak}<p class="streak-receipt" role="status">Three-hit prank streak filed · +40 TP. The court is concerned by your consistency.</p>{/if}
- {#if recording}<button class="quiet" onclick={()=>recording&&speakLine(recording,reply)}>Hear the reaction ↻</button>{/if}
+ <button class="quiet" onclick={()=>recording?speakLine(recording,reply):speakText(reply)}>Hear the reaction ↻</button>
  <PropWorkshop order={receipt.orderId} {reduced}/>
  <ShareCard verdicts={[receipt]}/>
 </div>

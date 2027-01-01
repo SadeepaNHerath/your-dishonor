@@ -42,6 +42,10 @@ function speakFallback(text:string,token:number){
  speech=utterance
  window.speechSynthesis.speak(utterance)
 }
+export function speakText(text:string){
+ stopVoice()
+ if(voiceOn)speakFallback(text,voiceToken)
+}
 export function speakLine(id:string,text=''){
  stopVoice()
  if(!voiceOn||!(/^(opening[0-5]|hint[0-2])$/.test(id)||/^([AB][1-7][1-4]|C[1-7])_(claim|defence|press|prank[0-2]|reaction(Guilty|Acquit|Blame)|scene[0-9]+)$/.test(id)))return
