@@ -57,3 +57,5 @@ The production matrix was rerun after the finale and callback changes shipped; a
 Generic non-Gold sentencing replies now add small character-specific performance cues for recurring voices (Kit, Nell, Quill, Bea and Min), while preserving the existing order joke and case callbacks. Unit coverage checks Kit and Nell; human listening is still needed to decide whether the cues are distinct enough.
 
 The stable production matrix was rerun after this voice pass; all 12 desktop and mobile checks passed. That validates the deployed hearing and performance flow, not the subjective quality of the synthesized character distinction.
+
+The same 12-test matrix passed after the case-anchored comedy feedback fields shipped. The deployed form remains usable on both profiles; the new case tags still require voluntary reports before they can guide a rewrite.
