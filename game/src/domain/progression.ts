@@ -18,13 +18,15 @@ export function equip(a:Archive,id:Regalia):Archive{
 export function equipped(a:Archive):Regalia{
  return regalia.find(r=>r.id===a.equipped&&r.unlocked(a))?.id??'plain'
 }
+export function dailyStampCount(a:Archive){return (a.challengeAwards??[]).filter(id=>id.startsWith('daily:')).length}
 
 export const achievements=[
  {name:'First sitting',description:'File your first week.',earned:(a:Archive)=>a.weeks>=1},
  {name:'Frequent visitor',description:'Discover six cases.',earned:(a:Archive)=>Object.keys(a.seen).length>=6},
  {name:'Jelly survivor',description:'Experience a riot.',earned:(a:Archive)=>a.riots>=1},
  {name:'Four ways to noon',description:'Collect all four endings.',earned:(a:Archive)=>a.postcards.length>=4},
- {name:'Licensed cat counsel',description:'Resolve the secret cat hearing.',earned:(a:Archive)=>!!a.secret}
+ {name:'Licensed cat counsel',description:'Resolve the secret cat hearing.',earned:(a:Archive)=>!!a.secret},
+ {name:'Daily nuisance',description:'Complete three daily challenges.',earned:(a:Archive)=>dailyStampCount(a)>=3}
 ]
 export type SecretDecision=NonNullable<Archive['secret']>
 export function fileSecret(a:Archive,decision:SecretDecision):Archive{

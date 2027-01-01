@@ -2,7 +2,7 @@
  import {dailyChallenge} from '../domain/challenges'
  import {onMount} from 'svelte'
  import type {Archive} from '../domain/endings'
- import {regalia,rank,equip,equipped,achievements,fileSecret} from '../domain/progression'
+ import {regalia,rank,equip,equipped,achievements,fileSecret,dailyStampCount} from '../domain/progression'
  let {archive=$bindable()}:{archive:Archive}=$props()
  let now=$state(Date.now())
  let challenge=$derived(dailyChallenge(archive,now))
@@ -21,7 +21,7 @@
  <section class="challenges">
   <h3>Daily challenge · {challenge.name}</h3>
   <p>{challenge.description} {challenge.complete?'Completed today.':'Available until midnight UTC.'}</p>
-  {#if challenge.complete}<p class="challenge-reward" role="status">Daily stamp filed. The clerk has hidden one ceremonial egg in your paperwork.</p>{/if}
+  {#if challenge.complete}<p class="challenge-reward" role="status">Daily stamp filed. The clerk has hidden one ceremonial egg in your paperwork. {dailyStampCount(archive)}/3 stamps toward Daily nuisance.</p>{/if}
   <h3>Weekly score target</h3>
   <meter min="0" max={challenge.target} value={Math.min(challenge.total,challenge.target)} aria-label="Weekly score progress">{challenge.total}</meter>
   <p>{challenge.total} of {challenge.target} points this UTC week.</p>
