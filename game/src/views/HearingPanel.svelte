@@ -45,7 +45,7 @@
  <div class="hearing-top"><span>{courtCase.id} · {courtCase.charge}</span><b>{['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'][day-1]} • {courtCase.id.startsWith('A')?'Theft':courtCase.id.startsWith('B')?'Complaint':'Story'} desk</b></div>
  {#if guide && !receipt}<FirstHearingGuide phase={hearing.phase} ondismiss={closeGuide}/>{/if}
  {#if courtCase.id.startsWith('C') && !storySeen && !receipt}
-  <StoryScene id={courtCase.id} civic={record.civic} ondone={finishScene}/>
+  <StoryScene id={courtCase.id} civic={record.civic} skipAll={fast} ondone={finishScene}/>
  {:else if receipt}
   <div><Performance {receipt} {reduced} {courtCase} {sequel}/><button class="primary" onclick={oncontinue}>Continue to next hearing <span>→</span></button></div>
  {:else if fast && hearing.phase==='claim'}
