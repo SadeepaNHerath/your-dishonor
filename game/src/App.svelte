@@ -102,6 +102,7 @@
  let answer=$state<'honour'|'tear'|undefined>()
  let lawBook=$state(newLawBook())
  let riot=$state<Riot|undefined>()
+ let arenaMode=$state(false)
  let wig=$state<'clean'|'jelly'|undefined>()
  let finished=$state(false)
  let docketError=$state(false)
@@ -113,7 +114,8 @@
   if(hearing.caseId.startsWith('C')&&campaign.day<7){screen='statute';return}
   advanceCase()
  }
- function finishRiot(){wig=(riot?.hits??0)>=7?'clean':'jelly';record={...record,score:{...record.score,heat:25}};riot=undefined;if(hearing.caseId==='C7')screen='trial';else if(hearing.caseId.startsWith('C')&&campaign.day<7)screen='statute';else advanceCase()}
+ function startArena(){enableAudio();arenaMode=true;riot=newRiot(Date.now());screen='riot'}
+ function finishRiot(){wig=(riot?.hits??0)>=7?'clean':'jelly';riot=undefined;if(arenaMode){arenaMode=false;screen='title';return}record={...record,score:{...record.score,heat:25}};if(hearing.caseId==='C7')screen='trial';else if(hearing.caseId.startsWith('C')&&campaign.day<7)screen='statute';else advanceCase()}
  function chooseLaw(option:number){lawBook=enact(lawBook,campaign.day,option);advanceCase()}
  function invokeLaw(v:boolean){lawBook={...lawBook,invoked:v}}
  async function advanceCase(){
@@ -149,7 +151,7 @@
   if(!data)throw new Error('The court docket is still loading.')
   const c=data.week.find(c=>c.id===s.progress.caseId)
   if(!c)throw new Error('This hearing is unavailable.')
-  campaign=s.campaign??data.campaign.newCampaign();wig=s.wig;riot=s.riot;lawBook=s.lawBook??newLawBook();answer=s.answer;archive=s.archive??emptyArchive();ending=s.ending
+  campaign=s.campaign??data.campaign.newCampaign();wig=s.wig;riot=s.riot;arenaMode=s.arenaMode??false;lawBook=s.lawBook??newLawBook();answer=s.answer;archive=s.archive??emptyArchive();ending=s.ending
   hearing={caseId:c.id,phase:s.progress.phase==='filed'?'verdict':s.progress.phase,pressed:s.progress.pressed,cross:s.progress.cross,format:s.progress.format,inspected:s.progress.inspected,prank:s.progress.prank,reply:s.progress.reply}
   record={score:s.progress.score,receipts:s.progress.receipts,petitions:s.progress.petitions,reviews:s.progress.reviews,civic:s.progress.civic}
   reduced=s.settings.reduced;large=s.settings.large;untimed=s.settings.untimed;sound=s.settings.sound;musicOn=s.settings.music??false;voiceOn=s.settings.voice??false;musicPreference=musicOn;voicePreference=voiceOn;musicLevel=s.settings.musicLevel??.32;voiceLevel=s.settings.voiceLevel??.85;setVoiceLevel(voiceLevel);setMusic(musicOn);setVoice(voiceOn);setMusicLevel(musicLevel);volume=s.settings.volume??.45;fast=s.settings.fast??false;guide=s.settings.guide??true;setVolume(volume);setSound(sound)
@@ -159,7 +161,7 @@
   loadSave().then(async s=>{if(s){await loadGameData();restore(s)}}).catch(()=>{status='Saved record could not be opened. Export or continue in temporary mode.'}).finally(()=>ready=true)
  })
  function snapshot():Save{
-  return {version:1,answer,archive,ending,wig,screen:screen==='title'||screen==='opening'||screen==='court'?'hearing':screen,campaign,riot,lawBook,revision:(revision??-1)+1,settings:{guide,reduced,large,untimed,sound,volume,fast,music:musicOn,voice:voiceOn,musicLevel,voiceLevel},progress:{caseId:hearing.caseId,phase:record.receipts.some(r=>r.id===receiptId)?'filed':hearing.phase,pressed:hearing.pressed,cross:hearing.cross,format:hearing.format,inspected:hearing.inspected,prank:hearing.prank,reply:hearing.reply,score:record.score,receipts:record.receipts,petitions:record.petitions,reviews:record.reviews,civic:record.civic}}
+  return {version:1,answer,archive,ending,wig,arenaMode,screen:screen==='title'||screen==='opening'||screen==='court'?'hearing':screen,campaign,riot,lawBook,revision:(revision??-1)+1,settings:{guide,reduced,large,untimed,sound,volume,fast,music:musicOn,voice:voiceOn,musicLevel,voiceLevel},progress:{caseId:hearing.caseId,phase:record.receipts.some(r=>r.id===receiptId)?'filed':hearing.phase,pressed:hearing.pressed,cross:hearing.cross,format:hearing.format,inspected:hearing.inspected,prank:hearing.prank,reply:hearing.reply,score:record.score,receipts:record.receipts,petitions:record.petitions,reviews:record.reviews,civic:record.civic}}
  }
  function persist(){
   const s=snapshot()
@@ -242,7 +244,7 @@
     <summary>How to play · read → prank → stamp</summary>
     <div class="quick-rules-body"><ol><li>Read both accounts and inspect the clue.</li><li>Press the witness, then land one prank.</li><li>Choose who pays and stamp a ridiculous order.</li></ol><p><b>Pranks earn trolling points.</b> Push gallery heat to 100 and survive the riot.</p></div>
    </details>
-   <div class="start"><button class="primary" onpointerenter={preloadHearing} onfocus={preloadHearing} onclick={()=>{enableAudio();line=0;change('opening')}}>Take the bench <span>↗</span></button><p>Story intro · about 1 minute</p><button class="quiet" onpointerenter={preloadHearing} onfocus={preloadHearing} onclick={()=>{enableAudio();fast=true;change('hearing')}}>Straight to the sandwich</button><p>Quick play · skip the intro</p></div>
+   <div class="start"><button class="primary" onpointerenter={preloadHearing} onfocus={preloadHearing} onclick={()=>{enableAudio();line=0;change('opening')}}>Take the bench <span>↗</span></button><p>Story intro · about 1 minute</p><button class="quiet" onpointerenter={preloadHearing} onfocus={preloadHearing} onclick={()=>{enableAudio();fast=true;change('hearing')}}>Straight to the sandwich</button><p>Quick play · skip the intro</p><button class="quiet" onclick={startArena}>Riot Arena · practice the gavel</button></div>
   {:else if screen==='opening'}
    <div class="testimony" aria-live="polite"><span class="speaker">{opening[line][0]}</span><h1 class="dialogue" bind:this={heading} tabindex="-1">{opening[line][1]}</h1></div>
    <div class="controls"><button class="primary" onclick={next}>{line===opening.length-1?'Take your seat':'Continue'} <span>→</span></button><button class="quiet" onclick={()=>change('court')}>Skip opening</button></div>
