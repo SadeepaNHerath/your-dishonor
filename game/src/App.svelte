@@ -206,7 +206,7 @@
  let dialog=$state<HTMLDialogElement>()
  let settingsButton:HTMLButtonElement
  import {opening} from './content/opening'
- $effect(()=>{if(screen==='opening')speakLine('opening'+line);return stopVoice})
+ $effect(()=>{if(screen==='opening')speakLine('opening'+line,opening[line][1]);return stopVoice})
  async function change(next:typeof screen){screen=next;await tick();heading?.focus()}
  async function next(){if(line<opening.length-1){line++;await tick();heading?.focus()}else await change('court')}
  $effect(()=>{
@@ -299,7 +299,7 @@
    <label>Voice volume <input type="range" min="0" max="1" step=".05" bind:value={voiceLevel} oninput={(e)=>setVoiceLevel(Number(e.currentTarget.value))}/></label>
    <label>Effects volume <input type="range" min="0" max="1" step=".05" bind:value={volume} oninput={(e)=>setVolume(Number(e.currentTarget.value))}/></label>
    <button class="quiet" onclick={()=>importInput?.click()}>Import record</button><input type="file" accept="application/json,.json" bind:this={importInput} onchange={importFile} hidden/>
-   <p class="setting-note">All dialogue is written. Music and voices start when you take the bench. You can mute either here. Untimed riots keep the same rewards.</p>
+   <p class="setting-note">All dialogue is written. Music and voices start when you take the bench. If a character clip is unavailable, your browser reads that line aloud instead. You can mute either here. Untimed riots keep the same rewards.</p>
    <button class="primary" onclick={closeSettings}>Back to court</button>
   </dialog>
  {/if}

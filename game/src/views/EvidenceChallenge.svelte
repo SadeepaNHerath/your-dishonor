@@ -21,14 +21,14 @@
  function choose(id:string){
   chosen=id
   playSound(id===courtCase.id?'stamp':'paper')
-  if(id===courtCase.id){oninspect();speakLine('hint'+pranks.indexOf(courtCase.bestPrank))}
+  if(id===courtCase.id){oninspect();speakLine('hint'+pranks.indexOf(courtCase.bestPrank),`Min's hint: try ${courtCase.bestPrank}.`)}
  }
 </script>
 <details class="challenge" ontoggle={event=>{if(event.currentTarget.open&&!catalogue)void loadCatalogue()}}>
  <summary>Match the evidence note {#if inspected}<span>Matched</span>{/if}</summary>
  {#if inspected}
   <p role="status">Min’s note: Try <b>{courtCase.bestPrank}</b> when you question the witness.</p>
-  <button class="replay" onclick={()=>speakLine('hint'+pranks.indexOf(courtCase.bestPrank))}>Hear the hint ↻</button>
+   <button class="replay" onclick={()=>speakLine('hint'+pranks.indexOf(courtCase.bestPrank),`Min's hint: try ${courtCase.bestPrank}.`)}>Hear the hint ↻</button>
  {:else}
   <p>One note belongs to this exhibit. Compare it with the filed evidence. Turn the exhibit over for a closer look.</p>
   {#if loading}<p role="status">Opening the evidence register…</p>

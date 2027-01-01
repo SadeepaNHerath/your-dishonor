@@ -22,7 +22,7 @@
   return part?courtCase.id+'_'+part:undefined
  })
  $effect(()=>{
-  if(spokenLine)speakLine(spokenLine)
+  if(spokenLine)speakLine(spokenLine,hearing.phase==='claim'?courtCase.claim:hearing.phase==='defence'?courtCase.defence:hearing.phase==='question'&&hearing.pressed?courtCase.press:hearing.reply)
   else stopVoice()
   return stopVoice
  })
@@ -53,9 +53,9 @@
    <span>Fast hearing · Read the whole file</span>
    <h1 class="dialogue" tabindex="-1" bind:this={focus}>{courtCase.title}</h1>
    <p><b>{courtCase.filer}</b> · {courtCase.claim}</p>
-   {#if !sequel}<button class="quiet" onclick={()=>speakLine(courtCase.id+'_claim')}>Hear the claim ↻</button>{/if}
+   {#if !sequel}<button class="quiet" onclick={()=>speakLine(courtCase.id+'_claim',courtCase.claim)}>Hear the claim ↻</button>{/if}
    <p><b>{courtCase.accused}</b> · {courtCase.defence}</p>
-   {#if !sequel}<button class="quiet" onclick={()=>speakLine(courtCase.id+'_defence')}>Hear the defence ↻</button>{/if}
+   {#if !sequel}<button class="quiet" onclick={()=>speakLine(courtCase.id+'_defence',courtCase.defence)}>Hear the defence ↻</button>{/if}
    <p><b>Exhibit</b> · {courtCase.exhibit}</p>
    <details><summary>Describe the exhibit</summary><p>{courtCase.exhibitAlt}</p></details>
   </div>
@@ -66,7 +66,7 @@
  {:else if hearing.phase==='claim'||hearing.phase==='defence'}
   <div class="testimony"><span class="speaker">{hearing.phase==='claim'?courtCase.filer:courtCase.accused}</span>
   <h1 class="dialogue" tabindex="-1" bind:this={focus}>{hearing.phase==='claim'?courtCase.claim:courtCase.defence}</h1></div>
-  {#if !sequel}<button class="quiet" onclick={()=>speakLine(courtCase.id+'_'+hearing.phase)}>Hear it again ↻</button>{/if}
+  {#if !sequel}<button class="quiet" onclick={()=>speakLine(courtCase.id+'_'+hearing.phase,hearing.phase==='claim'?courtCase.claim:courtCase.defence)}>Hear it again ↻</button>{/if}
   <button class="primary" onclick={()=>act({type:'next'})}>{hearing.phase==='claim'?'Hear the defence':'Examine evidence'} <span>→</span></button>
  {:else if hearing.phase==='exhibit'}
   <h1 class="dialogue" tabindex="-1" bind:this={focus}>A very inconvenient timestamp</h1><EvidenceDesk {courtCase} inspected={hearing.inspected} oninspect={()=>hearing=hear(hearing,{type:'inspect'},courtCase)}/>

@@ -9,6 +9,7 @@ let active:Track|undefined
 const tracks:Partial<Record<Track,Howl>>={}
 let voice:HTMLAudioElement|undefined
 let voiceToken=0
+let speech:SpeechSynthesisUtterance|undefined
 function music(track:Track){
  return tracks[track]??=new Howl({src:[import.meta.env.BASE_URL+'music/'+track+'.mp3'],loop:true,volume:0,html5:true})
 }
@@ -28,12 +29,25 @@ export function playTrack(track:Track){
 export function stopVoice(){
  voiceToken++
  if(voice){voice.pause();voice=undefined}
+ if(typeof window!=='undefined'&&'speechSynthesis' in window)window.speechSynthesis.cancel()
+ speech=undefined
  if(active)music(active).volume(level)
 }
-export function speakLine(id:string){
+function speakFallback(text:string,token:number){
+ if(!text||typeof window==='undefined'||!('speechSynthesis' in window)||typeof SpeechSynthesisUtterance==='undefined')return
+ const utterance=new SpeechSynthesisUtterance(text)
+ utterance.volume=voiceLevel
+ utterance.rate=.96
+ utterance.onend=()=>{if(token===voiceToken&&speech===utterance)speech=undefined}
+ speech=utterance
+ window.speechSynthesis.speak(utterance)
+}
+export function speakLine(id:string,text=''){
  stopVoice()
  if(!voiceOn||!(/^(opening[0-5]|hint[0-2])$/.test(id)||/^([AB][1-7][1-4]|C[1-7])_(claim|defence|press|prank[0-2]|reaction(Guilty|Acquit|Blame)|scene[0-9]+)$/.test(id)))return
  const token=voiceToken
+ let fallbackStarted=false
+ const fallbackOnce=()=>{if(fallbackStarted)return;fallbackStarted=true;speakFallback(text,token)}
  function start(recorded:boolean){
   const folder=recorded?'performances/':'voices/'
   const audio=new Audio(import.meta.env.BASE_URL+folder+id+'.mp3')
@@ -44,9 +58,9 @@ export function speakLine(id:string){
   audio.onended=finish
   audio.onerror=()=>{
    if(recorded&&token===voiceToken){audio.pause();start(false)}
-   else finish()
+   else {finish();fallbackOnce()}
   }
-  audio.play().catch(finish)
+  audio.play().catch(()=>{finish();fallbackOnce()})
  }
  start(recordedLines.has(id))
 }

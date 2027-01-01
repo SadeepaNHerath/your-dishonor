@@ -11,6 +11,11 @@ class FakeAudio{
  play(){return Promise.resolve()}
  pause(){}
 }
+class FakeSpeech{
+ static instances:FakeSpeech[]=[]
+ volume=1;rate=1;onend:(()=>void)|undefined
+ constructor(public text:string){FakeSpeech.instances.push(this)}
+}
 afterEach(()=>{stopVoice();setVoice(false);FakeAudio.instances=[];vi.unstubAllGlobals()})
 describe('recorded dialogue',()=>{
  it('prefers a supplied take and falls back if it cannot play',()=>{
@@ -29,5 +34,14 @@ describe('recorded dialogue',()=>{
   setVoice(false)
   speakLine('A11_claim')
   expect(FakeAudio.instances).toHaveLength(1)
+ })
+ it('speaks visible text when a clip cannot be loaded',()=>{
+  vi.stubGlobal('Audio',FakeAudio)
+  vi.stubGlobal('SpeechSynthesisUtterance',FakeSpeech)
+  vi.stubGlobal('window',{speechSynthesis:{speak:vi.fn(),cancel:vi.fn()}})
+  setVoice(true)
+  speakLine('A11_claim','The sandwich has filed a complaint.')
+  FakeAudio.instances[0].onerror?.()
+  expect(FakeSpeech.instances[0].text).toBe('The sandwich has filed a complaint.')
  })
 })
