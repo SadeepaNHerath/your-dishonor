@@ -11,7 +11,7 @@
  let variant=$derived(businessIndex(shot,take))
  let gesture=$derived(liveGalleryGesture(shot,take))
 </script>
-<div class={["court",{restless:heat>=70,riot,close:shot==='verdict'}]} aria-label="The Botherby courtroom">
+<div class={["court",{restless:heat>=70,riot,close:shot==='verdict',title}]} aria-label="The Botherby courtroom">
  <div class="motto">Justice served<br/><b>Lunch pending</b></div>
  <div class="clock" aria-label="The clock skips the lunch hour"><span>11</span><i></i><b>1</b></div>
  <div class="window"><span></span></div>
@@ -89,5 +89,5 @@
  .exhibit span{font:700 12px Arial}.exhibit small{font:11px Georgia;display:block}
  @media(prefers-reduced-motion:reduce){.spectator{animation:none!important}}
  :global(.reduced) .spectator{animation:none!important}
- @media(max-width:600px){.art{height:32px;width:45px}.gallery{bottom:68px}.court{height:290px}.motto{left:8%;font-size:12px;padding:10px}.clock{transform:scale(.75);top:1px;left:42%}.window{right:7%;width:55px;height:100px}.window:after{left:25px}.witness{height:190px;width:145px;bottom:44px;left:39%}.clerk{left:5%;height:135px;width:105px}.stand{left:34%;width:40%;height:65px}.plate{font-size:11px;padding:5px;margin:12px auto}.exhibit{width:62px;padding:5px}.exhibit small{font-size:9px}.clerk-desk{font-size:12px;height:45px}.clerk-desk small{font-size:10px}}
+ @media(max-width:600px){.art{height:32px;width:45px}.gallery{bottom:68px}.court{height:290px}.court.title{height:190px}.court.title .witness{height:145px;width:112px;bottom:28px}.court.title .clerk{height:100px;width:78px;bottom:30px}.court.title .stand{height:45px;bottom:18px}.court.title .clerk-desk{height:36px;bottom:20px;padding-top:9px}.court.title .gallery{bottom:48px}.motto{left:8%;font-size:12px;padding:10px}.clock{transform:scale(.75);top:1px;left:42%}.window{right:7%;width:55px;height:100px}.window:after{left:25px}.witness{height:190px;width:145px;bottom:44px;left:39%}.clerk{left:5%;height:135px;width:105px}.stand{left:34%;width:40%;height:65px}.plate{font-size:11px;padding:5px;margin:12px auto}.exhibit{width:62px;padding:5px}.exhibit small{font-size:9px}.clerk-desk{font-size:12px;height:45px}.clerk-desk small{font-size:10px}}
 </style>
