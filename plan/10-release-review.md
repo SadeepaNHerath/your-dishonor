@@ -19,6 +19,8 @@ Played the current production alias `https://your-dishonor-ashen.vercel.app` at 
 
 A second fresh production session completed all 21 hearings across seven days, selected the law and final disposition, and reached the “We moved breakfast” ending. The ending register showed 21 of 63 cases and saved one of four endings. The 390 px page still had no horizontal overflow or uncaught errors. This confirms one full campaign path on production; it does not establish that a human player understood or enjoyed the story.
 
+A third production session selected extreme orders until the Lunch Bell riot began, then followed the announced lane cues through all ten beats and restored order. The session reached the riot's own success screen without horizontal overflow or uncaught browser errors at 390 px. This checks the central escalation and response loop on production, but not how a new player learns the combat controls.
+
 The complete Chromium browser suite also passed all 58 tests locally. It covers the complete week, accessible states, saved progress, the riot and gallery performances. It does not measure joke reception, fatigue or voluntary replay.
 
 Three cold Chromium runs with 150 ms latency and 200 KB/s download measured LCP at 1564, 1312 and 1300 ms. Resource transfer was approximately 155 KB per run. These lab figures depend on the test environment and do not represent field measurements.
