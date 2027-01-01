@@ -2,7 +2,7 @@ import {defineConfig,devices} from '@playwright/test'
 
 export default defineConfig({
  testDir:'./tests',
- testMatch:['trial.spec.ts','sequel.spec.ts','riot.spec.ts'],
+ testMatch:['trial.spec.ts','sequel.spec.ts','riot.spec.ts','playtest.spec.ts'],
  outputDir:'test-results-production',
  timeout:120_000,
  workers:1,

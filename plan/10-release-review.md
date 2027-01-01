@@ -49,3 +49,5 @@ The current provisional editorial estimate is **9.4 / 10**. The first hearing no
 | Accessibility | Observe keyboard and screen-reader users on real devices, including saved-game recovery. |
 
 The opt-in feedback form and playtest protocol support collecting this evidence. Automated browser sessions cover interactions and layout, but cannot measure enjoyment or voluntary replay.
+
+The feedback form now captures optional comedy and campaign-callback responses, and the production browser matrix exercises that form at desktop and phone widths. The expanded run exposed the ending desk loading after the final stamp on mobile. A day-six preload and a local regression now cover that wait; the production matrix must confirm the fix after deployment.

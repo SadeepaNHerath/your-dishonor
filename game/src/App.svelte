@@ -214,6 +214,7 @@
   if(next!==archive)archive=next
  })
  $effect(()=>{if(screen==='ending'&&ending!==undefined&&!EndingDesk&&!endingLoading&&!endingLoadError)loadEndingDesk()})
+ $effect(()=>{if(campaign.day>=6&&!EndingDesk&&!endingLoading&&!endingLoadError)loadEndingDesk()})
  $effect(()=>{if(screen==='riot'&&riot&&!RiotPanel&&!riotLoading&&!riotLoadError)loadRiotPanel()})
  $effect(()=>{if(screen==='hearing'&&!(HearingPanel&&StageControls)&&!hearingLoading&&!hearingLoadError)loadHearingDesk()})
  $effect(()=>{if((screen==='trial'||screen==='disposition')&&!(Trial&&Disposition)&&!trialLoading&&!trialLoadError)loadTrialDesk()})
