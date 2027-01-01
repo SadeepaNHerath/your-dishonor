@@ -25,3 +25,11 @@ test('each finding has a distinct authored reaction across the full docket',()=>
   expect(new Set(lines).size).toBe(week.length)
  }
 })
+
+test('recurring characters add a recognizable performance cue to generic orders',()=>{
+ const kit=week.find(c=>c.id==='A11')!
+ const nell=week.find(c=>c.accused==='Nell Potts')!
+ expect(verdictReply(kit,'Guilty','Warning')).toContain('checks whether the sentence has pockets')
+ expect(nell).toBeDefined()
+ expect(verdictReply(nell!,'Guilty','Warning')).toContain('cuts the reply into unequal halves')
+})

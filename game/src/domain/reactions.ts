@@ -56,6 +56,17 @@ const specialReplies=[
  'The bell has already scheduled its lunch break.',
  'The keeper asks where to file the receipt for the keeper.'
 ]
+const voiceCues:[string,string][]=[
+ ['Kit','Kit checks whether the sentence has pockets.'],
+ ['Nell','Nell cuts the reply into unequal halves and gives the larger one away.'],
+ ['Quill','Quill clips a coupon from the sentence before answering.'],
+ ['Bea','Bea counts the room in and waits for the downbeat.'],
+ ['Min','Min writes the reply in the margin, exactly.']
+]
+function characterVoice(c:CourtCase):string{
+ const name=c.accused+' '+c.filer
+ return voiceCues.find(([needle])=>name.includes(needle))?.[1]??''
+}
 export function verdictReply(c:CourtCase,finding:Finding,order:OrderId,edition=0):string{
  if(order==='Gold'&&specialReplies[edition])return verdictReply(c,finding,order)+' '+specialReplies[edition]
  if(order==='Gold' && c.id==='A11'){
@@ -66,7 +77,8 @@ export function verdictReply(c:CourtCase,finding:Finding,order:OrderId,edition=0
  if(c.id==='A11'&&finding==='Guilty'&&order==='Hold')return c.reactions.Guilty
  const speaker=finding==='Acquit'?c.accused:responsible(c,finding)
  const callback=extremeCallback(c.id,order)
- return speaker+' '+responses[order][finding]+(callback?' '+callback:'')
+ const voice=characterVoice(c)
+ return speaker+' '+responses[order][finding]+(voice?' '+voice:'')+(callback?' '+callback:'')
 }
 export function reactionRecording(c:CourtCase,finding:Finding,order:OrderId,edition=0):string|undefined{
  return verdictReply(c,finding,order,edition)===c.reactions[finding]?c.id+'_reaction'+finding:undefined
