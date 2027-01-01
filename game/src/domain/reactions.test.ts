@@ -19,3 +19,9 @@ test('every preview uses its selected order and only offers matching recorded di
   if(reactionRecording(c,f,o.id))expect(reply).toBe(c.reactions[f])
  }
 })
+test('each finding has a distinct authored reaction across the full docket',()=>{
+ for(const finding of findings){
+  const lines=week.map(c=>c.reactions[finding])
+  expect(new Set(lines).size).toBe(week.length)
+ }
+})
