@@ -1,6 +1,6 @@
 <script lang="ts">
  import {untrack} from 'svelte'
- import {galleryBeat,galleryDay} from '../domain/gallery'
+ import {galleryBeat,galleryDay,galleryMontage} from '../domain/gallery'
  import type {CourtRecord} from '../domain/record'
  import {playSound} from '../platform/audio'
  import OrderArt from './OrderArt.svelte'
@@ -10,8 +10,9 @@
  let index=$state(0)
  let take=$state(0)
  let playing=$state(false)
+ let montage=$state(false)
  let panel=$state<HTMLDetailsElement>()
- let frames=$derived(galleryDay(receipts,selected).map(galleryBeat))
+ let frames=$derived(montage?galleryMontage(receipts):galleryDay(receipts,selected).map(galleryBeat))
  let frame=$derived(frames[index])
  $effect(()=>{
   if(!playing||!frames.length)return
@@ -33,13 +34,19 @@
   playSound('paper')
  }
  function changeDay(e:Event){
+  montage=false
   selected=Number((e.currentTarget as HTMLSelectElement).value)
   index=0;playing=false
+ }
+ function toggleMontage(){
+  montage=!montage
+  index=0;playing=false;take++
+  playSound('paper')
  }
 </script>
 {#if frames.length && frame}
  <details class="reel" bind:this={panel} ontoggle={()=>{if(!panel?.open)playing=false}}>
-  <summary><span aria-hidden="true">▣</span> Gallery reaction reel <small>Day {selected}</small></summary>
+  <summary><span aria-hidden="true">▣</span> Gallery reaction reel <small>{montage?'Full montage':'Day '+selected}</small></summary>
   <div class="inside">
    {#if selectable}
     <label>Choose a day
@@ -47,12 +54,13 @@
       {#each [1,2,3,4,5,6,7] as d}<option value={d}>Day {d}</option>{/each}
      </select>
     </label>
+    <button class="quiet montage-toggle" aria-pressed={montage} onclick={toggleMontage}>{montage?'Show one day':'Play full montage'}</button>
    {/if}
    <div class="screen">
     <div class="marquee"><span>Gallery camera</span><div class="order-art"><OrderArt order={frame.order}/></div></div>
     {#key selected+'/'+index+'/'+take}<GalleryCrowd mood={frame.mood} gesture={frame.gesture} beat={index} still={reduced}/>{/key}
     <div class="caption" aria-live={playing?'off':'polite'}>
-     <small>{frame.caseId} · {frame.order} order</small>
+     <small>{montage?'Day '+frame.day+' · ':''}{frame.caseId} · {frame.order} order</small>
      <p>{frame.first}</p><p>{frame.second}</p>
     </div>
    </div>

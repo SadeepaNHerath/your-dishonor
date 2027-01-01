@@ -1,5 +1,5 @@
 import {describe,it,expect} from 'vitest'
-import {galleryBeat,galleryDay} from './gallery'
+import {galleryBeat,galleryDay,galleryMontage} from './gallery'
 import {initialScore,preview} from './verdict'
 import {orders} from './content'
 import {week} from '../content/week'
@@ -10,6 +10,7 @@ describe('gallery reel',()=>{
   const receipts=[{...base,id:'1/1/0'},{...base,id:'1/2/0'},{...base,id:'1/2/1'}]
   expect(galleryDay(receipts,2).map(r=>r.id)).toEqual(['1/2/0','1/2/1'])
   expect(galleryDay(receipts,3)).toEqual([])
+  expect(galleryMontage(receipts).map(r=>r.day)).toEqual([1,2,2])
  })
  it('gives every order its own captions and reflects riots and relief',()=>{
   for(const order of orders){

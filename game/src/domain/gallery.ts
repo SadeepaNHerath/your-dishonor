@@ -18,6 +18,10 @@ const reactions:Record<OrderId,readonly string[]>={
 export function galleryDay(receipts:CourtRecord['receipts'],day:number){
  return receipts.filter(r=>Number(r.id.split('/')[1])===day)
 }
+/** Receipts in campaign order, for the ending's one-button reaction montage. */
+export function galleryMontage(receipts:CourtRecord['receipts']){
+ return [...receipts].sort((a,b)=>a.id.localeCompare(b.id,undefined,{numeric:true})).map(galleryBeat)
+}
 export type GalleryMood='riot'|'rowdy'|'relief'|'amused'
 export function galleryMood(heat:number,finding:Finding,riot:boolean):GalleryMood{
  return riot?'riot':heat>=65?'rowdy':finding==='Acquit'?'relief':'amused'
@@ -42,6 +46,7 @@ export function galleryBeat(r:Receipt){
  const captions=reactions[r.orderId]
  const index=captionIndex(r.caseId,r.orderId,r.finding)
  return {
+  day:Number(r.id.split('/')[1]),
   caseId:r.caseId,
   order:r.orderId,
   gesture:galleryGesture(r.orderId),
