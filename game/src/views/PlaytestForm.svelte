@@ -2,6 +2,7 @@
  import {playtestSchema,feedbackText,feedbackIssue,summarizeRun,type Playtest} from '../domain/playtest'
  import type {CourtRecord} from '../domain/record'
  let {record}:{record?:CourtRecord}=$props()
+ let hasPlayed=$derived(Boolean(record?.receipts.length))
  let rating=$state<number|undefined>()
  let clarity=$state<number|undefined>()
  let comedy=$state<number|undefined>()
@@ -14,8 +15,8 @@
  let report=$state<Playtest|undefined>()
  let message=$state('')
  function prepare(){
-  const result=playtestSchema.safeParse({rating,clarity,comedy,replay,optionalDiscovery,callback,device,friction})
-  if(!result.success){message='Choose both ratings, a device and a replay answer before preparing feedback.';return}
+  const result=playtestSchema.safeParse({rating,clarity,comedy,replay,playDepth:hasPlayed?'played':'not_played',optionalDiscovery,callback,device,friction})
+  if(!result.success){message='Choose both ratings and a device before preparing feedback.';return}
   report=playtestSchema.parse({...result.data,...(record&&includeRun?{run:summarizeRun(record.receipts)}:{})});message='Review the report before sharing it.'
  }
  function download(json=false){
@@ -38,7 +39,7 @@
    <label>Enjoyment <select required bind:value={rating}><option value={undefined}>Choose a rating</option>{#each Array.from({length:10},(_,i)=>i+1) as n}<option value={n}>{n}/10</option>{/each}</select></label>
    <label>Clarity <select required bind:value={clarity}><option value={undefined}>Choose a rating</option>{#each Array.from({length:10},(_,i)=>i+1) as n}<option value={n}>{n}/10</option>{/each}</select></label>
    <label>How funny was it? <select bind:value={comedy}><option value={undefined}>Skip this question</option>{#each Array.from({length:10},(_,i)=>i+1) as n}<option value={n}>{n}/10</option>{/each}</select></label>
-   <label>Would you play another week? <select required bind:value={replay}><option value={undefined}>Choose an answer</option><option value="yes">Yes</option><option value="maybe">Maybe</option><option value="no">No</option></select></label>
+   {#if hasPlayed}<label>Would you play another week? <select required bind:value={replay}><option value={undefined}>Choose an answer</option><option value="yes">Yes</option><option value="maybe">Maybe</option><option value="no">No</option></select></label>{:else}<p class="preplay">This form is marked as a first-time visit. Replay intent will be asked after you play.</p>{/if}
    <label>Did you find the optional evidence systems? <select bind:value={optionalDiscovery}><option value={undefined}>Skip this question</option><option value="both">I tried both evidence matching and cross-examination</option><option value="one">I tried one of them</option><option value="none">I did not find either one</option><option value="unsure">I saw them but didn’t try them</option></select></label>
    <label>Did an earlier choice come back in the campaign? <select bind:value={callback}><option value={undefined}>Skip this question</option><option value="understood">I noticed it and understood the connection</option><option value="noticed_unsure">I noticed it but wasn’t sure why</option><option value="missed">I didn’t notice a callback</option><option value="not_reached">I didn’t reach that part</option></select></label>
    <label>Device <select required bind:value={device}><option value={undefined}>Choose a device</option><option value="phone">Phone</option><option value="tablet">Tablet</option><option value="desktop">Desktop</option><option value="other">Other</option></select></label>

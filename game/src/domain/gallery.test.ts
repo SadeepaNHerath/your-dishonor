@@ -22,6 +22,13 @@ describe('gallery reel',()=>{
    expect(riot.second).toContain('Bea')
   }
  })
+ it('varies repeat gallery captions by filed case and finding',()=>{
+  const base=preview(initialScore(),week[0],'Guilty','Hold','Skip')
+  const beats=week.filter(c=>c.fit==='Hold').map((c,i)=>galleryBeat({...base,caseId:c.id,id:'1/1/'+i,orderId:'Hold',finding:i%2?'Acquit':'Guilty',reaction:c.reactions[i%2?'Acquit':'Guilty']}))
+  expect(beats.length).toBe(4)
+  expect(new Set(beats.map(b=>b.first)).size).toBeGreaterThan(2)
+  expect(new Set(beats.map(b=>b.first+'|'+b.second)).size).toBe(beats.length)
+ })
 })
 
 import {galleryGesture,liveGalleryGesture} from './gallery'
