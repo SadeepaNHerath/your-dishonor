@@ -3,10 +3,12 @@
  import type {CourtRecord} from '../domain/record'
  import {auditEndings} from '../domain/sequel'
  import {reckoningEndings} from '../domain/reckoning'
+ import {isStoryComplete} from '../domain/civic'
  import {endings,type EndingId,type Archive} from '../domain/endings'
  let {id,archive,tp,riots,onreplay,record,answer}:{record:CourtRecord;answer?:TrialAnswer;id:EndingId;archive:Archive;tp:number;riots:number;onreplay:()=>void}=$props()
  let card=$derived(((record.civic?.term??1)>=2?reckoningEndings:record.civic?auditEndings:endings)[id])
  let outcome=$derived(settlement(record,id,answer))
+ let storyComplete=$derived(isStoryComplete(record.civic))
 </script>
 <div class="postcard">
  <p class="case-number">Botherby Evening Spoon</p>
@@ -16,7 +18,8 @@
  <p class="badge">{riots===0?'Clean robe':riots<3?'Light stains':'Jelly is now a public utility'}</p>
  <p><b>{tp} trolling points</b> · {archive.weeks} weeks filed</p>
  <p>Register · {Object.keys(archive.seen).length}/63 cases · {archive.postcards.length}/4 endings · Best {archive.best} TP</p>
- <button class="primary" onclick={onreplay}>Start another week <span>→</span></button>
+ {#if storyComplete}<p class="finale">Three-week story complete. The court is now in endless challenge mode.</p>{/if}
+ <button class="primary" onclick={onreplay}>{storyComplete?'Enter endless challenge mode':'Start another week'} <span>→</span></button>
 </div>
 <style>
  .aftermath{border-block:2px solid #b28a64;padding:14px 0;margin:16px 0}.aftermath p{font:17px/1.5 Georgia}

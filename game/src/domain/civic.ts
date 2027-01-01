@@ -17,6 +17,7 @@ export const civicSchema=z.object({
 export type CivicChoice='fund'|'levy'|'defer'
 export type CivicDecision={day:1|3|5;choice:CivicChoice}
 export type Civic={term?:number;previous?:{term?:number;ending:EndingId;decisions:CivicDecision[]};ending:EndingId;support:number;relief:number;upheld:number;statute?:TrialAnswer;fund:number;decisions:CivicDecision[]}
+export function isStoryComplete(civic:Civic|undefined){return (civic?.term??0)>=3}
 const agendas=[
  [
   ['Ferry inspection','Bea wants a passenger ramp. Quill says the inspection itself needs a ticket.','Build the ramp','Charge an inspection fare'],
@@ -123,12 +124,13 @@ export function civicAgenda(c:Civic|undefined,day:number){
  if(!c||![1,3,5].includes(day))return undefined
  const [title,scene,fund,levy]=((c.term??1)>=2?laterAgendas:agendas)[c.ending][(day-1)/2]
  const previous=c.decisions.at(-1)
+ const currentTrail=c.decisions.map(d=>civicOutcome(c.ending,d.day,d.choice,c.term)).join(' ')
  let callback=day===1
   ?(c.statute==='tear'?'The council brings the reopened register.':c.statute==='honour'?'The council brings the judge’s signed statute.':'The council brings last week’s accounts.')
-  :previous?civicOutcome(c.ending,previous.day,previous.choice,c.term):'The council carries forward the unfinished work.'
+  :currentTrail||'The council carries forward the unfinished work.'
  if(day===1&&c.previous){
-  const last=c.previous.decisions.at(-1)
-  if(last)callback+=' '+civicOutcome(c.previous.ending,last.day,last.choice,c.previous.term)
+  const carried=c.previous.decisions.map(d=>civicOutcome(c.previous!.ending,d.day,d.choice,c.previous!.term)).join(' ')
+  if(carried)callback+=' '+carried
  }
  const chosen=c.decisions.find(d=>d.day===day)?.choice
  const argument=day===1&&c.relief>0
