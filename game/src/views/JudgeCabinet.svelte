@@ -21,6 +21,7 @@
  <section class="challenges">
   <h3>Daily challenge · {challenge.name}</h3>
   <p>{challenge.description} {challenge.complete?'Completed today.':'Available until midnight UTC.'}</p>
+  {#if challenge.complete}<p class="challenge-reward" role="status">Daily stamp filed. The clerk has hidden one ceremonial egg in your paperwork.</p>{/if}
   <h3>Weekly score target</h3>
   <meter min="0" max={challenge.target} value={Math.min(challenge.total,challenge.target)} aria-label="Weekly score progress">{challenge.total}</meter>
   <p>{challenge.total} of {challenge.target} points this UTC week.</p>
@@ -47,7 +48,7 @@
  .cabinet{background:#e5dcf4;border:2px solid #7967aa;border-radius:8px;padding:12px;margin:14px 0;width:100%}
  summary{cursor:pointer;min-height:44px;font-weight:800}.items{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
  button{background:#fff5dd;border:2px solid #493b62;border-radius:6px;padding:12px;text-align:left;min-height:60px}
- .challenges{background:#fff5dd;border:2px solid #7967aa;border-radius:8px;padding:12px;margin-top:12px}meter{width:100%;accent-color:#795d99}
+ .challenges{background:#fff5dd;border:2px solid #7967aa;border-radius:8px;padding:12px;margin-top:12px}meter{width:100%;accent-color:#795d99}.challenge-reward{background:#ffd65d;border:2px solid #29203e;border-radius:6px;padding:9px;font-weight:800}
  .secret{padding:10px;background:#fff5dd;border:2px solid #7967aa;margin:10px 0}li{margin:6px 0}
  button[aria-pressed=true]{background:#ffd65d}button:disabled{opacity:.65}small{display:block;margin-top:5px}
 </style>
