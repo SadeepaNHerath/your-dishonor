@@ -61,3 +61,5 @@ The stable production matrix was rerun after this voice pass; all 12 desktop and
 The same 12-test matrix passed after the case-anchored comedy feedback fields shipped. The deployed form remains usable on both profiles; the new case tags still require voluntary reports before they can guide a rewrite.
 
 Two setup-only day-two prank lines were rewritten: the pier now requests a change of address, and the queue rope cuts in front after tying itself. A content regression anchors both turns. Human laugh feedback is still needed before broad copy edits.
+
+Those two changed lines now have regenerated synthesized clips and matching voice-manifest hashes; `npm run check:voices` prevents copy/audio drift from shipping. The cast remains synthesized because no human recordings were supplied. The post-polish production matrix passed all 12 desktop/mobile checks, and GitHub Actions run `53109287180` passed both `verify` and `release-browsers` for commit `f52a756`.
