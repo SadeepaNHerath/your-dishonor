@@ -55,3 +55,5 @@ The feedback form now captures optional comedy and campaign-callback responses, 
 The production matrix was rerun after the finale and callback changes shipped; all 12 checks passed again on both viewport profiles. This verifies the deployed story flow and feedback form, but it still does not measure whether players notice the finale boundary or enjoy the callbacks.
 
 Generic non-Gold sentencing replies now add small character-specific performance cues for recurring voices (Kit, Nell, Quill, Bea and Min), while preserving the existing order joke and case callbacks. Unit coverage checks Kit and Nell; human listening is still needed to decide whether the cues are distinct enough.
+
+The stable production matrix was rerun after this voice pass; all 12 desktop and mobile checks passed. That validates the deployed hearing and performance flow, not the subjective quality of the synthesized character distinction.
