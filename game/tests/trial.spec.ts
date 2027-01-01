@@ -24,6 +24,7 @@ test('a full week reaches the trial with the chosen law',async({page})=>{
  const desk=await page.locator('.desk').boundingBox()
  expect(postcard!.width).toBeGreaterThan(desk!.width*.8)
  await expect(page.getByText(/21\/63 cases/)).toBeVisible()
+ await expect(page.getByRole('region',{name:'Filed highlight'})).toContainText('TP')
  await page.getByText('Gallery reaction reel').click()
  await page.getByLabel('Choose a day').selectOption('1')
  await expect(page.getByText('Scene 1 of 3')).toBeVisible()
