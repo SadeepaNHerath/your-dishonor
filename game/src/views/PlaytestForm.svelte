@@ -5,13 +5,14 @@
  let rating=$state<number|undefined>()
  let clarity=$state<number|undefined>()
  let replay=$state<Playtest['replay']|undefined>()
+ let optionalDiscovery=$state<Playtest['optionalDiscovery']|undefined>()
  let device=$state<Playtest['device']|undefined>()
  let friction=$state('')
  let includeRun=$state(false)
  let report=$state<Playtest|undefined>()
  let message=$state('')
  function prepare(){
-  const result=playtestSchema.safeParse({rating,clarity,replay,device,friction})
+  const result=playtestSchema.safeParse({rating,clarity,replay,optionalDiscovery,device,friction})
   if(!result.success){message='Choose both ratings, a device and a replay answer before preparing feedback.';return}
   report=playtestSchema.parse({...result.data,...(record&&includeRun?{run:summarizeRun(record.receipts)}:{})});message='Review the report before sharing it.'
  }
@@ -35,6 +36,7 @@
    <label>Enjoyment <select required bind:value={rating}><option value={undefined}>Choose a rating</option>{#each Array.from({length:10},(_,i)=>i+1) as n}<option value={n}>{n}/10</option>{/each}</select></label>
    <label>Clarity <select required bind:value={clarity}><option value={undefined}>Choose a rating</option>{#each Array.from({length:10},(_,i)=>i+1) as n}<option value={n}>{n}/10</option>{/each}</select></label>
    <label>Would you play another week? <select required bind:value={replay}><option value={undefined}>Choose an answer</option><option value="yes">Yes</option><option value="maybe">Maybe</option><option value="no">No</option></select></label>
+   <label>Did you find the optional evidence systems? <select bind:value={optionalDiscovery}><option value={undefined}>Skip this question</option><option value="both">I tried both evidence matching and cross-examination</option><option value="one">I tried one of them</option><option value="none">I did not find either one</option><option value="unsure">I saw them but didn’t try them</option></select></label>
    <label>Device <select required bind:value={device}><option value={undefined}>Choose a device</option><option value="phone">Phone</option><option value="tablet">Tablet</option><option value="desktop">Desktop</option><option value="other">Other</option></select></label>
    <label>What was confusing or memorable? <textarea maxlength="500" bind:value={friction} rows="3"></textarea></label>
    {#if record}<label class="run-choice"><input type="checkbox" bind:checked={includeRun}/> Include aggregate stats from this week (hearings, order variety and riots)</label>{/if}
