@@ -52,6 +52,7 @@
  <blockquote>{reply}</blockquote>
  {#if sentenceTerms(receipt.sentence).reply}<blockquote>{sentenceTerms(receipt.sentence).reply}</blockquote>{/if}
  <p><b>{receipt.next.tp} trolling points · {receipt.next.heat} heat</b></p>
+ {#if receipt.terms.streak}<p class="streak-receipt" role="status">Three-hit prank streak filed · +40 TP. The court is concerned by your consistency.</p>{/if}
  {#if recording}<button class="quiet" onclick={()=>recording&&speakLine(recording)}>Hear the reaction ↻</button>{/if}
  <PropWorkshop order={receipt.orderId} {reduced}/>
  <ShareCard verdicts={[receipt]}/>
@@ -61,4 +62,5 @@
  .performance>.speaker{display:block;margin-top:12px}
  .performance{scroll-margin-top:12px;position:relative;padding-top:25px}.seal{display:block;width:120px;text-align:center;border:5px double #a4312c;color:#a4312c;font-weight:900;font-size:27px;transform:rotate(-9deg);margin-bottom:25px}
  blockquote{margin:18px 0;padding:18px;background:#e5dcf4;font:italic 21px/1.4 Georgia}
+ .streak-receipt{display:inline-block;padding:10px 14px;background:#ffd65d;border:2px solid #29203e;border-radius:8px;font-weight:800}
 </style>
