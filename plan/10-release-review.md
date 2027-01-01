@@ -23,7 +23,7 @@ A third production session selected extreme orders until the Lunch Bell riot beg
 
 The complete Chromium browser suite also passed all 58 tests locally. It covers the complete week, accessible states, saved progress, the riot and gallery performances. It does not measure joke reception, fatigue or voluntary replay.
 
-The repeatable `npm run test:production` command runs first-week, audit-week, ballot-week and riot scenarios against the stable Vercel origin in fresh Playwright contexts. The expanded suite passed all five production scenarios in 2.1 minutes on its first run and 34.7 seconds from the merged `main` checkout. Later-week cases begin from isolated test saves rather than requiring an uninterrupted three-week run, so they verify each story's production flow without reusing a player's browser save.
+The repeatable `npm run test:production` command runs first-week, audit-week, ballot-week and riot scenarios against the stable Vercel origin in fresh Playwright contexts, on desktop and 390 × 844 touch-enabled mobile emulation. The expanded ten-test run passed both viewport profiles. Later-week cases begin from isolated test saves rather than requiring an uninterrupted three-week run, so they verify each story's production flow without reusing a player's browser save. Production traces use a separate ignored artifact directory so parallel local checks do not overwrite them. Mobile emulation does not replace a physical-phone test.
 
 Three cold Chromium runs with 150 ms latency and 200 KB/s download measured LCP at 1564, 1312 and 1300 ms. Resource transfer was approximately 155 KB per run. These lab figures depend on the test environment and do not represent field measurements.
 

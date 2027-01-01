@@ -30,4 +30,6 @@ test('a full week reaches the trial with the chosen law',async({page})=>{
  await page.getByLabel('Choose a day').selectOption('7')
  await page.getByRole('button',{name:'Start another week'}).click()
  await expect(page.getByRole('heading',{name:'Which complaint comes first?'})).toBeVisible()
+ const viewport=await page.evaluate(()=>innerWidth)
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBe(viewport)
 })
