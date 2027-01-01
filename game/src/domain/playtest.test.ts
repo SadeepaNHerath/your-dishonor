@@ -11,7 +11,7 @@ test('feedback requires explicit ratings and exports only the supplied fields',(
 
 test('summaries report the actual sample size and handle no reports',()=>{
  const a=playtestSchema.parse({rating:9,clarity:7,replay:'yes',device:'phone',friction:''})
- expect(summarizePlaytests([a,{...a,rating:7,clarity:9,replay:'no'}])).toEqual({count:2,enjoyment:8,clarity:8,replay:{yes:1,maybe:0,no:1},runReports:0,meanHearings:null,meanOrderFamilies:null,totalRiots:0})
+ expect(summarizePlaytests([a,{...a,rating:7,clarity:9,replay:'no',optionalDiscovery:'both'}])).toMatchObject({count:2,enjoyment:8,clarity:8,replay:{yes:1,maybe:0,no:1},optionalDiscovery:{both:1,one:0,none:0,unsure:0},discoveryReports:1,runReports:0})
  expect(summarizePlaytests([]).enjoyment).toBeNull()
 })
 
@@ -31,4 +31,11 @@ test('missing optional run summaries remain valid and are not included in export
  expect(report.run).toBeUndefined()
  expect(feedbackText(report)).not.toContain('run summary')
  expect(summarizePlaytests([report])).toMatchObject({runReports:0,meanHearings:null,totalRiots:0})
+})
+
+test('optional evidence discovery can be skipped and aggregates only supplied answers',()=>{
+ const base={rating:8,clarity:8,replay:'maybe',device:'desktop',friction:''}
+ const report=playtestSchema.parse({...base,optionalDiscovery:'none'})
+ expect(feedbackText(report)).toContain('Optional evidence systems found: none')
+ expect(summarizePlaytests([report,playtestSchema.parse(base)])).toMatchObject({discoveryReports:1,optionalDiscovery:{both:0,one:0,none:1,unsure:0}})
 })

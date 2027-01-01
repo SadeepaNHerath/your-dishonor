@@ -12,6 +12,7 @@ export const playtestSchema=z.object({
  rating:z.number().int().min(1).max(10),
  clarity:z.number().int().min(1).max(10),
  replay:z.enum(['yes','maybe','no']),
+ optionalDiscovery:z.enum(['both','one','none','unsure']).optional(),
  device:z.enum(['phone','tablet','desktop','other']),
  friction:z.string().trim().max(500),
  run:runSummarySchema.optional()
@@ -22,6 +23,7 @@ export function feedbackText(report:Playtest){
   'Overall enjoyment: '+report.rating+'/10',
   'Clarity of the controls: '+report.clarity+'/10',
   'Would play another week: '+report.replay,
+ ...(report.optionalDiscovery?['Optional evidence systems found: '+report.optionalDiscovery]:[]),
   'Device: '+report.device,
   ...(report.run?['','Optional run summary (no player ID or timestamps):',
    'Hearings completed: '+report.run.hearings,
@@ -35,11 +37,13 @@ export function feedbackIssue(report:Playtest){
 }
 
 export function summarizePlaytests(reports:readonly Playtest[]){
- if(!reports.length)return {count:0,enjoyment:null,clarity:null,replay:{yes:0,maybe:0,no:0},runReports:0,meanHearings:null,meanOrderFamilies:null,totalRiots:0}
+ if(!reports.length)return {count:0,enjoyment:null,clarity:null,replay:{yes:0,maybe:0,no:0},optionalDiscovery:{both:0,one:0,none:0,unsure:0},discoveryReports:0,runReports:0,meanHearings:null,meanOrderFamilies:null,totalRiots:0}
  const replay={yes:0,maybe:0,no:0}
+ const optionalDiscovery={both:0,one:0,none:0,unsure:0}
  for(const r of reports)replay[r.replay]++
+ for(const r of reports)if(r.optionalDiscovery)optionalDiscovery[r.optionalDiscovery]++
  const mean=(key:'rating'|'clarity')=>Math.round(reports.reduce((n,r)=>n+r[key],0)/reports.length*100)/100
  const runs=reports.flatMap(r=>r.run?[r.run]:[])
  const runMean=(key:'hearings'|'orderFamilies')=>runs.length?Math.round(runs.reduce((n,r)=>n+r[key],0)/runs.length*100)/100:null
- return {count:reports.length,enjoyment:mean('rating'),clarity:mean('clarity'),replay,runReports:runs.length,meanHearings:runMean('hearings'),meanOrderFamilies:runMean('orderFamilies'),totalRiots:runs.reduce((n,r)=>n+r.riots,0)}
+ return {count:reports.length,enjoyment:mean('rating'),clarity:mean('clarity'),replay,optionalDiscovery,discoveryReports:reports.filter(r=>r.optionalDiscovery).length,runReports:runs.length,meanHearings:runMean('hearings'),meanOrderFamilies:runMean('orderFamilies'),totalRiots:runs.reduce((n,r)=>n+r.riots,0)}
 }
