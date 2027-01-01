@@ -225,7 +225,7 @@
 </script>
 <svelte:head><title>Your Dishonor! · The People v. Lunch</title><meta name="description" content="A courtroom comedy where your most ridiculous verdict comes back to judge you." /></svelte:head>
 <div class={["game",{reduced,large}]} inert={!ready} aria-busy={!ready}>
- <header><a href="#court" onclick={(e)=>{e.preventDefault();change('title')}}>Botherby Municipal Court <span>Est. by accident</span></a><button class="utility" onclick={openCommunity}>Community court</button><button class="utility" bind:this={settingsButton} onclick={showSettings}>Settings</button></header>
+<header><a href="#court" onclick={(e)=>{e.preventDefault();change('title')}}>Botherby Municipal Court <span>Est. by accident</span></a><span class="daily-chip" aria-label="Daily challenge">Daily · {daily.name}{daily.complete?' ✓':''}</span><button class="utility" onclick={openCommunity}>Community court</button><button class="utility" bind:this={settingsButton} onclick={showSettings}>Settings</button></header>
  <main>
   <div class="court-frame"><CourtStage caseId={screen==='title'||screen==='opening'||screen==='court'?undefined:current.id} decoration={equipped(archive)} title={screen==='title'} prop={screen==='title'||screen==='opening'||screen==='court'?'sandwich':current.prop} heat={record.score.heat} riot={screen==='riot'} witness={screen==='hearing'&&hearing.phase==='claim'?current.filer:current.accused} shot={screen==='hearing'?hearing.phase:'wide'} take={stageTake} active={screen==='hearing' && hearing.phase!=='verdict' && !record.receipts.some(r=>r.id===receiptId)} mood={record.receipts.some(r=>r.id===receiptId)?(record.receipts.find(r=>r.id===receiptId)?.finding==='Acquit'?'happy':'shocked'):'nervous'}/><div class="case-tab">{screen==='title'||screen==='opening'||screen==='court'?'The People v. Lunch':'The People v. '+current.accused}</div></div>
   {#if screen==='folders'}<JudgeCabinet bind:archive/>{/if}
@@ -239,7 +239,6 @@
   {#if screen==='title'}
    <div class="title-copy"><p class="case-number">Case no. 001 · One missing lunch hour</p><h1 bind:this={heading} tabindex="-1">Your Dishonor!</h1><p>Someone stole noon. You have seven days, a stamp, and absolutely no qualifications.</p></div>
    <div class="start"><button class="primary" onpointerenter={preloadHearing} onfocus={preloadHearing} onclick={()=>{enableAudio();line=0;change('opening')}}>Take the bench <span>↗</span></button><button class="quiet" onpointerenter={preloadHearing} onfocus={preloadHearing} onclick={()=>{enableAudio();fast=true;change('hearing')}}>Straight to the sandwich</button></div>
-   <aside class="daily-docket" aria-label="Daily challenge"><p class="case-number">Today’s docket</p><h2>{daily.name}</h2><p>{daily.description}</p><small>{daily.complete?'Challenge stamped today.':'Stamp any case to claim today’s challenge seal.'}</small></aside>
   {:else if screen==='opening'}
    <div class="testimony" aria-live="polite"><span class="speaker">{opening[line][0]}</span><h1 class="dialogue" bind:this={heading} tabindex="-1">{opening[line][1]}</h1></div>
    <div class="controls"><button class="primary" onclick={next}>{line===opening.length-1?'Take your seat':'Continue'} <span>→</span></button><button class="quiet" onclick={()=>change('court')}>Skip opening</button></div>
