@@ -17,6 +17,8 @@
 
 Played the current production alias `https://your-dishonor-ashen.vercel.app` at 390 × 844 using Playwright. Vercel reported the current deployment as `READY` on the production target, with the Vite preset, Node 24.x and `dist` output. Loaded the title, took the bench, skipped the opening, called the first case, heard the defence, examined evidence, questioned the witness, called an object, prepared a verdict, selected 999 years and stamped it. The receipt showed Kit Lift's case-specific phone gag and 115 trolling points. The document stayed at 390 px with no horizontal overflow, and the browser reported no uncaught errors. This is an automated player-style session, not an independent human playtest.
 
+A second fresh production session completed all 21 hearings across seven days, selected the law and final disposition, and reached the “We moved breakfast” ending. The ending register showed 21 of 63 cases and saved one of four endings. The 390 px page still had no horizontal overflow or uncaught errors. This confirms one full campaign path on production; it does not establish that a human player understood or enjoyed the story.
+
 The complete Chromium browser suite also passed all 58 tests locally. It covers the complete week, accessible states, saved progress, the riot and gallery performances. It does not measure joke reception, fatigue or voluntary replay.
 
 Three cold Chromium runs with 150 ms latency and 200 KB/s download measured LCP at 1564, 1312 and 1300 ms. Resource transfer was approximately 155 KB per run. These lab figures depend on the test environment and do not represent field measurements.
