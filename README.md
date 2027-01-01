@@ -53,7 +53,7 @@ npm run test:browser
 npm run test:production
 ```
 
-`test:production` runs the complete seven-day campaign and the ten-beat riot against the live Vercel build. Playwright uses fresh temporary browser contexts, so it does not touch a player's saved game.
+`test:production` runs the seven-day trial week, the audit and ballot week scenarios, and the ten-beat riot against the live Vercel build. Later weeks start from isolated test saves. Playwright uses fresh temporary browser contexts, so it does not touch a player's saved game.
 
 For the full browser matrix:
 
