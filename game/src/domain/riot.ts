@@ -10,7 +10,9 @@ export function newRiot(seed:number):Riot{
   if(i>=2&&lanes[i-1]===lane&&lanes[i-2]===lane)lane=(lane+1)%3
   lanes.push(lane)
  }
- return {boss,lanes:lanes.map((lane,i)=>i>=6?pattern[i]:lane),beat:0,hits:0,combo:0,paused:false,done:false}
+ // Give each boss a recognizable opening and a fixed final phase while the
+ // middle remains seeded, so the encounter has identity without going stale.
+ return {boss,lanes:lanes.map((lane,i)=>i<2||i>=6?pattern[i]:lane),beat:0,hits:0,combo:0,paused:false,done:false}
 }
 export function resolveBeat(s:Riot,lane:number|null):Riot{
  if(s.done||s.paused)return s
