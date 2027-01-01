@@ -50,3 +50,10 @@ test('optional comedy and callback answers export and summarize only respondents
  expect(summarizePlaytests([answered,skipped])).toMatchObject({comedy:6,comedyReports:1,callback:{understood:0,noticed_unsure:1,missed:0,not_reached:0},callbackReports:1})
  expect(summarizePlaytests([])).toMatchObject({comedy:null,comedyReports:0,callbackReports:0})
 })
+
+test('pre-play reports do not invent replay intent',()=>{
+ const report=playtestSchema.parse({rating:8,clarity:8,device:'desktop',friction:'',playDepth:'not_played'})
+ expect(feedbackText(report)).toContain('Play status: not_played')
+ expect(feedbackText(report)).not.toContain('Would play another week')
+ expect(summarizePlaytests([report])).toMatchObject({replay:{yes:0,maybe:0,no:0},replayReports:0})
+})
