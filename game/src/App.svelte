@@ -130,7 +130,7 @@
   if(!next){finished=true;screen='ending';return}
   campaign=next
   hearing=newHearing(data.week.find(c=>c.id===next.offers[0])!)
-  screen=next.offers.length>1?'folders':'hearing'
+  screen=quickRun?'hearing':next.offers.length>1?'folders':'hearing'
  }
  import {onMount} from 'svelte'
  import {setSound,setVolume,playSound} from './platform/audio'
