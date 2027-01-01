@@ -3,6 +3,9 @@ import AxeBuilder from '@axe-core/playwright'
 test('title and settings meet automated accessibility checks',async({page})=>{
  await page.goto('/')
  await expect(page.getByRole('heading',{name:'Your Dishonor!'})).toBeVisible()
+ await expect(page.getByText('How to play · read → prank → stamp')).toBeVisible()
+ await page.getByText('How to play · read → prank → stamp').click()
+ await expect(page.locator('.quick-rules')).toContainText('Read both accounts')
  const scan=async()=>new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']).analyze()
  expect((await scan()).violations.map(v=>({id:v.id,targets:v.nodes.map(n=>n.target)}))).toEqual([])
  await page.getByRole('button',{name:'Settings'}).click()
