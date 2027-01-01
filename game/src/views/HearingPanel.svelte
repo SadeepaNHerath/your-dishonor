@@ -97,5 +97,5 @@
  .prank-options{display:flex;gap:12px;flex-wrap:wrap}.prank{display:flex;align-items:center;gap:12px;background:#fffaf0;box-shadow:2px 3px #29203e}.prank span{font-size:25px;color:#956a4d}.prank:hover{background:#ffd65d}
  .hint{display:block;color:#705479;font-size:13px}.prank-result{border-left:5px solid #8462a4;padding:12px;background:#e5dcf4}
  .streak-meter{display:inline-block;margin:12px 0 4px;padding:8px 12px;background:#ffd65d;border:2px solid #29203e;border-radius:999px;font:800 13px/1.2 Arial}
- @media(max-width:600px){.hearing-top{flex-direction:column}.prank-options{flex-direction:column}.prank{width:100%}}
+ @media(max-width:600px){.hearing-top{flex-direction:column}.prank-options{flex-direction:column}.prank{width:100%}.hearing-panel>button.primary{position:sticky;bottom:8px;z-index:20;width:100%;box-shadow:0 0 0 6px #fff4d5,3px 4px #29203e}}
 </style>
