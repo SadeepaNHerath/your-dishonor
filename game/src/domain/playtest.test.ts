@@ -39,3 +39,14 @@ test('optional evidence discovery can be skipped and aggregates only supplied an
  expect(feedbackText(report)).toContain('Optional evidence systems found: none')
  expect(summarizePlaytests([report,playtestSchema.parse(base)])).toMatchObject({discoveryReports:1,optionalDiscovery:{both:0,one:0,none:1,unsure:0}})
 })
+
+test('optional comedy and callback answers export and summarize only respondents',()=>{
+ const base={rating:8,clarity:8,replay:'maybe' as const,device:'desktop' as const,friction:''}
+ const answered=playtestSchema.parse({...base,comedy:6,callback:'noticed_unsure'})
+ const skipped=playtestSchema.parse(base)
+ expect(feedbackText(answered)).toContain('Comedy: 6/10')
+ expect(feedbackText(answered)).toContain('Campaign callback: noticed_unsure')
+ expect(feedbackText(skipped)).not.toContain('Comedy:')
+ expect(summarizePlaytests([answered,skipped])).toMatchObject({comedy:6,comedyReports:1,callback:{understood:0,noticed_unsure:1,missed:0,not_reached:0},callbackReports:1})
+ expect(summarizePlaytests([])).toMatchObject({comedy:null,comedyReports:0,callbackReports:0})
+})
