@@ -6,7 +6,7 @@ export default defineConfig({
  outputDir:'test-results-production',
  timeout:120_000,
  workers:1,
- use:{baseURL:'https://your-dishonor-ashen.vercel.app',trace:'retain-on-failure'},
+ use:{baseURL:process.env.PLAYWRIGHT_BASE_URL??'https://your-dishonor-ashen.vercel.app',trace:'retain-on-failure'},
  projects:[
   {name:'chromium-production-desktop',use:{...devices['Desktop Chrome']}},
   {name:'chromium-production-mobile',use:{...devices['Desktop Chrome'],viewport:{width:390,height:844},isMobile:true,hasTouch:true}}
