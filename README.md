@@ -19,6 +19,10 @@ npm run build
 npm run preview
 ```
 
+## Play online
+
+[Play the current Vercel production build](https://your-dishonor-ashen.vercel.app/).
+
 ## Play
 
 Take the bench, read the testimony and exhibit, optionally question the witness, then choose a finding and order. The preview shows the responsible party, points and gallery heat before you stamp. At 100 heat, use the three lanes or keys 1–3 to restore order. Settings offer untimed riots, reduced motion, larger text, music, voices and sound effects with volume controls. Turn exhibits over, match evidence notes for a hint, preview the gallery response, replay dialogue and try the spring gavel after a verdict. The gallery reaction reel plays the previous day’s rulings and lets you revisit each day at the ending.
@@ -46,7 +50,10 @@ npm run build
 npm run test:smoke
 npx playwright install chromium
 npm run test:browser
+npm run test:production
 ```
+
+`test:production` runs the complete seven-day campaign and the ten-beat riot against the live Vercel build. Playwright uses fresh temporary browser contexts, so it does not touch a player's saved game.
 
 For the full browser matrix:
 
@@ -65,4 +72,4 @@ The [latest play review](plan/07-play-review.md) rates the current changes. The 
 
 The [story](plan/01-story.md), [docket](plan/02-docket.md), [play rules](plan/03-play.md), [engineering plan](plan/04-engineering.md) and [review](plan/05-review.md) preserve the design decisions. They contain ending spoilers. The standalone [planning board](index.html) is separate from the playable game. Its tooling lives in `tools/board/`.
 
-Hosting is deferred. The future Vercel configuration is documented in the engineering plan. The game build root is `game/` and its output is `dist/`.
+The production project uses Vercel with `game/` as the root and `dist/` as the build output. Hosting and rollback notes are recorded in the [release review](plan/10-release-review.md).

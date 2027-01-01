@@ -23,6 +23,8 @@ A third production session selected extreme orders until the Lunch Bell riot beg
 
 The complete Chromium browser suite also passed all 58 tests locally. It covers the complete week, accessible states, saved progress, the riot and gallery performances. It does not measure joke reception, fatigue or voluntary replay.
 
+The repeatable `npm run test:production` command runs the complete-week and riot scenarios against the stable Vercel origin in fresh Playwright contexts. Its first run passed both scenarios (2 tests, 14.2 seconds), so release checks can exercise the real deployment without reusing a player's browser save.
+
 Three cold Chromium runs with 150 ms latency and 200 KB/s download measured LCP at 1564, 1312 and 1300 ms. Resource transfer was approximately 155 KB per run. These lab figures depend on the test environment and do not represent field measurements.
 
 ## Next evidence to collect
