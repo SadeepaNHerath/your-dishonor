@@ -21,7 +21,7 @@ A second fresh production session completed all 21 hearings across seven days, s
 
 A third production session selected extreme orders until the Lunch Bell riot began, then followed the announced lane cues through all ten beats and restored order. The session reached the riot's own success screen without horizontal overflow or uncaught browser errors at 390 px. This checks the central escalation and response loop on production, but not how a new player learns the combat controls.
 
-The complete Chromium browser suite passed all 59 tests locally. It covers the complete week, accessible states, saved progress, the riot, gallery performances, the day-six ending preload and the feedback form. It does not measure joke reception, fatigue or voluntary replay.
+The complete Chromium browser suite passed all 60 tests locally. It covers the complete week, accessible states, saved progress, the riot, gallery performances, the day-six ending preload and the feedback form. It does not measure joke reception, fatigue or voluntary replay.
 
 The repeatable `npm run test:production` command runs first-week, audit-week, ballot-week, riot and feedback scenarios against the stable Vercel origin in fresh Playwright contexts, on desktop and 390 × 844 touch-enabled mobile emulation. The expanded twelve-test run passed both viewport profiles after the ending preload shipped. Later-week cases begin from isolated test saves rather than requiring an uninterrupted three-week run, so they verify each story's production flow without reusing a player's browser save. Production traces use a separate ignored artifact directory so parallel local checks do not overwrite them. Mobile emulation does not replace a physical-phone test.
 
@@ -62,4 +62,4 @@ The same 12-test matrix passed after the case-anchored comedy feedback fields sh
 
 Two setup-only day-two prank lines were rewritten: the pier now requests a change of address, and the queue rope cuts in front after tying itself. A content regression anchors both turns. Human laugh feedback is still needed before broad copy edits.
 
-Those two changed lines now have regenerated synthesized clips and matching voice-manifest hashes; `npm run check:voices` prevents copy/audio drift from shipping. The cast remains synthesized because no human recordings were supplied. The post-polish production matrix passed all 12 desktop/mobile checks, and GitHub Actions run `53109287180` passed both `verify` and `release-browsers` for commit `f52a756`.
+Those two changed lines now have regenerated synthesized clips and matching voice-manifest hashes; `npm run check:voices` prevents copy/audio drift from shipping. The cast remains synthesized because no human recordings were supplied. The post-polish production matrix passed all 12 desktop/mobile checks, and GitHub Actions run `53115157613` passed both `verify` and `release-browsers` for commit `2ff83e9`.
