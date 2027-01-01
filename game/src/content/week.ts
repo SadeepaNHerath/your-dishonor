@@ -203,7 +203,7 @@ const drafts=validateCases([...monday,...[
   "prankReplies": [
    "Bea tries a demonstration. The gallery asks for an encore.",
    "Min reads the small print. “The court accepts all consequences in pencil.”",
-   "The exhibit declines to comment."
+   "The pier refuses to move. The LAND sign requests a change of address."
   ],
   "fit": "Repair",
   "gold": "Require land to hold still for roll call.",
@@ -232,7 +232,7 @@ const drafts=validateCases([...monday,...[
   "press": "Min taps the exhibit. “Read the last line again.”",
   "bestPrank": "Fine print",
   "prankReplies": [
-   "Bea tries a demonstration. The gallery asks for an encore.",
+   "Bea ties the rope in a knot. It joins the queue and cuts in front.",
    "Min reads the small print. “The court accepts all consequences in pencil.”",
    "The exhibit declines to comment."
   ],

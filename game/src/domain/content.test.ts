@@ -22,3 +22,11 @@ test('cannot ship a story anchor without its clue',()=>{
  expect(caseSchema.safeParse(input).success).toBe(false)
 })
 test('rejects duplicate case IDs',()=>expect(()=>validateCases([monday[0],monday[0]])).toThrow('Duplicate case A11'))
+
+test('the day-two prank deck keeps a turn in the pier and queue punchlines',async()=>{
+ const {week}=await import('../content/week')
+ const pier=week.find(c=>c.id==='A21')!
+ const queue=week.find(c=>c.id==='A22')!
+ expect(pier.prankReplies[2]).toContain('change of address')
+ expect(queue.prankReplies[0]).toContain('cuts in front')
+})
