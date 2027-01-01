@@ -4,7 +4,7 @@
  import ExhibitArt from './ExhibitArt.svelte'
  import EvidenceMap from './EvidenceMap.svelte'
  import {tick} from 'svelte'
- import {speakLine,stopVoice} from '../platform/score'
+ import {speakLine,speakText,stopVoice} from '../platform/score'
  let {id,ondone,civic}:{id:string;ondone:()=>void;civic?:Civic}=$props()
  let auditLines=$state<typeof import('../domain/sequel').auditScenes>()
  let auditLoading=$state(false)
@@ -20,7 +20,7 @@
  let index=$state(0)
  let focus=$state<HTMLElement>()
  let lines=$derived(civic?(auditLines?.(id,civic)??[]):scenes[id]??[])
- $effect(()=>{if(lines[index])speakLine(id+'_scene'+index,lines[index].line);return stopVoice})
+ $effect(()=>{if(lines[index]){if(civic)speakText(lines[index].speaker+': '+lines[index].line);else speakLine(id+'_scene'+index,lines[index].line)}return stopVoice})
  async function next(){index++;if(index===lines.length)ondone();await tick();focus?.focus()}
 </script>
 {#if index<lines.length}
