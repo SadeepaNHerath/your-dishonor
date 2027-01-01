@@ -9,13 +9,15 @@
 | Lens | Strength | Remaining improvement |
 | --- | --- | --- |
 | Comedy writer | Case evidence, returning witnesses and fifty order payoffs connect jokes to decisions. | Test which jokes still land on a second and third week. Replace weak lines using observed feedback. |
-| Narrative director | Petitions, trial testimony and reopened sentences carry decisions forward. | Give the citizen panel more varied arguments and follow its decisions into a later week. |
+| Narrative director | Petitions and trial testimony carry decisions forward. The council has four settlement-specific agendas, three choice outcomes per agenda, follow-up callbacks within the week, and a later ballot term that recalls the prior decision. | Ask players whether they notice and understand those callbacks; the story wiring is covered by unit and browser tests, but comprehension is not yet observed with people. |
 | Systems designer | Five boss responses, alternate hearings, a weekly cup and optional orders create different choices. | Measure whether players discover the optional systems and whether the scoring encourages varied rulings. |
 | UX and engineering | Keyboard focus, reduced motion, saved decisions and local exports are covered by automated tests. | Run real-device and assistive-technology sessions. Review the community queue and establish an actual public competition if demand warrants it. |
 
 ## Production play
 
-Played the deployed site at 390 × 844 using Playwright. Completed the five-case jury cup, filed a special-order variant and checked the resulting text. The page remained within the viewport and reported no uncaught errors. This is a simulated player session.
+Played the current production alias `https://your-dishonor-ashen.vercel.app` at 390 × 844 using Playwright. Vercel reported the current deployment as `READY` on the production target, with the Vite preset, Node 24.x and `dist` output. Loaded the title, took the bench, skipped the opening, called the first case, heard the defence, examined evidence, questioned the witness, called an object, prepared a verdict, selected 999 years and stamped it. The receipt showed Kit Lift's case-specific phone gag and 115 trolling points. The document stayed at 390 px with no horizontal overflow, and the browser reported no uncaught errors. This is an automated player-style session, not an independent human playtest.
+
+The complete Chromium browser suite also passed all 58 tests locally. It covers the complete week, accessible states, saved progress, the riot and gallery performances. It does not measure joke reception, fatigue or voluntary replay.
 
 Three cold Chromium runs with 150 ms latency and 200 KB/s download measured LCP at 1564, 1312 and 1300 ms. Resource transfer was approximately 155 KB per run. These lab figures depend on the test environment and do not represent field measurements.
 
@@ -25,6 +27,7 @@ Three cold Chromium runs with 150 ms latency and 200 KB/s download measured LCP 
 - Test screen-reader navigation and audio delivery with people who use those features.
 - Track community submissions and moderation workload before introducing shared rankings.
 - Compare repeat-week engagement and joke fatigue with consent-based research.
+- Ask players whether the council callback makes the later ballot week feel connected to their earlier decision.
 
 ## Follow-up review
 
