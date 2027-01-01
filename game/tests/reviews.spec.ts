@@ -35,6 +35,28 @@ test('ending feedback can include optional aggregate run counts and review them 
  await expect(page.locator('.feedback pre')).not.toContainText('run summary')
 })
 
+test('ending desk code preloads before the final day ends',async({page})=>{
+ const requests:string[]=[]
+ page.on('request',request=>requests.push(request.url()))
+ await page.goto('/')
+ for(const n of ['Straight to the sandwich','Question the witness','Move on without a prank','999 years on hold','STAMP VERDICT'])
+  await page.getByRole('button',{name:n,exact:false}).click()
+ await expect(page.getByText('Saved',{exact:true})).toBeVisible()
+ expect(requests.some(url=>/EndingDesk[^/]*\.js/.test(url))).toBe(false)
+ await page.evaluate(()=>new Promise<void>((resolve,reject)=>{
+  const open=indexedDB.open('your-dishonor',1)
+  open.onerror=()=>reject(open.error)
+  open.onsuccess=()=>{
+   const db=open.result,tx=db.transaction('saves','readwrite'),store=tx.objectStore('saves'),get=store.get('active')
+   get.onsuccess=()=>{const save=get.result;save.screen='hearing';save.campaign.day=6;save.campaign.slot=0;save.campaign.offers=['A61'];save.progress.caseId='A61';save.progress.phase='claim';save.progress.pressed=false;delete save.ending;store.put(save,'active')}
+   tx.oncomplete=()=>{db.close();resolve()};tx.onerror=()=>reject(tx.error)
+  }
+ }))
+ await page.reload()
+ await expect.poll(()=>requests.some(url=>/EndingDesk[^/]*\.js/.test(url))).toBe(true)
+ await expect(page.getByRole('button',{name:'Question the witness'})).toBeVisible()
+})
+
 test('reopened sentences require a countersign and persist',async({page})=>{
  await page.goto('/')
  for(const n of ['Straight to the sandwich','Question the witness','Move on without a prank','999 years on hold','STAMP VERDICT'])
