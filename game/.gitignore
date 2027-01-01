@@ -27,5 +27,6 @@ storybook-static/
 
 playwright-report/
 test-results/
+test-results-production/
 
 .cache/

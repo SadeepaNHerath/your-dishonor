@@ -31,4 +31,6 @@ test('a hot Monday triggers a playable riot and resets heat',async({page})=>{
  await expect(page.getByRole('heading',{name:'Your law takes effect.'})).toBeVisible()
  await page.getByRole('button',{name:/Anything that rings must testify/}).click()
  await expect(page.getByRole('heading',{name:'Which complaint comes first?'})).toBeVisible()
+ const viewport=await page.evaluate(()=>innerWidth)
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBe(viewport)
 })
