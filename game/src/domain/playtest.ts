@@ -14,6 +14,8 @@ export const playtestSchema=z.object({
  comedy:z.number().int().min(1).max(10).optional(),
  replay:z.enum(['yes','maybe','no']).optional(),
  playDepth:z.enum(['played','not_played']).optional(),
+ jokeCaseId:z.string().trim().min(1).max(80).optional(),
+ jokeReaction:z.enum(['landed','flat','confusing']).optional(),
  optionalDiscovery:z.enum(['both','one','none','unsure']).optional(),
  callback:z.enum(['understood','noticed_unsure','missed','not_reached']).optional(),
  device:z.enum(['phone','tablet','desktop','other']),
@@ -30,6 +32,7 @@ export function feedbackText(report:Playtest){
  ...(report.playDepth?['Play status: '+report.playDepth]:[]),
  ...(report.optionalDiscovery?['Optional evidence systems found: '+report.optionalDiscovery]:[]),
  ...(report.callback?['Campaign callback: '+report.callback]:[]),
+ ...(report.jokeCaseId?['Case reaction: '+report.jokeCaseId+(report.jokeReaction?' · '+report.jokeReaction:'')]:[]),
   'Device: '+report.device,
   ...(report.run?['','Optional run summary (no player ID or timestamps):',
    'Hearings completed: '+report.run.hearings,
@@ -43,17 +46,19 @@ export function feedbackIssue(report:Playtest){
 }
 
 export function summarizePlaytests(reports:readonly Playtest[]){
- if(!reports.length)return {count:0,enjoyment:null,clarity:null,comedy:null,comedyReports:0,replay:{yes:0,maybe:0,no:0},replayReports:0,optionalDiscovery:{both:0,one:0,none:0,unsure:0},discoveryReports:0,callback:{understood:0,noticed_unsure:0,missed:0,not_reached:0},callbackReports:0,runReports:0,meanHearings:null,meanOrderFamilies:null,totalRiots:0}
+ if(!reports.length)return {count:0,enjoyment:null,clarity:null,comedy:null,comedyReports:0,replay:{yes:0,maybe:0,no:0},replayReports:0,optionalDiscovery:{both:0,one:0,none:0,unsure:0},discoveryReports:0,callback:{understood:0,noticed_unsure:0,missed:0,not_reached:0},callbackReports:0,jokeReports:0,jokeReactions:{landed:0,flat:0,confusing:0},runReports:0,meanHearings:null,meanOrderFamilies:null,totalRiots:0}
  const replay={yes:0,maybe:0,no:0}
  const optionalDiscovery={both:0,one:0,none:0,unsure:0}
  const callback={understood:0,noticed_unsure:0,missed:0,not_reached:0}
+ const jokeReactions={landed:0,flat:0,confusing:0}
  for(const r of reports)if(r.replay)replay[r.replay]++
  for(const r of reports)if(r.optionalDiscovery)optionalDiscovery[r.optionalDiscovery]++
  for(const r of reports)if(r.callback)callback[r.callback]++
+ for(const r of reports)if(r.jokeReaction)jokeReactions[r.jokeReaction]++
  const mean=(key:'rating'|'clarity')=>Math.round(reports.reduce((n,r)=>n+r[key],0)/reports.length*100)/100
  const comedyReports=reports.filter(r=>r.comedy!==undefined)
  const comedy=comedyReports.length?Math.round(comedyReports.reduce((n,r)=>n+r.comedy!,0)/comedyReports.length*100)/100:null
  const runs=reports.flatMap(r=>r.run?[r.run]:[])
  const runMean=(key:'hearings'|'orderFamilies')=>runs.length?Math.round(runs.reduce((n,r)=>n+r[key],0)/runs.length*100)/100:null
- return {count:reports.length,enjoyment:mean('rating'),clarity:mean('clarity'),comedy,comedyReports:comedyReports.length,replay,replayReports:reports.filter(r=>r.replay).length,optionalDiscovery,discoveryReports:reports.filter(r=>r.optionalDiscovery).length,callback,callbackReports:reports.filter(r=>r.callback).length,runReports:runs.length,meanHearings:runMean('hearings'),meanOrderFamilies:runMean('orderFamilies'),totalRiots:runs.reduce((n,r)=>n+r.riots,0)}
+ return {count:reports.length,enjoyment:mean('rating'),clarity:mean('clarity'),comedy,comedyReports:comedyReports.length,replay,replayReports:reports.filter(r=>r.replay).length,optionalDiscovery,discoveryReports:reports.filter(r=>r.optionalDiscovery).length,callback,callbackReports:reports.filter(r=>r.callback).length,jokeReports:reports.filter(r=>r.jokeCaseId&&r.jokeReaction).length,jokeReactions,runReports:runs.length,meanHearings:runMean('hearings'),meanOrderFamilies:runMean('orderFamilies'),totalRiots:runs.reduce((n,r)=>n+r.riots,0)}
 }

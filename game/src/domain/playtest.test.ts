@@ -57,3 +57,9 @@ test('pre-play reports do not invent replay intent',()=>{
  expect(feedbackText(report)).not.toContain('Would play another week')
  expect(summarizePlaytests([report])).toMatchObject({replay:{yes:0,maybe:0,no:0},replayReports:0})
 })
+
+test('case-specific comedy notes export and aggregate separately',()=>{
+ const report=playtestSchema.parse({rating:8,clarity:8,device:'phone',friction:'',jokeCaseId:'A11',jokeReaction:'landed'})
+ expect(feedbackText(report)).toContain('Case reaction: A11 · landed')
+ expect(summarizePlaytests([report])).toMatchObject({jokeReports:1,jokeReactions:{landed:1,flat:0,confusing:0}})
+})

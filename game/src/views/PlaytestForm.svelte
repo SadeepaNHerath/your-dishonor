@@ -9,13 +9,15 @@
  let replay=$state<Playtest['replay']|undefined>()
  let optionalDiscovery=$state<Playtest['optionalDiscovery']|undefined>()
  let callback=$state<Playtest['callback']|undefined>()
+ let jokeCaseId=$state<string|undefined>()
+ let jokeReaction=$state<Playtest['jokeReaction']|undefined>()
  let device=$state<Playtest['device']|undefined>()
  let friction=$state('')
  let includeRun=$state(false)
  let report=$state<Playtest|undefined>()
  let message=$state('')
  function prepare(){
-  const result=playtestSchema.safeParse({rating,clarity,comedy,replay,playDepth:hasPlayed?'played':'not_played',optionalDiscovery,callback,device,friction})
+  const result=playtestSchema.safeParse({rating,clarity,comedy,replay,playDepth:hasPlayed?'played':'not_played',optionalDiscovery,callback,jokeCaseId,jokeReaction,device,friction})
   if(!result.success){message='Choose both ratings and a device before preparing feedback.';return}
   report=playtestSchema.parse({...result.data,...(record&&includeRun?{run:summarizeRun(record.receipts)}:{})});message='Review the report before sharing it.'
  }
@@ -42,6 +44,7 @@
    {#if hasPlayed}<label>Would you play another week? <select required bind:value={replay}><option value={undefined}>Choose an answer</option><option value="yes">Yes</option><option value="maybe">Maybe</option><option value="no">No</option></select></label>{:else}<p class="preplay">This form is marked as a first-time visit. Replay intent will be asked after you play.</p>{/if}
    <label>Did you find the optional evidence systems? <select bind:value={optionalDiscovery}><option value={undefined}>Skip this question</option><option value="both">I tried both evidence matching and cross-examination</option><option value="one">I tried one of them</option><option value="none">I did not find either one</option><option value="unsure">I saw them but didn’t try them</option></select></label>
    <label>Did an earlier choice come back in the campaign? <select bind:value={callback}><option value={undefined}>Skip this question</option><option value="understood">I noticed it and understood the connection</option><option value="noticed_unsure">I noticed it but wasn’t sure why</option><option value="missed">I didn’t notice a callback</option><option value="not_reached">I didn’t reach that part</option></select></label>
+   {#if hasPlayed}<label>Which filed case had the clearest joke? <select bind:value={jokeCaseId}><option value={undefined}>Skip this question</option>{#each record?.receipts??[] as receipt}<option value={receipt.caseId}>{receipt.caseId}</option>{/each}</select></label><label>How did that joke land? <select bind:value={jokeReaction}><option value={undefined}>Skip this question</option><option value="landed">It landed</option><option value="flat">It fell flat</option><option value="confusing">It was confusing</option></select></label>{/if}
    <label>Device <select required bind:value={device}><option value={undefined}>Choose a device</option><option value="phone">Phone</option><option value="tablet">Tablet</option><option value="desktop">Desktop</option><option value="other">Other</option></select></label>
    <label>What was confusing, memorable, funny or flat? <textarea maxlength="500" bind:value={friction} rows="3"></textarea></label>
    {#if record}<label class="run-choice"><input type="checkbox" bind:checked={includeRun}/> Include aggregate stats from this week (hearings, order variety and riots)</label>{/if}
