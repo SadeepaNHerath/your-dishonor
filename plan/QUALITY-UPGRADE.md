@@ -107,3 +107,5 @@ The follow-up audit of all generated near-misses also found that the spatial rul
 Riot bosses already had unique final patterns and one-use moves, but all five shared the same curtain defence. The one-use cover now becomes a boss-themed prop (quilt, filing drawer, invoice, deli menu or retired judge's robe) with matching combat text. It still protects two misses, preserving the existing balance. Tests check five distinct covers, the effect wording and the live deli-menu response.
 
 The riot's changing threat and lane are now announced through a polite atomic status cue. The boss browser test checks the cue before and after an action and runs axe WCAG 2.2 A/AA scans with the riot open and the themed cover active. This automated scan does not replace screen-reader play sessions.
+
+The first-hearing guide now names the optional evidence-match and cross-examination panels and tells players what each rewards: a prank hint or 10 bonus points. A browser regression checks the copy and the guided hearing remains axe-clean. Independent players are still needed to measure whether this improves discovery without cluttering the opening.

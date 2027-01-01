@@ -4,7 +4,7 @@ test('matching evidence unlocks a hint and survives reload',async({page})=>{
  await page.goto('/')
  for(const name of ['Take the bench','Skip opening','Call the first case','Hear the defence','Examine evidence' ])
   await page.getByRole('button',{name,exact:false}).click()
- await page.getByText('Match the evidence note').click()
+ await page.locator('.challenge > summary').click()
  // The matching note is the one printed on the back of the sandwich exhibit.
  const correct=page.getByRole('button',{name:/A clock on the security footage reads 12:07/})
  await expect(correct).toBeVisible()
@@ -17,7 +17,7 @@ test('matching evidence unlocks a hint and survives reload',async({page})=>{
  await expect(page.getByText(/Min’s note: Try/)).toBeVisible()
  await expect(page.getByText('Saved',{exact:true})).toBeVisible()
  await page.reload()
- await page.getByText('Match the evidence note').click()
+ await page.locator('.challenge > summary').click()
  await expect(page.getByText(/Min’s note: Try/)).toBeVisible()
  await page.getByRole('button',{name:'Question the witness'}).click()
  await expect(page.getByText(/Min’s note: Try/)).toBeVisible()
