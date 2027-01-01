@@ -7,7 +7,8 @@ describe('courtroom business',()=>{
    for(const phase of ['claim','defence','exhibit','question','reply','verdict','wide'] as HearingPhase[]){
     const beats=[0,1,2,3].map(take=>businessBeat(prop,phase,take))
     expect(new Set(beats).size).toBe(4)
-    expect(businessBeat(prop,phase,4)).toBe(beats[0])
+    expect(businessBeat(prop,phase,4)).toBe(beats[3])
+    expect(businessBeat(prop,phase,9)).toBe(beats[3])
    }
   }
  })

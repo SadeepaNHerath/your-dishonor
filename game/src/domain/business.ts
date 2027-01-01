@@ -14,7 +14,7 @@ export const businessLabels:Record<PropKind,string>={
 }
 const offsets:Record<HearingPhase,number>={wide:0,claim:0,defence:1,exhibit:2,question:1,reply:2,verdict:0}
 export function businessIndex(phase:HearingPhase,take:number){
- return (offsets[phase]+Math.max(0,take))%4
+ return (offsets[phase]+Math.min(3,Math.max(0,take)))%4
 }
 export function businessBeat(prop:PropKind,phase:HearingPhase,take:number){
  return business[prop][businessIndex(phase,take)]
