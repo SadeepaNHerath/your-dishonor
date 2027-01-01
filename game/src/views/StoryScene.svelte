@@ -20,7 +20,7 @@
  let index=$state(0)
  let focus=$state<HTMLElement>()
  let lines=$derived(civic?(auditLines?.(id,civic)??[]):scenes[id]??[])
- $effect(()=>{if(!civic&&lines[index])speakLine(id+'_scene'+index,lines[index].line);return stopVoice})
+ $effect(()=>{if(lines[index])speakLine(id+'_scene'+index,lines[index].line);return stopVoice})
  async function next(){index++;if(index===lines.length)ondone();await tick();focus?.focus()}
 </script>
 {#if index<lines.length}
