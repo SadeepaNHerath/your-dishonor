@@ -42,11 +42,6 @@ jobs:
     if: github.event_name == 'workflow_dispatch' || github.event_name == 'push'
     runs-on: ubuntu-latest
     timeout-minutes: 20
-    container:
-      image: mcr.microsoft.com/playwright:v1.66.1-noble
-      # Keep the image's supported user so setup-node and npm can use its
-      # cache and the preinstalled Playwright browsers consistently.
-      options: --init --ipc=host
     defaults:
       run:
         working-directory: game
@@ -58,6 +53,7 @@ jobs:
           cache: npm
           cache-dependency-path: game/package-lock.json
       - run: npm ci
+      - run: npx playwright install --with-deps chromium firefox webkit
       - run: npm run test:browser -- --workers=3
         env:
           PLAYWRIGHT_ALL_BROWSERS: '1'
