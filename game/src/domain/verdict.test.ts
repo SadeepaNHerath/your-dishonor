@@ -23,6 +23,12 @@ test('repeated orders lose base and cannot earn the same case fit twice',()=>{
  const d=preview(c.next,monday[0],'Guilty','Hold','Hit')
  expect(d.terms.order).toBe(30);expect(d.terms.fit).toBe(0)
 })
+test('three landed pranks award the visible 40 point streak bonus',()=>{
+ const a=preview(initialScore(),monday[0],'Guilty','Warning','Hit')
+ const b=preview(a.next,monday[1],'Guilty','Warning','Hit')
+ const c=preview(b.next,monday[2],'Guilty','Warning','Hit')
+ expect([a.next.streak,b.next.streak,c.terms.streak,c.next.streak]).toEqual([1,2,40,0])
+})
 test('all 30 finding-order previews have bounded heat and a target without mutating state',()=>{
  const s=initialScore()
  for(const f of findings)for(const o of orders){
