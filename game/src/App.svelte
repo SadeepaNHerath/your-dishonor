@@ -238,8 +238,8 @@
   {#if screen==='hearing' && campaign.day>1 && campaign.slot===0 && !record.receipts.some(r=>r.id===receiptId)}<ReturningWitness bind:record day={campaign.day}/>{/if}
   {#if screen==='title'}
    <div class="title-copy"><p class="case-number">Case no. 001 · One missing lunch hour</p><h1 bind:this={heading} tabindex="-1">Your Dishonor!</h1><p>Someone stole noon. You have seven days, a stamp, and absolutely no qualifications.</p></div>
-   <aside class="daily-docket" aria-label="Daily challenge"><p class="case-number">Today’s docket</p><h2>{daily.name}</h2><p>{daily.description}</p><small>{daily.complete?'Challenge stamped today.':'Stamp any case to claim today’s challenge seal.'}</small></aside>
    <div class="start"><button class="primary" onpointerenter={preloadHearing} onfocus={preloadHearing} onclick={()=>{enableAudio();line=0;change('opening')}}>Take the bench <span>↗</span></button><button class="quiet" onpointerenter={preloadHearing} onfocus={preloadHearing} onclick={()=>{enableAudio();fast=true;change('hearing')}}>Straight to the sandwich</button></div>
+   <aside class="daily-docket" aria-label="Daily challenge"><p class="case-number">Today’s docket</p><h2>{daily.name}</h2><p>{daily.description}</p><small>{daily.complete?'Challenge stamped today.':'Stamp any case to claim today’s challenge seal.'}</small></aside>
   {:else if screen==='opening'}
    <div class="testimony" aria-live="polite"><span class="speaker">{opening[line][0]}</span><h1 class="dialogue" bind:this={heading} tabindex="-1">{opening[line][1]}</h1></div>
    <div class="controls"><button class="primary" onclick={next}>{line===opening.length-1?'Take your seat':'Continue'} <span>→</span></button><button class="quiet" onclick={()=>change('court')}>Skip opening</button></div>
