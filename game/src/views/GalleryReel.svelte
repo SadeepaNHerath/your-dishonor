@@ -40,7 +40,7 @@
  }
  function toggleMontage(){
   montage=!montage
-  index=0;playing=false;take++
+  index=0;playing=montage;take++
   playSound('paper')
  }
 </script>

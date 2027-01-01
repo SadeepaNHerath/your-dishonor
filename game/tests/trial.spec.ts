@@ -31,6 +31,7 @@ test('a full week reaches the trial with the chosen law',async({page})=>{
  await page.getByRole('button',{name:'Play full montage'}).click()
  await expect(page.locator('.reel summary')).toContainText('Full montage')
  await expect(page.getByText('Scene 1 of 21')).toBeVisible()
+ await expect(page.getByRole('button',{name:'Pause reel'})).toBeVisible()
  await page.getByRole('button',{name:'Show one day'}).click()
  await expect(page.locator('.reel summary')).toContainText('Day 1')
  await page.getByLabel('Choose a day').selectOption('7')
