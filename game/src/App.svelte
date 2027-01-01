@@ -70,7 +70,7 @@
   catch{communityLoadError=true}
   finally{communityLoading=false}
  }
- import {recordChallenges} from './domain/challenges'
+ import {dailyChallenge,recordChallenges} from './domain/challenges'
  import JudgeCabinet from './views/JudgeCabinet.svelte'
  import {equipped} from './domain/progression'
  import {emptyArchive,fileEnding,type EndingId,type Archive} from './domain/endings'
@@ -95,6 +95,7 @@
  })
  let receiptId=$derived([campaign.run,campaign.day,campaign.slot].join('/'))
  let archive=$state<Archive>(emptyArchive())
+ let daily=$derived(dailyChallenge(archive,Date.now()))
  let ending=$state<EndingId|undefined>()
  function finish(id:EndingId){ending=id;archive=fileEnding(archive,id,{...campaign.seen,[hearing.caseId]:(campaign.seen[hearing.caseId]??0)+1},record.score.tp,record.receipts.filter(r=>r.riot).length);screen='ending'}
  async function replay(){const data=await loadGameData(),civic=ending===undefined?undefined:startCivic(record,ending,answer);campaign=data.campaign.newCampaign(campaign.run+1,archive.seen,campaign.seed);record={...newRecord(),civic};fast=true;wig=undefined;lawBook=newLawBook();answer=undefined;ending=undefined;hearing=newHearing(data.week.find(c=>c.id===campaign.offers[0])!);screen=campaign.offers.length>1?'folders':'hearing'}
@@ -237,6 +238,7 @@
   {#if screen==='hearing' && campaign.day>1 && campaign.slot===0 && !record.receipts.some(r=>r.id===receiptId)}<ReturningWitness bind:record day={campaign.day}/>{/if}
   {#if screen==='title'}
    <div class="title-copy"><p class="case-number">Case no. 001 · One missing lunch hour</p><h1 bind:this={heading} tabindex="-1">Your Dishonor!</h1><p>Someone stole noon. You have seven days, a stamp, and absolutely no qualifications.</p></div>
+   <aside class="daily-docket" aria-label="Daily challenge"><p class="case-number">Today’s docket</p><h2>{daily.name}</h2><p>{daily.description}</p><small>{daily.complete?'Challenge stamped today.':'Stamp any case to claim today’s challenge seal.'}</small></aside>
    <div class="start"><button class="primary" onpointerenter={preloadHearing} onfocus={preloadHearing} onclick={()=>{enableAudio();line=0;change('opening')}}>Take the bench <span>↗</span></button><button class="quiet" onpointerenter={preloadHearing} onfocus={preloadHearing} onclick={()=>{enableAudio();fast=true;change('hearing')}}>Straight to the sandwich</button></div>
   {:else if screen==='opening'}
    <div class="testimony" aria-live="polite"><span class="speaker">{opening[line][0]}</span><h1 class="dialogue" bind:this={heading} tabindex="-1">{opening[line][1]}</h1></div>
