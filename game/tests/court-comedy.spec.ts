@@ -14,6 +14,7 @@ test('the witness and exhibit perform repeatable gags during a hearing',async({p
  await expect(gag).toContainText('flips over')
  await page.getByRole('button',{name:'Question the witness'}).click()
  await expect(gag).toContainText('pickle rolls')
+ await expect(page.getByLabel('Prank streak')).toHaveText('Prank streak 0/3 · land three hits for +40 TP')
  await page.getByRole('button',{name:'Move on without a prank'}).click()
  await expect(page.locator('.stage-business')).toHaveCount(0)
 })

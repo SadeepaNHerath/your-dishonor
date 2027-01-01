@@ -77,6 +77,7 @@
   <h1 class="dialogue" tabindex="-1" bind:this={focus}>{hearing.pressed?courtCase.press:'Any questions, Your Dishonor?'}</h1>
   {#if !hearing.pressed}<button class="secondary" onclick={()=>act({type:'press'})}>Press the witness</button>{:else}<p class="hint">Min underlines something in her notes. That sounded like a hint.</p>{/if}
   {#if hearing.inspected}<p class="hint">Min’s note: Try <b>{courtCase.bestPrank}</b>.</p>{/if}
+  <div class="streak-meter" role="status" aria-label="Prank streak">Prank streak {record.score.streak}/3 · {record.score.streak===0?'land three hits for +40 TP':record.score.streak===2?'one more hit earns +40 TP':(3-record.score.streak)+' more hit'+(3-record.score.streak===1?'':'s')+' for +40 TP'}</div>
   <p>One bench prank per hearing. Make it count.</p><div class="prank-options">{#each pranks as p,i}<button class="prank" onclick={()=>act({type:'prank',index:i})}><span>{['✋','¶','⚑'][i]}</span>{p}</button>{/each}</div>
   <button class="quiet" onclick={()=>act({type:'skip'})}>Move on without a prank</button><small class="hint">Skip gives up the 30 TP prank bonus and resets your streak.</small>
  {:else if hearing.phase==='reply'}
@@ -95,5 +96,6 @@
  p{font:18px/1.5 Georgia;max-width:65ch}summary{cursor:pointer;min-height:44px;font-size:14px}.secondary,.prank{border:2px solid #29203e;background:#e4dcfa;padding:12px 16px;border-radius:8px;min-height:48px;font-weight:750}
  .prank-options{display:flex;gap:12px;flex-wrap:wrap}.prank{display:flex;align-items:center;gap:12px;background:#fffaf0;box-shadow:2px 3px #29203e}.prank span{font-size:25px;color:#956a4d}.prank:hover{background:#ffd65d}
  .hint{display:block;color:#705479;font-size:13px}.prank-result{border-left:5px solid #8462a4;padding:12px;background:#e5dcf4}
+ .streak-meter{display:inline-block;margin:12px 0 4px;padding:8px 12px;background:#ffd65d;border:2px solid #29203e;border-radius:999px;font:800 13px/1.2 Arial}
  @media(max-width:600px){.hearing-top{flex-direction:column}.prank-options{flex-direction:column}.prank{width:100%}}
 </style>
